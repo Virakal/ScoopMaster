@@ -1,32 +1,36 @@
 {
-    "version": "0.143.1",
-    "description": "使用 AI 能力一键翻译 小说、游戏、字幕 等文本内容的次世代文本翻译器",
+    "version": "0.143.2",
+    "description": "All-in-One Translation Agent Harness for comics, games, audio/video, and ebooks",
     "homepage": "https://github.com/neavo/LinguaGacha",
+    "license": {
+        "identifier": "Unknown",
+        "url": "https://github.com/neavo/LinguaGacha"
+    },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/neavo/LinguaGacha/releases/download/MANUAL_BUILD_v0.143.1/LinguaGacha_v0.143.1_Windows_x64.zip",
-            "hash": "eb42b81c9050431e49975604f2fc325dd2d66083fbb8105c3ee3cef44f63a41a"
-        },
-        "arm64": {
-            "url": "https://github.com/neavo/LinguaGacha/releases/download/MANUAL_BUILD_v0.143.1/LinguaGacha_v0.143.1_Windows_arm64.zip",
-            "hash": "b8d7543473cd239cff14afd6e25f9cfb86efde62e6cf25d63e78c818ce62df78"
+            "url": "https://github.com/neavo/LinguaGacha/releases/download/MANUAL_BUILD_v0.143.2/LinguaGacha_v0.143.2_Windows_x64.zip",
+            "hash": "61d3521729a0c8904998b4899827a51a9c482b048469441b6d8a7d9176df9b58"
         }
     },
-    "license": "Freeware",
+    "bin": [
+        [
+            "app.exe",
+            "linguagacha"
+        ],
+        [
+            "cli.exe",
+            "linguagacha-cli"
+        ]
+    ],
     "shortcuts": [
         [
             "app.exe",
             "LinguaGacha"
         ]
     ],
-    "pre_install": [
-        "if (!(Test-Path \"$persist_dir\\config.json\") -or !(Get-Item \"$persist_dir\\config.json\").Length) {",
-        "    New-Item \"$persist_dir\\config.json\" -ItemType File -Force -ErrorAction SilentlyContinue | Out-Null",
-        "}"
-    ],
     "persist": [
-        "resource\\preset",
-        "config.json"
+        "userdata",
+        "log"
     ],
     "checkver": {
         "github": "https://github.com/neavo/LinguaGacha",
@@ -36,9 +40,6 @@
         "architecture": {
             "64bit": {
                 "url": "https://github.com/neavo/LinguaGacha/releases/download/MANUAL_BUILD_v$version/LinguaGacha_v$version_Windows_x64.zip"
-            },
-            "arm64": {
-                "url": "https://github.com/neavo/LinguaGacha/releases/download/MANUAL_BUILD_v$version/LinguaGacha_v$version_Windows_arm64.zip"
             }
         }
     }

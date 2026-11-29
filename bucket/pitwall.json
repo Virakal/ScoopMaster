@@ -1,28 +1,24 @@
 {
-    "version": "0.3.17",
-    "description": "A free desktop terminal for running several coding agents at once, with a sidebar that shows each agent's state and one key to jump to the one waiting on you.",
-    "homepage": "https://quanticstudios.github.io/pitwall/",
+    "version": "0.3.19",
+    "description": "Terminal multiplexer for coding agents",
+    "homepage": "https://github.com/quanticstudios/pitwall",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/quanticstudios/pitwall/releases/download/v0.3.17/pitwall_windows_amd64.zip",
-            "hash": "9bd27dd45fcf123f9e80dc255594a954007d97eb87bb0403347fc9668e6d42c2"
+            "url": "https://github.com/quanticstudios/pitwall/releases/download/v0.3.19/pitwall_windows_amd64.zip",
+            "hash": "d4e54c784ad6794a9737e6d03a51e784be29999f52194ecddf61a23e11c78fc4"
         },
         "arm64": {
-            "url": "https://github.com/quanticstudios/pitwall/releases/download/v0.3.17/pitwall_windows_arm64.zip",
-            "hash": "880468efbcbd9f8094ce5a5e799b0d6d30b023713471f603f71cfce17ab9d308"
+            "url": "https://github.com/quanticstudios/pitwall/releases/download/v0.3.19/pitwall_windows_arm64.zip",
+            "hash": "b8a5cb88b3044740e431acef2a671d41cff6b1542d429f53386f570fe0b70137"
         }
     },
     "bin": "pitwall.exe",
-    "shortcuts": [
-        [
-            "pitwall.exe",
-            "pitwall"
-        ]
-    ],
-    "notes": "Config lives in %APPDATA%\\pitwall and saved tabs, logs and window state in %LOCALAPPDATA%\\pitwall. Both survive Scoop upgrades and uninstalls.",
+    "shortcuts": [["pitwall.exe", "pitwall"]],
     "checkver": {
-        "github": "https://github.com/quanticstudios/pitwall"
+        "url": "https://api.github.com/repos/quanticstudios/pitwall/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "v([\\w.-]+)"
     },
     "autoupdate": {
         "architecture": {

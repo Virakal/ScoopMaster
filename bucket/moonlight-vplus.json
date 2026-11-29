@@ -1,0 +1,45 @@
+{
+    "version": "6.5.8",
+    "description": "GameStream client for PC (Moonlight V+ fork, enhanced for Foundation Sunshine)",
+    "homepage": "https://github.com/qiin2333/moonlight-qt",
+    "license": "GPL-3.0-only",
+    "suggest": {
+        "vcredist": "extras/vcredist2022"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/qiin2333/moonlight-qt/releases/download/v6.5.8/Moonlight-VPlus-Portable-x64-6.5.8.zip",
+            "hash": "b94865cdc92dd96ab8086ed624a621117e0555c37209353649675427be237a73"
+        },
+        "arm64": {
+            "url": "https://github.com/qiin2333/moonlight-qt/releases/download/v6.5.8/Moonlight-VPlus-Portable-arm64-6.5.8.zip",
+            "hash": "9c3bc08d2627ff78fb9a04c9f6f657cf3d93377b29f1ccbc5d59d5d0d5e176fd"
+        }
+    },
+    "pre_install": [
+        "if (!(Test-Path \"$persist_dir\\Moonlight Game Streaming Project\")) { $null = New-Item -ItemType Directory \"$dir\\Moonlight Game Streaming Project\" }",
+        "& \"$bucketsdir\\$bucket\\lib\\redirect.ps1\" -Setup -Paths \"$env:LOCALAPPDATA\\Moonlight Game Streaming Project => AppData\\Local\\Moonlight Game Streaming Project\""
+    ],
+    "pre_uninstall": "& \"$bucketsdir\\$bucket\\lib\\redirect.ps1\" -Teardown",
+    "bin": "Moonlight.exe",
+    "shortcuts": [
+        [
+            "Moonlight.exe",
+            "Moonlight V+"
+        ]
+    ],
+    "persist": "Moonlight Game Streaming Project",
+    "checkver": {
+        "github": "https://github.com/qiin2333/moonlight-qt"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/qiin2333/moonlight-qt/releases/download/v$version/Moonlight-VPlus-Portable-x64-$version.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/qiin2333/moonlight-qt/releases/download/v$version/Moonlight-VPlus-Portable-arm64-$version.zip"
+            }
+        }
+    }
+}

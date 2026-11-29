@@ -1,23 +1,23 @@
 {
-    "version": "10.9.0-7087-aa9cd017b",
-    "description": "Visual Pinball BGFX (nightly)",
+    "version": "10.9.0-7110-4703ddcd1",
+    "description": "Visual Pinball BGFX Standalone (nightly)",
     "homepage": "https://github.com/vpinball/vpinball",
     "license": "GPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://nightly.link/vpinball/vpinball/workflows/vpinball/master/VPinballX_BGFX-10.9.0-7087-aa9cd017b-windows-x64-Release.zip#/VPinballX_BGFX.zip",
-            "hash": "35625a4d1006a6f8268e28a349c528fae9a94180e8c535aa00aef1134851446e"
+            "url": "https://nightly.link/vpinball/vpinball/workflows/vpinball/master/VPinballX_BGFX-10.9.0-7110-4703ddcd1-windows-standalone-x64-Release.zip#/VPinballX_BGFX.zip",
+            "hash": "1a94877041d5f89985b5ccd0340cebb2977193823da34f086ad1d4157c95548f"
         }
     },
     "bin": "VPinballX_BGFX64.exe",
     "checkver": {
         "url": "https://nightly.link/vpinball/vpinball/workflows/vpinball/master?preview",
-        "regex": "https://nightly.link/vpinball/vpinball/workflows/vpinball/master/VPinballX_BGFX-(.+?)-windows-x64-Release.zip"
+        "regex": "https://nightly.link/vpinball/vpinball/workflows/vpinball/master/VPinballX_BGFX-(.+?)-windows-standalone-x64-Release.zip"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://nightly.link/vpinball/vpinball/workflows/vpinball/master/VPinballX_BGFX-$version-windows-x64-Release.zip#/VPinballX_BGFX.zip"
+                "url": "https://nightly.link/vpinball/vpinball/workflows/vpinball/master/VPinballX_BGFX-$version-windows-standalone-x64-Release.zip#/VPinballX_BGFX.zip"
             }
         }
     }

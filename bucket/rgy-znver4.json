@@ -1,11 +1,15 @@
 {
-  "version": "0.1.10.5",
-  "description": "Fast, native file search engine and launcher: name search, content search, and a daemon behind both (Zen 4+ tuned)",
+  "version": "0.1.10.6",
+  "description": "Fast, native file search engine and launcher: name search, content search, and a daemon behind both (pinned AMD Zen 4+ build)",
   "homepage": "https://github.com/danalec/rgy",
-  "license": "MIT OR Apache-2.0",
+  "license": "Apache-2.0",
   "changelog": "https://github.com/danalec/rgy/releases",
-  "url": "https://github.com/danalec/rgy/releases/download/rgy-v0.1.10.5/rgy-v0.1.10.5-znver4-windows.zip",
-  "hash": "sha256:f51dad2c7686da38d4f60fa1b4305e878df395a812a892f7e90717e4dca3d009",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/danalec/rgy/releases/download/rgy-v0.1.10.6/rgy-v0.1.10.6-znver4-windows.zip",
+      "hash": "sha256:5126869eee4fb23700f19ff2e89b634aa8b3daeba2438e56ec0a85f0ad5b9bdb"
+    }
+  },
   "bin": [
     [
       "rgy.exe",
@@ -14,6 +18,10 @@
     [
       "rgy-autostart.exe",
       "rgy-autostart-znver4"
+    ],
+    [
+      "rgxy.exe",
+      "rgxy-znver4"
     ],
     [
       "searchctl.exe",
@@ -35,7 +43,11 @@
     "regex": "\"tag_name\":\\s*\"rgy-v([\\d.]+)\""
   },
   "autoupdate": {
-    "url": "https://github.com/danalec/rgy/releases/download/rgy-v$version/rgy-v$version-znver4-windows.zip"
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/danalec/rgy/releases/download/rgy-v$version/rgy-v$version-znver4-windows.zip"
+      }
+    }
   },
   "post_install": [
     "# The post-install choice for rgy on Scoop. The reference is",
@@ -104,15 +116,20 @@
     "    $choice = 'N'",
     "}",
     "if ($choice -eq '3') {",
-    "    $msiName = \"rgy-$version-x86_64.msi\"",
+    "    $hostArch = [Environment]::GetEnvironmentVariable('PROCESSOR_ARCHITEW6432')",
+    "    if (-not $hostArch) { $hostArch = [Environment]::GetEnvironmentVariable('PROCESSOR_ARCHITECTURE') }",
+    "    $msiArch = if ($architecture -eq 'arm64' -or $hostArch -eq 'ARM64') { 'aarch64' } else { 'x86_64' }",
+    "    $msiName = \"rgy-$version-$msiArch.msi\"",
     "    $msiUrl = \"https://github.com/danalec/rgy/releases/download/rgy-v$version/$msiName\"",
     "    $msi = Join-Path $env:TEMP $msiName",
     "    $fetched = $false",
     "    try {",
+    "        try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch {}",
     "        info \"  Downloading $msiName ...\"",
     "        Invoke-WebRequest -Uri $msiUrl -OutFile $msi -UseBasicParsing",
     "        # The release publishes the installer's digest beside it.",
     "        $sum = ((Invoke-WebRequest -Uri \"$msiUrl.sha256\" -UseBasicParsing).Content -split '\\s+')[0]",
+    "        if ($sum -notmatch '^[0-9a-fA-F]{64}$') { throw \"the published digest is malformed ($sum)\" }",
     "        $actual = (Get-FileHash $msi -Algorithm SHA256).Hash",
     "        if ($sum -ne $actual) { throw \"the digest does not match ($sum expected, $actual downloaded)\" }",
     "        $fetched = $true",
@@ -129,15 +146,32 @@
     "        }",
     "        $arguments = @('/i', \"`\"$msi`\"\", '/passive', '/norestart')",
     "        if ($target) { $arguments += \"INSTALLFOLDER=`\"$target`\"\" }",
+    "        # The installer asks two questions of its own: whether there is a",
+    "        # service (STARTDAEMON) and whose files it serves (RGY_USER). The",
+    "        # defaults are the installer's answers, and the installer is",
+    "        # elevated: a standard account that consents with another account's",
+    "        # credentials would have the service serving that account's profile",
+    "        # -- and the pipe admits that account alone, so this user's own",
+    "        # rgxy would be turned away. And a machine that once chose \"the",
+    "        # files only\" has that choice remembered by the installer, which",
+    "        # would leave the service out of an install that asked for it. Both",
+    "        # are answered here, from the session that runs this hook.",
+    "        $arguments += 'STARTDAEMON=1'",
+    "        $arguments += \"RGY_USER=$env:USERNAME\"",
     "        info '  Running the installer: it asks for administrator rights once (a UAC prompt) and'",
     "        info '  returns when the service has started. Its first index is built in the background'",
     "        info '  after that (minutes on a large profile): rgxy answers once it is built.'",
     "        $p = Start-Process -FilePath 'msiexec.exe' -ArgumentList $arguments -Verb RunAs -Wait -PassThru",
-    "        if ($p.ExitCode -eq 0) {",
+    "        # The installer's exit code is not the service: the package was asked",
+    "        # for the service, and only the machine says whether it is there.",
+    "        $installed = Get-Service rgy-searchd -ErrorAction SilentlyContinue",
+    "        if ($p.ExitCode -eq 0 -and $installed) {",
     "            info '  The service is installed and running; its first index may still be building.'",
     "            info '  rgxy and searchctl find it with no option once that is done.'",
     "            info '  Its index and its log are under %ProgramData%\\rgy. Scoop''s copy stays for the'",
     "            info '  shims; scoop uninstall leaves the service alone (Programs and Features removes it).'",
+    "        } elseif ($p.ExitCode -eq 0) {",
+    "            warn 'the installer exited 0 and the service is NOT there: the files are installed, the daemon is not.'",
     "        } else {",
     "            warn \"the installer exited with $($p.ExitCode); the service was not installed\"",
     "        }",
@@ -151,18 +185,25 @@
     "    & (Join-Path $dir 'rgy-autostart.exe') install --binary (Join-Path $dir '..\\current\\searchd.exe')",
     "    info '  Undo it later with: rgy-autostart uninstall'",
     "    if ($choice -match '^2') {",
-    "        # The task install just wrote carries the exact registered command",
-    "        # line, including the pipe name the daemon and rgxy agree on.",
-    "        $run = Start-Process -FilePath 'schtasks.exe' -ArgumentList '/Run','/TN','rgy-searchd' -Wait -PassThru -WindowStyle Hidden -ErrorAction SilentlyContinue",
-    "        if ($run -and $run.ExitCode -eq 0) {",
+    "        # Start whichever login entry `install` wrote (Task Scheduler task or",
+    "        # HKCU Run fallback), carrying the exact registered command line.",
+    "        $started = $false",
+    "        & (Join-Path $dir 'rgy-autostart.exe') start 2>&1 | Out-Null",
+    "        if ($LASTEXITCODE -eq 0) {",
+    "            $started = $true",
+    "        } else {",
+    "            $run = Start-Process -FilePath 'schtasks.exe' -ArgumentList '/Run','/TN','rgy-searchd' -Wait -PassThru -WindowStyle Hidden -ErrorAction SilentlyContinue",
+    "            if ($run -and $run.ExitCode -eq 0) { $started = $true }",
+    "        }",
+    "        if ($started) {",
     "            info '  Started now. Check progress with: rgy-autostart doctor'",
     "        } else {",
-    "            info '  No startup task to run (the weaker HKCU Run fallback was used); it starts at your next logon.'",
-    "            info '  Start it by hand with the fix: line of rgy-autostart doctor.'",
+    "            info '  Could not start in this session; it starts at your next logon.'",
+    "            info '  Check status with: rgy-autostart doctor'",
     "        }",
     "    } else {",
     "        info '  Registered. It will start at your NEXT LOGON, not now.'",
-    "        info '  To start it sooner: rgy-autostart doctor, or schtasks /Run /TN rgy-searchd.'",
+    "        info '  To start it sooner: rgy-autostart start (or rgy-autostart doctor).'",
     "    }",
     "} else {",
     "    info '  No login daemon registered. Two things to know:'",
@@ -178,6 +219,10 @@
     "# entry the Windows installer may have put beside it is not Scoop's to",
     "# take. The service, if the installer put it in, is Windows Installer's.",
     "$autostart = Join-Path $dir 'rgy-autostart.exe'",
-    "if (Test-Path -LiteralPath $autostart) { & $autostart uninstall --name rgy-searchd 2>&1 | Out-Null }"
+    "if (Test-Path -LiteralPath $autostart) {",
+    "    foreach ($entry in 'rgy-searchd', 'rgy-searchd-avx2', 'rgy-searchd-avx512', 'rgy-searchd-znver4', 'rgy-searchd-git') {",
+    "        & $autostart uninstall --name $entry 2>&1 | Out-Null",
+    "    }",
+    "}"
   ]
 }
