@@ -1,16 +1,16 @@
 {
-    "version": "6.52.0",
+    "version": "6.53.2",
     "description": "nebcli command-line tool",
     "homepage": "https://github.com/nebinfra/nebcli-dist",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/nebinfra/nebcli-dist/releases/download/v6.52.0/nebcli_6.52.0_windows_amd64.zip",
-            "hash": "0ba12a0098043e25dab1bd36f2870af80643ea4f28f2d9f2d14ab4b8acf47742"
+            "url": "https://github.com/nebinfra/nebcli-dist/releases/download/v6.53.2/nebcli_6.53.2_windows_amd64.zip",
+            "hash": "5e5ca791f8dec01f7b646cd11aeb6257f483462f9b7bfbc38bd2bf696d71fbc3"
         },
         "arm64": {
-            "url": "https://github.com/nebinfra/nebcli-dist/releases/download/v6.52.0/nebcli_6.52.0_windows_arm64.zip",
-            "hash": "5af65c68263cd2062fc6f20c56c7236717f29fbc63ff617d55755677f528e57b"
+            "url": "https://github.com/nebinfra/nebcli-dist/releases/download/v6.53.2/nebcli_6.53.2_windows_arm64.zip",
+            "hash": "6abdc4c964eac651252079bc00b3dfe1497e42e3ccff3c57383bf36dc362dd16"
         }
     },
     "bin": "nebcli.exe",
