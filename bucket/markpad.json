@@ -1,38 +1,52 @@
 {
     "version": "2.9.3",
-    "description": "The Notepad equivalent for Markdown",
-    "homepage": "https://markpad.sftwr.dev",
+    "description": "Markdown editor with live preview",
+    "homepage": "https://github.com/sftwrdotdev/Markpad",
     "license": "BSD-3-Clause",
-    "notes": "When uninstalling, the folder `%LOCALAPPDATA%\\com.alecdotdev.markpad` can also be removed.",
-    "suggest": {
-        "WebView2 Runtime": "extras/webview2"
-    },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alecdotdev/Markpad/releases/download/v2.9.3/Markpad_2.9.3_x64.exe#/Markpad.exe",
-            "hash": "069b4491d462896db333d33361aca042d4d0781188745cd7c8c9483f2c4ccad3"
+            "url": "https://github.com/sftwrdotdev/Markpad/releases/download/v2.9.3/Markpad_2.9.3_x64.exe",
+            "hash": "069b4491d462896db333d33361aca042d4d0781188745cd7c8c9483f2c4ccad3",
+            "shortcuts": [
+                [
+                    "Markpad_2.9.3_x64.exe",
+                    "Markpad"
+                ]
+            ]
         },
         "arm64": {
-            "url": "https://github.com/alecdotdev/Markpad/releases/download/v2.9.3/Markpad_2.9.3_arm64.exe#/Markpad.exe",
-            "hash": "df82e664db48077b2807b1c2fa69399c2344f098913d948048021bac42fc4431"
+            "url": "https://github.com/sftwrdotdev/Markpad/releases/download/v2.9.3/Markpad_2.9.3_arm64.exe",
+            "hash": "df82e664db48077b2807b1c2fa69399c2344f098913d948048021bac42fc4431",
+            "shortcuts": [
+                [
+                    "Markpad_2.9.3_arm64.exe",
+                    "Markpad"
+                ]
+            ]
         }
     },
-    "shortcuts": [
-        [
-            "Markpad.exe",
-            "Markpad"
-        ]
-    ],
     "checkver": {
-        "github": "https://github.com/alecdotdev/Markpad"
+        "github": "https://github.com/sftwrdotdev/Markpad"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/alecdotdev/Markpad/releases/download/v$version/Markpad_$version_x64.exe#/Markpad.exe"
+                "url": "https://github.com/sftwrdotdev/Markpad/releases/download/v$version/Markpad_$version_x64.exe",
+                "shortcuts": [
+                    [
+                        "Markpad_$version_x64.exe",
+                        "Markpad"
+                    ]
+                ]
             },
             "arm64": {
-                "url": "https://github.com/alecdotdev/Markpad/releases/download/v$version/Markpad_$version_arm64.exe#/Markpad.exe"
+                "url": "https://github.com/sftwrdotdev/Markpad/releases/download/v$version/Markpad_$version_arm64.exe",
+                "shortcuts": [
+                    [
+                        "Markpad_$version_arm64.exe",
+                        "Markpad"
+                    ]
+                ]
             }
         }
     }

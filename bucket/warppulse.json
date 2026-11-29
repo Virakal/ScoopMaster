@@ -1,0 +1,29 @@
+{
+    "version": "1.0.0",
+    "architecture": {
+        "32bit": {
+            "url": "https://github.com/BioHazard786/warppulse/releases/download/v1.0.0/warppulse_v1.0.0_Windows-32bit.zip",
+            "bin": [
+                "warppulse.exe"
+            ],
+            "hash": "9a5940561f1f478fc23c3cbd1e6f75fc5bed6357952dcb2fbfdc71033234b36e"
+        },
+        "64bit": {
+            "url": "https://github.com/BioHazard786/warppulse/releases/download/v1.0.0/warppulse_v1.0.0_Windows-64bit.zip",
+            "bin": [
+                "warppulse.exe"
+            ],
+            "hash": "568255e37590ce552f0385917b619410b8cd9073dcf6092d9a876cc3f3f1accc"
+        },
+        "arm64": {
+            "url": "https://github.com/BioHazard786/warppulse/releases/download/v1.0.0/warppulse_v1.0.0_Windows-ARM64.zip",
+            "bin": [
+                "warppulse.exe"
+            ],
+            "hash": "274a1fd02a41bc5bec97cc087593e9bbfca9c4c73aa93ca262b50ce8b545bf0b"
+        }
+    },
+    "homepage": "https://github.com/BioHazard786/warppulse",
+    "license": "MIT",
+    "description": "Manage Warppulse uptime monitors as code."
+}

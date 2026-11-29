@@ -1,14 +1,14 @@
 {
-    "version": "0.7.6",
+    "version": "0.8.0",
     "description": "Create and manage supply-chain-safe dev sandboxes",
     "homepage": "https://github.com/eetu/luoto",
     "license": "MIT",
     "notes": "luoto needs a container runtime: podman or Docker. Then run: luoto setup",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/eetu/luoto/releases/download/v0.7.6/luoto-0.7.6-x86_64-pc-windows-msvc.zip",
-            "hash": "6c355a3b3557d214aff9611a545e281ec1e4296520844746e069621d89d35251",
-            "extract_dir": "luoto-0.7.6-x86_64-pc-windows-msvc"
+            "url": "https://github.com/eetu/luoto/releases/download/v0.8.0/luoto-0.8.0-x86_64-pc-windows-msvc.zip",
+            "hash": "881c45968df5624c577301018a0946fbe81fc3544b66490b98da76d841bb629d",
+            "extract_dir": "luoto-0.8.0-x86_64-pc-windows-msvc"
         }
     },
     "bin": "luoto.exe",

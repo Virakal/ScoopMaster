@@ -21,10 +21,7 @@
         }
     },
     "pre_install": "if (!(Test-Path \"$dir\\portable.txt\")) { Set-Content \"$dir\\portable.txt\" '' -Encoding Ascii }",
-    "bin": [
-        "soundcraft.exe",
-        "soundcraft-cli.exe"
-    ],
+    "bin": "soundcraft-cli.exe",
     "shortcuts": [
         [
             "soundcraft.exe",

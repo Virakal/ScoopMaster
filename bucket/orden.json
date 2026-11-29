@@ -1,17 +1,17 @@
 {
-    "version": "0.23.0",
+    "version": "0.23.2",
     "description": "Orden: a simple, lightweight markdown editor offering all the features you could ever need.",
     "homepage": "https://orden.so",
     "license": "AGPL-3.0-only",
     "notes": "Themes and note history live in '%APPDATA%\\so.orden.Orden', which is junctioned into Scoop's persist directory, so they survive updates and uninstalls.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/lxorb/orden/releases/download/v0.23.0/Orden-0.23.0-windows-x64-setup.exe#/dl.7z",
-            "hash": "db620422cae5768df6e001caa3175c7a953b3916981de3e46abbfb06d22e64db"
+            "url": "https://github.com/lxorb/orden/releases/download/v0.23.2/Orden-0.23.2-windows-x64-setup.exe#/dl.7z",
+            "hash": "8ab1f39f08a1f881976ee2566e31fe050598d33db475bac409990b0107964c8f"
         },
         "arm64": {
-            "url": "https://github.com/lxorb/orden/releases/download/v0.23.0/Orden-0.23.0-windows-arm64-setup.exe#/dl.7z",
-            "hash": "91829efc5f8c376fea1d219ae3f3f4160a8254b36a244b6fcc6e5133b6324cec"
+            "url": "https://github.com/lxorb/orden/releases/download/v0.23.2/Orden-0.23.2-windows-arm64-setup.exe#/dl.7z",
+            "hash": "3a9468c6aa5443461d0ed27a6232e79aa3b096f4ab0176c01f6d1ba0ff5aacdf"
         }
     },
     "pre_install": "Remove-Item \"$dir\\`$*\", \"$dir\\uninstall.exe\" -Force -Recurse -ErrorAction 'Ignore'",
