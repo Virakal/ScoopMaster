@@ -1,16 +1,16 @@
 {
-  "version": "0.76.2",
+  "version": "0.76.6",
   "description": "Open-source AI coding agent and agent runtime: one binary, any model, MCP-native. Runs in terminal, CI, or as a daemon.",
   "homepage": "https://octomind.run",
   "license": "Apache-2.0",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Muvon/octomind/releases/download/0.76.2/octomind-0.76.2-x86_64-pc-windows-msvc.zip",
-      "hash": "c50d54358b30b7150e47484ac1529fc17f5f06085f0e2006de5e6925d7c2c757"
+      "url": "https://github.com/Muvon/octomind/releases/download/0.76.6/octomind-0.76.6-x86_64-pc-windows-msvc.zip",
+      "hash": "6836c674ec2cbf7b480572414017615955efcbf9c17e70c1114f1788849e98ff"
     },
     "arm64": {
-      "url": "https://github.com/Muvon/octomind/releases/download/0.76.2/octomind-0.76.2-aarch64-pc-windows-msvc.zip",
-      "hash": "2832dd6855eb850594e10a91da6f817b1cffb9f1d67176f33fcdd1ed406190fc"
+      "url": "https://github.com/Muvon/octomind/releases/download/0.76.6/octomind-0.76.6-aarch64-pc-windows-msvc.zip",
+      "hash": "8db8acac18ce5f455666a301a92710ee13c25dc9a46e94b9020e17d687b9b729"
     }
   },
   "bin": "octomind.exe",
