@@ -6,7 +6,8 @@
     "notes": [
         "nemosh is a multicall binary: only the nemosh shim is installed, because two of its applets would shadow Windows commands of the same name and different meaning -- find.exe takes a literal string and a file, and sort.exe is not POSIX sort.",
         "Run 'nemosh --list' to see the bundled applets, and 'nemosh --help' for the command line.",
-        "To use an applet directly, add a shim yourself, for example: scoop shim add cat \"$(scoop prefix nemosh)\\nemosh.exe\" cat"
+        "To use an applet directly, add a shim yourself, for example: scoop shim add cat \"$(scoop prefix nemosh)\\nemosh.exe\" cat",
+        "From the first release after 1.8.0, Windows Terminal lists a 'nemosh' profile once it starts again. Installing runs 'nemosh --terminal-profile --installer', which adds it as a fragment without touching settings.json -- unless you said no, or a profile of your own starts nemosh -- and uninstalling removes it. 'nemosh --terminal-profile --remove' removes it, and updates leave it removed."
     ],
     "architecture": {
         "64bit": {
@@ -26,6 +27,14 @@
         }
     },
     "bin": "nemosh.exe",
+    "post_install": [
+        "$terminal = @('--terminal-profile', '--installer'); if ($global) { $terminal += '--all-users' }",
+        "if ((& \"$dir\\nemosh.exe\" --help) -match '--installer') { & \"$dir\\nemosh.exe\" @terminal }"
+    ],
+    "pre_uninstall": [
+        "$help = & \"$dir\\nemosh.exe\" --help; $terminal = @('--terminal-profile', '--remove'); if ($help -match '--installer') { $terminal += '--installer' }; if ($global) { $terminal += '--all-users' }",
+        "if ($help -match '--terminal-profile') { & \"$dir\\nemosh.exe\" @terminal }"
+    ],
     "checkver": {
         "script": [
             "$headers = @{ Accept = 'application/vnd.github+json' }",

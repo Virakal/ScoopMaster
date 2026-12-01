@@ -1,6 +1,6 @@
 {
     "version": "2.2.6",
-    "description": "A desktop client that supports multiple LLM providers.",
+    "description": "A desktop client that supports for multiple LLM providers.",
     "homepage": "https://cherry-ai.com",
     "license": "Apache-2.0",
     "suggest": {
@@ -22,10 +22,8 @@
         "    info '[Portable Mode] Copying user data...'",
         "    Move-Item \"$env:APPDATA\\CherryStudio\\*\" \"$persist_dir\\data\"",
         "    Remove-Item \"$env:APPDATA\\CherryStudio\" -Recurse -Force",
-        "}",
-        "& \"$bucketsdir\\$bucket\\lib\\redirect.ps1\" -Setup -Paths \"$env:USERPROFILE\\.cherrystudio\""
+        "}"
     ],
-    "pre_uninstall": "& \"$bucketsdir\\$bucket\\lib\\redirect.ps1\" -Teardown",
     "shortcuts": [
         [
             "cherry-studio.exe",

@@ -1,12 +1,12 @@
 {
-    "version": "0.64.0",
+    "version": "0.65.0",
     "description": "The Nanyx programming language: compiles .nyx files to WebAssembly and runs them on an embedded Wasmtime engine",
     "homepage": "https://github.com/nanyx-lang/nanyx",
     "license": "Unknown",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/nanyx-lang/nanyx/releases/download/compiler/0.64.0/nanyx-0.64.0-win-x64.zip",
-            "hash": "13f60bcb4c61d4643a69ee6f2fc964f1640c53d819d3209d2f289a28a9cd3bf5"
+            "url": "https://github.com/nanyx-lang/nanyx/releases/download/compiler/0.65.0/nanyx-0.65.0-win-x64.zip",
+            "hash": "04cb63ab1e400c7c9c9adcdb061b61b6aa10215eb7ff715f7d66960b392213ae"
         }
     },
     "bin": "nanyx.exe",

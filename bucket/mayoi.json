@@ -1,42 +1,44 @@
 {
-    "version": "0.23.7",
-    "description": "A small, fast code editor written in Go, drawing a native GPU UI with no webview and no Electron.",
+    "version": "0.23.8",
+    "description": "Native Go code editor with Vim mode, Git integration, search, terminal, and remote SSH.",
     "homepage": "https://github.com/sorrycc/Mayoi",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/sorrycc/Mayoi/releases/download/v0.23.7/mayoi-0.23.7-windows-amd64.tar.gz",
-            "hash": "7a54aa52a7faf21e1288e6806b10f2b805038208886ccacfbb958623cc32287c"
+            "url": "https://github.com/sorrycc/Mayoi/releases/download/v0.23.8/mayoi-0.23.8-windows-amd64.tar.gz",
+            "hash": "6036f331c87a956f8603b8921c55a9e80d350aa058dbb067597100c0cfba646c",
+            "bin": "Mayoi.exe",
+            "shortcuts": [
+                [
+                    "Mayoi.exe",
+                    "Mayoi"
+                ]
+            ]
         },
         "arm64": {
-            "url": "https://github.com/sorrycc/Mayoi/releases/download/v0.23.7/mayoi-0.23.7-windows-arm64.tar.gz",
-            "hash": "19734c016d8abf48fe00836a2dacc7e2ac7f35b46467339516d179bd44da454a"
+            "url": "https://github.com/sorrycc/Mayoi/releases/download/v0.23.8/mayoi-0.23.8-windows-arm64.tar.gz",
+            "hash": "ef01defe5580b9249de4c7c220643a7577ddb9befcd492f7d874adcd94929a88",
+            "bin": "Mayoi.exe",
+            "shortcuts": [
+                [
+                    "Mayoi.exe",
+                    "Mayoi"
+                ]
+            ]
         }
     },
-    "bin": "Mayoi.exe",
-    "shortcuts": [
-        [
-            "Mayoi.exe",
-            "Mayoi"
-        ]
-    ],
-    "checkver": "github",
+    "checkver": {
+        "github": "https://github.com/sorrycc/Mayoi"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/sorrycc/Mayoi/releases/download/v$version/mayoi-$version-windows-amd64.tar.gz",
-                "hash": {
-                    "url": "https://github.com/sorrycc/Mayoi/releases/download/v$version/SHA256SUMS",
-                    "regex": "$sha256\\s+mayoi-$version-windows-amd64\\.tar\\.gz"
-                }
+                "url": "https://github.com/sorrycc/Mayoi/releases/download/v$version/mayoi-$version-windows-amd64.tar.gz"
             },
             "arm64": {
-                "url": "https://github.com/sorrycc/Mayoi/releases/download/v$version/mayoi-$version-windows-arm64.tar.gz",
-                "hash": {
-                    "url": "https://github.com/sorrycc/Mayoi/releases/download/v$version/SHA256SUMS",
-                    "regex": "$sha256\\s+mayoi-$version-windows-arm64\\.tar\\.gz"
-                }
+                "url": "https://github.com/sorrycc/Mayoi/releases/download/v$version/mayoi-$version-windows-arm64.tar.gz"
             }
         }
-    }
+    },
+    "notes": "Mayoi includes its own signed in-app updater. Scoop can also manage the installed version; avoid running both update mechanisms at the same time."
 }

@@ -1,20 +1,22 @@
 {
     "version": "1.4.9",
-    "description": "The next-generation Markdown editor with an AI writing assistant.",
-    "homepage": "https://textus.catvinci.com/",
+    "description": "The next-generation Markdown editor, with an AI writing assistant.",
+    "homepage": "https://textus.catvinci.com",
     "license": "MIT",
-    "suggest": {
-        "webview2": "extras/webview2"
-    },
     "architecture": {
         "64bit": {
             "url": "https://github.com/CatVinci-Studio/Textus/releases/download/v1.4.9/Textus_1.4.9_x64-setup.exe#/dl.7z",
             "hash": "f44121eefd8c83c7012b4f4dd121f051bb316e7eb7a279b4b73cc189e007bc54"
+        },
+        "arm64": {
+            "url": "https://github.com/CatVinci-Studio/Textus/releases/download/v1.4.9/Textus_1.4.9_arm64-setup.exe#/dl.7z",
+            "hash": "4dbf3d7b27aabe12626ef59ee07af196067696c7ade7ea21074ca0609323a1c5"
         }
     },
-    "installer": {
-        "script": "Remove-Item \"$dir\\`$PLUGINSDIR\" -Recurse -Force -ErrorAction SilentlyContinue"
-    },
+    "pre_install": [
+        "Remove-Item \"$dir\\`$*\", \"$dir\\uninst*\" -Force -Recurse",
+        "Set-Content -LiteralPath \"$dir\\managed-by-package-manager\" -Value \"scoop\" -Encoding ASCII"
+    ],
     "shortcuts": [
         [
             "textus.exe",
@@ -28,6 +30,9 @@
         "architecture": {
             "64bit": {
                 "url": "https://github.com/CatVinci-Studio/Textus/releases/download/v$version/Textus_$version_x64-setup.exe#/dl.7z"
+            },
+            "arm64": {
+                "url": "https://github.com/CatVinci-Studio/Textus/releases/download/v$version/Textus_$version_arm64-setup.exe#/dl.7z"
             }
         }
     }

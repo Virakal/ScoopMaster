@@ -1,7 +1,7 @@
 {
     "version": "5.4.7",
-    "description": "A markdown editor — and the bridge to your LLM. Local-first, MIT, ~15 MB. Bundled MCP server lets Claude Code / Codex / Cursor drive your vault directly. 14 AI providers BYOK.",
-    "homepage": "https://github.com/zhitongblog/solomd",
+    "description": "Free, open-source Markdown editor with live preview, math, diagrams and export.",
+    "homepage": "https://solomd.app",
     "license": "MIT",
     "architecture": {
         "64bit": {
@@ -13,14 +13,16 @@
             "hash": "19f1b4aa7d4c092f77d369bc9c63868eb9603ca8cb4bd95132812eb2814a97df"
         }
     },
-    "bin": "SoloMD.exe",
+    "bin": "solomd-mcp.exe",
     "shortcuts": [
         [
             "SoloMD.exe",
             "SoloMD"
         ]
     ],
-    "checkver": "github",
+    "checkver": {
+        "github": "https://github.com/zhitongblog/solomd"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
@@ -29,7 +31,9 @@
             "arm64": {
                 "url": "https://github.com/zhitongblog/solomd/releases/download/v$version/SoloMD_$version_arm64-portable.zip"
             }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
         }
-    },
-    "notes": "Home page: https://solomd.app"
+    }
 }

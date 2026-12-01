@@ -1,13 +1,13 @@
 {
-    "version": "0.1.0",
+    "version": "0.1.5",
     "description": "Reopens your terminal tabs, and the coding agent sessions in them, after the terminal closes or the computer restarts.",
     "homepage": "https://github.com/gloomydumber/kaeru",
     "license": "MIT",
     "notes": "Run `kaeru install` once to set kaeru up.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/gloomydumber/kaeru/releases/download/v0.1.0/kaeru-x86_64-pc-windows-msvc.zip",
-            "hash": "183acaac42da01150fcf37a5bea0594d315547861bb6fa250841fde9bad5c9ee"
+            "url": "https://github.com/gloomydumber/kaeru/releases/download/v0.1.5/kaeru-x86_64-pc-windows-msvc.zip",
+            "hash": "66f322467ddc9fee808541eed20adf095459caf023faf7ca032cf67659653629"
         }
     },
     "bin": "kaeru.exe",
