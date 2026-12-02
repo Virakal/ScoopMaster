@@ -1,8 +1,15 @@
 {
     "version": "0.5.9",
-    "description": "A Flutter-based cross-platform Clash GUI client",
+    "description": "Community fork of FlClash, a multi-platform Mihomo client with subscription import, rule routing and Android specific tweaks.",
     "homepage": "https://github.com/pluralplay/FlClashX",
-    "license": "GPL-3.0-or-later",
+    "license": {
+        "identifier": "GPL-3.0-only",
+        "url": "https://github.com/pluralplay/FlClashX/blob/main/LICENSE"
+    },
+    "notes": [
+        "The Mihomo core is bundled as 'FlClashCore.exe' in the app folder.",
+        "TUN mode and system proxy takeover may require running FlClashX as Administrator."
+    ],
     "architecture": {
         "64bit": {
             "url": "https://github.com/pluralplay/FlClashX/releases/download/v0.5.9/FlClashX-windows-amd64.zip",
@@ -13,32 +20,14 @@
             "hash": "ce17800710790549039eff03648ee0437e73105d4c1b4966aa014a0ea533b35e"
         }
     },
+    "bin": "FlClashX.exe",
     "shortcuts": [
         [
             "FlClashX.exe",
             "FlClashX"
         ]
     ],
-    "installer": {
-        "script": [
-            ". \"$bucketsdir\\$bucket\\bin\\utils.ps1\"",
-            "New-PersistDirectory \"$env:APPDATA\\com.follow\\clashx\" \"$persist_dir\\AppData\" -Migrate"
-        ]
-    },
-    "pre_uninstall": [
-        "while (Get-Service -Name 'FlClashHelperService' -ErrorAction SilentlyContinue) {",
-        "    Invoke-ExternalCommand 'sc.exe' -ArgumentList @('stop', 'FlClashHelperService') -RunAs -Quiet",
-        "    Invoke-ExternalCommand 'sc.exe' -ArgumentList @('delete', 'FlClashHelperService') -RunAs -Quiet",
-        "}",
-        "$bucket = $install.bucket",
-        ". \"$bucketsdir\\$bucket\\bin\\utils.ps1\"",
-        "Stop-App",
-        "Remove-Junction \"$env:APPDATA\\com.follow\\clashx\"",
-        "Remove-EmptyDirectory \"$env:APPDATA\\com.follow\""
-    ],
-    "checkver": {
-        "github": "https://github.com/pluralplay/FlClashX"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {

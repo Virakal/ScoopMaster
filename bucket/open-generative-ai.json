@@ -1,12 +1,12 @@
 {
-    "version": "2.0.0",
+    "version": "2.1.0",
     "description": "Open-source AI image, video, audio, and lip sync studio.",
     "homepage": "https://github.com/Anil-matcha/Open-Generative-AI",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Anil-matcha/Open-Generative-AI/releases/download/v2.0.0/Open.Generative.AI.Setup.2.0.0.exe#/dl.7z",
-            "hash": "b6484b94667dfa70b1e96ad163f39890ae60b22955f2b82c909872ca27371fbf"
+            "url": "https://github.com/Anil-matcha/Open-Generative-AI/releases/download/v2.1.0/Open.Generative.AI.Setup.2.1.0.exe#/dl.7z",
+            "hash": "35011e3dfdb4040b91d4c1b6745c62f231c1486de48c2a6692477fcb398eede4"
         }
     },
     "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",

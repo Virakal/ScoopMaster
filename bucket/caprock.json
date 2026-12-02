@@ -1,23 +1,23 @@
 {
-    "version": "0.208.0",
+    "version": "0.210.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/dspv/caprock/releases/download/v0.208.0/caprock_0.208.0_windows_amd64.zip",
+            "url": "https://github.com/dspv/caprock/releases/download/v0.210.0/caprock_0.210.0_windows_amd64.zip",
             "bin": [
                 "caprock-hook.exe",
                 "caprock-pty-host.exe",
                 "caprock.exe"
             ],
-            "hash": "7b8cce84e23052900294af436edba3ade279a8f59d0ca38a757ae27b631bd3d0"
+            "hash": "686906b4c408a005d7d7e21fadee9a74a124de431fa2222dceaf84e1a3003eb3"
         },
         "arm64": {
-            "url": "https://github.com/dspv/caprock/releases/download/v0.208.0/caprock_0.208.0_windows_arm64.zip",
+            "url": "https://github.com/dspv/caprock/releases/download/v0.210.0/caprock_0.210.0_windows_arm64.zip",
             "bin": [
                 "caprock-pty-host.exe",
                 "caprock-hook.exe",
                 "caprock.exe"
             ],
-            "hash": "9350ce3c05837e93053dc09b4fd747d5232287397fab1a0db43796064ff1b49d"
+            "hash": "050415e0f1f2d4954a22b4a8274e41bfea7b7b1d0acde1bce2497ab609060e7d"
         }
     },
     "homepage": "https://caprock.dev",

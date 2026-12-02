@@ -1,10 +1,10 @@
 {
-    "version": "1.2.6",
+    "version": "1.2.7",
     "description": "CC GUI Desktop - A desktop application for Claude Code",
     "homepage": "https://github.com/zhukunpenglinyutong/desktop-cc-gui",
     "license": "MIT",
-    "url": "https://github.com/zhukunpenglinyutong/desktop-cc-gui/releases/download/v1.2.6/CC.GUI_1.2.6_x64-setup.exe",
-    "hash": "ce05fa56c6da799d9bed30501457db8e9baa4b89fda2a2680e011d425f3f34c1",
+    "url": "https://github.com/zhukunpenglinyutong/desktop-cc-gui/releases/download/v1.2.7/CC.GUI_1.2.7_x64-setup.exe",
+    "hash": "c9647d6ae71cdd01d8af43017b701f9c0f3b6b761cea11300c7dd8ae51b74c52",
     "installer": {
         "script": [
             "Expand-7zipArchive -Path \"$dir\\$fname\" -Removal",

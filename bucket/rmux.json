@@ -1,13 +1,13 @@
 {
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Terminal multiplexer with a tmux-style CLI, daemon runtime, and native Windows support.",
   "homepage": "https://rmux.io",
   "license": "MIT OR Apache-2.0",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Helvesec/rmux/releases/download/v0.10.0/rmux-0.10.0-windows-x86_64.zip",
-      "hash": "e315e2d51d927ba9621732812c0f932c862d05f4b677dbf3cab76f0d27372a70",
-      "extract_dir": "rmux-0.10.0-windows-x86_64"
+      "url": "https://github.com/Helvesec/rmux/releases/download/v0.11.0/rmux-0.11.0-windows-x86_64.zip",
+      "hash": "bfe6fc05b5adfdc50106844efa8643e4aeae081f41780257eaefd77f083e0614",
+      "extract_dir": "rmux-0.11.0-windows-x86_64"
     }
   },
   "depends": "vcredist2022",

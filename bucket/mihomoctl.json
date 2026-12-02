@@ -1,16 +1,16 @@
 {
-    "version": "1.4.0",
+    "version": "1.5.0",
     "description": "Mihomo（Clash.Meta）CLI 控制工具，通过 RESTful API 管理代理、查看日志和运行状态",
     "homepage": "https://github.com/inobit/mihomoctl",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/inobit/mihomoctl/releases/download/v1.4.0/mihomoctl_1.4.0_windows_amd64.zip",
-            "hash": "dcaf0b652e31785487e80f71b43da28460e7cbadf730eca5ccbd283f037eaf18"
+            "url": "https://github.com/inobit/mihomoctl/releases/download/v1.5.0/mihomoctl_1.5.0_windows_amd64.zip",
+            "hash": "df0719b25a7519d1c7ae741c4e93d54219f1c277e92c747f4bf06896a3572e96"
         },
         "arm64": {
-            "url": "https://github.com/inobit/mihomoctl/releases/download/v1.4.0/mihomoctl_1.4.0_windows_arm64.zip",
-            "hash": "26e0dff1865f0f1e27de192205300691a00a69f6178f0c1970c7579ed2c5c460"
+            "url": "https://github.com/inobit/mihomoctl/releases/download/v1.5.0/mihomoctl_1.5.0_windows_arm64.zip",
+            "hash": "075897509b044fe1d88bf0f2cbefcd497195523441a5b79c280e59aa476e97a8"
         }
     },
     "bin": "mihomoctl.exe",

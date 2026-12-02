@@ -1,57 +1,76 @@
 {
-    "version": "2.0.2",
-    "description": "An open-source, privacy-focused voice-input application",
-    "homepage": "https://github.com/Open-Less/openless",
+    "version": "2.0.3",
+    "description": "开源跨平台语音输入，把你的话变成可用的 AI Prompt",
+    "homepage": "https://openless.top/",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Open-Less/openless/releases/download/v2.0.2-tauri/OpenLess_2.0.2+build.20261115_x64_en-US.msi",
-            "hash": "b09dac8415b377774b3b2853ebe2b439bbefb7876e861ae26fb1994cba8d00fb"
+            "url": "https://github.com/Open-Less/openless/releases/download/v2.0.3-tauri/OpenLess_2.0.3_x64-setup.exe#/dl.7z",
+            "hash": "5f22b99d68115d0b9821e842abf5ac854a9b2de1300a3120150a3f3473e0599c"
         }
     },
-    "extract_dir": "PFiles\\OpenLess",
-    "bin": [
-        [
-            "openless.exe",
-            "openless"
+    "installer": {
+        "script": [
+            "Remove-Item \"$dir\\`$PLUGINSDIR\" -Recurse -Force -ErrorAction SilentlyContinue",
+            "if (Test-Path \"$dir\\windows-ime\\x64\\OpenLessIme.dll.new\") {",
+            "    Rename-Item -Path \"$dir\\windows-ime\\x64\\OpenLessIme.dll.new\" -NewName \"OpenLessIme.dll\" -Force",
+            "}",
+            "if (Test-Path \"$dir\\windows-ime\\x86\\OpenLessIme.dll.new\") {",
+            "    Rename-Item -Path \"$dir\\windows-ime\\x86\\OpenLessIme.dll.new\" -NewName \"OpenLessIme.dll\" -Force",
+            "}"
         ]
+    },
+    "pre_install": [
+        "if (!(Test-Path \"$persist_dir\\.openless\")) {",
+        "    $oldConfig = \"$env:USERPROFILE\\.openless\"",
+        "    if (Test-Path $oldConfig) {",
+        "        info 'Migrating existing config from %USERPROFILE%\\.openless'",
+        "        Copy-Item -Path $oldConfig -Destination \"$persist_dir\\.openless\" -Recurse -Force",
+        "    } else {",
+        "        New-Item -ItemType Directory -Path \"$persist_dir\\.openless\" -Force | Out-Null",
+        "    }",
+        "}"
     ],
+    "post_install": [
+        "$configPath = \"$persist_dir\\.openless\"",
+        "$symlinkPath = \"$env:USERPROFILE\\.openless\"",
+        "if (Test-Path $symlinkPath) {",
+        "    $item = Get-Item $symlinkPath -Force",
+        "    if ($item.LinkType -ne 'Junction' -and $item.LinkType -ne 'SymbolicLink') {",
+        "        warn 'Existing .openless is not a symlink, skipping'",
+        "    }",
+        "} else {",
+        "    New-Item -ItemType Junction -Path $symlinkPath -Target $configPath -Force | Out-Null",
+        "    info 'Created junction: %USERPROFILE%\\.openless -> persist\\.openless'",
+        "}"
+    ],
+    "pre_uninstall": [
+        "$symlinkPath = \"$env:USERPROFILE\\.openless\"",
+        "if (Test-Path $symlinkPath) {",
+        "    $item = Get-Item $symlinkPath -Force",
+        "    if ($item.LinkType -eq 'Junction' -or $item.LinkType -eq 'SymbolicLink') {",
+        "        Remove-Item $symlinkPath -Force",
+        "        info 'Removed junction: %USERPROFILE%\\.openless'",
+        "    }",
+        "}"
+    ],
+    "bin": "openless.exe",
     "shortcuts": [
         [
             "openless.exe",
             "OpenLess"
         ]
     ],
-    "post_install": [
-        "$dll64 = \"$dir\\windows-ime\\x64\\OpenLessIme.dll\"",
-        "$dll86 = \"$dir\\windows-ime\\x86\\OpenLessIme.dll\"",
-        "$cmd = \"regsvr32.exe /s `\\`\"$dll64`\\`\"; & `\\`\"$env:SystemRoot\\SysWOW64\\regsvr32.exe`\\`\" /s `\\`\"$dll86`\\`\"\"",
-        "Start-Process powershell -ArgumentList \"-NoProfile -Command `\"$cmd`\"\" -Verb RunAs -Wait"
-    ],
-    "pre_uninstall": [
-        "$dll64 = \"$dir\\windows-ime\\x64\\OpenLessIme.dll\"",
-        "$dll86 = \"$dir\\windows-ime\\x86\\OpenLessIme.dll\"",
-        "$cmd = \"regsvr32.exe /s /u `\\`\"$dll64`\\`\"; & `\\`\"$env:SystemRoot\\SysWOW64\\regsvr32.exe`\\`\" /s /u `\\`\"$dll86`\\`\"\"",
-        "Start-Process powershell -ArgumentList \"-NoProfile -Command `\"$cmd`\"\" -Verb RunAs -Wait"
-    ],
+    "persist": ".openless",
     "checkver": {
-        "script": [
-            "$headers = @{ 'User-Agent' = 'Scoop' }",
-            "$release = Invoke-RestMethod -Headers $headers -Uri 'https://api.github.com/repos/Open-Less/openless/releases/latest'",
-            "$tag = $release.tag_name",
-            "$asset = ($release.assets | Where-Object { $_.name -like 'OpenLess_*_x64_en-US.msi' } | Select-Object -First 1).name",
-            "Write-Output \"$asset $tag\""
-        ],
-        "regex": "^OpenLess_(?<version>[\\d.]+)(?<build>\\+build\\.[0-9]+)?_x64_en-US\\.msi (?<tag>v[\\d.]+-tauri)$"
+        "github": "https://github.com/Open-Less/openless",
+        "regex": "v([\\d.]+)-tauri"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Open-Less/openless/releases/download/$matchTag/OpenLess_$version$matchBuild_x64_en-US.msi"
+                "url": "https://github.com/Open-Less/openless/releases/download/v$version-tauri/OpenLess_$version_x64-setup.exe#/dl.7z"
             }
-        },
-        "hash": {
-            "url": "https://github.com/Open-Less/openless/releases/download/$matchTag/SHA256SUMS"
         }
     }
 }
