@@ -1,27 +1,27 @@
 {
-    "version": "0.10.2",
-    "description": "Desktop app for skillshare CLI.",
-    "homepage": "https://github.com/runkids/skillshare-app",
-    "license": "MIT",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/runkids/skillshare-app/releases/download/v0.10.2/skillshare_0.10.2_x64-setup.exe#/dl.7z",
-            "hash": "3043370e750aa7c23fe88332b9c197880ee8870a0fba7b0985ee0d095bf65314"
-        }
-    },
-    "post_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\uninstall.exe\" -Force -Recurse -ErrorAction SilentlyContinue",
-    "shortcuts": [
-        [
-            "skillshare-app.exe",
-            "Skillshare App"
-        ]
-    ],
-    "checkver": "github",
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/runkids/skillshare-app/releases/download/v$version/skillshare_$version_x64-setup.exe#/dl.7z"
-            }
-        }
+  "version": "0.10.2",
+  "description": "Desktop app for skillshare CLI.",
+  "homepage": "https://github.com/runkids/skillshare-app",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/runkids/skillshare-app/releases/download/v0.10.2/skillshare_0.10.2_x64-setup.exe#/dl.7z",
+      "hash": "3043370e750aa7c23fe88332b9c197880ee8870a0fba7b0985ee0d095bf65314"
     }
+  },
+  "post_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\uninstall.exe\" -Force -Recurse -ErrorAction SilentlyContinue",
+  "shortcuts": [
+    [
+      "skillshare-app.exe",
+      "Skillshare App"
+    ]
+  ],
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/runkids/skillshare-app/releases/download/v$version/skillshare_$version_x64-setup.exe#/dl.7z"
+      }
+    }
+  }
 }

@@ -1,0 +1,45 @@
+{
+    "version": "0.41.50",
+    "description": "Desktop app for computer-use agents: local sandboxes, remote computers and agent skills",
+    "homepage": "https://cua.ai",
+    "license": "FSL-1.1-MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/trycua/cua/releases/download/cua-spaces-v0.41.50/Cua-Spaces-Setup-0.41.50-x64.exe#/dl.7z",
+            "hash": "75a10fa5d230aab628a82b853a8a0c4355ae2939641ca1dd95738133fa2571e6"
+        },
+        "arm64": {
+            "url": "https://github.com/trycua/cua/releases/download/cua-spaces-v0.41.50/Cua-Spaces-Setup-0.41.50-arm64.exe#/dl.7z",
+            "hash": "e4606a4d1651a625160902ab8e1ea4487cd64a8aef863d0e51fda1772eeedeb4"
+        }
+    },
+    "installer": {
+        "script": [
+            "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-*.7z\" \"$dir\"",
+            "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\" -Force -Recurse -ErrorAction SilentlyContinue"
+        ]
+    },
+    "shortcuts": [
+        [
+            "Cua Spaces.exe",
+            "Cua Spaces"
+        ]
+    ],
+    "checkver": {
+        "url": "https://github.com/trycua/cua/releases/download/cua-spaces-latest/latest.yml",
+        "regex": "version:\\s+([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/trycua/cua/releases/download/cua-spaces-v$version/Cua-Spaces-Setup-$version-x64.exe#/dl.7z"
+            },
+            "arm64": {
+                "url": "https://github.com/trycua/cua/releases/download/cua-spaces-v$version/Cua-Spaces-Setup-$version-arm64.exe#/dl.7z"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt"
+        }
+    }
+}

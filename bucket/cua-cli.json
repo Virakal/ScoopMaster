@@ -1,0 +1,39 @@
+{
+    "version": "0.31.12",
+    "description": "Command line for Cua: sandboxes, Spaces, agents and the cua daemon",
+    "homepage": "https://cua.ai",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/trycua/cua/releases/download/cua-sdk-v0.31.12/cua-cli-0.31.12-windows-x64.zip",
+            "hash": "351e293e6fa03a64586adfb9ff15f9d1c24084c0563673830f959f24991ac538"
+        },
+        "arm64": {
+            "url": "https://github.com/trycua/cua/releases/download/cua-sdk-v0.31.12/cua-cli-0.31.12-windows-arm64.zip",
+            "hash": "bf335d3e65a56519a087486f64a7ad09ed451e62aead79e941bbcfb6d9db12af"
+        }
+    },
+    "bin": "cua.exe",
+    "checkver": {
+        "script": [
+            "$h = @{ 'User-Agent' = 'Scoop' }",
+            "if ($env:GITHUB_TOKEN) { $h['Authorization'] = \"token $env:GITHUB_TOKEN\" }",
+            "$rels = Invoke-RestMethod 'https://api.github.com/repos/trycua/cua/releases?per_page=100' -Headers $h -TimeoutSec 15",
+            "($rels | Where-Object { $_.tag_name -match '^cua-sdk-v[\\d.]+$' } | ForEach-Object { $_.tag_name -replace '^cua-sdk-v', '' } | Sort-Object { [version]$_ } -Descending | Select-Object -First 1)"
+        ],
+        "regex": "([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/trycua/cua/releases/download/cua-sdk-v$version/cua-cli-$version-windows-x64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/trycua/cua/releases/download/cua-sdk-v$version/cua-cli-$version-windows-arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt"
+        }
+    }
+}

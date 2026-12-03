@@ -1,10 +1,10 @@
 {
-    "version": "6.5.1",
+    "version": "6.5.2",
     "description": "One-click install AI Agents (Claude Code, OpenClaw, Hermes Agent, etc.)",
     "homepage": "https://github.com/edison7009/EchoBird",
     "license": "MIT",
-    "url": "https://github.com/edison7009/EchoBird/releases/download/v6.5.1/EchoBird_6.5.1_Windows_x64-setup.exe",
-    "hash": "6f8e35baca6cb2c7bec83f8ea83ba90fe2e7a5022e6427a921993140fc8fab33",
+    "url": "https://github.com/edison7009/EchoBird/releases/download/v6.5.2/EchoBird_6.5.2_Windows_x64-setup.exe",
+    "hash": "11f1a22077e7837f5a609ff2f6d2fac935d1cb384df2c3d0d09be586bef6414f",
     "installer": {
         "script": "Expand-7zipArchive \"$dir\\$fname\" \"$dir\""
     },

@@ -1,24 +1,24 @@
 {
-    "version": "1.14.6",
-    "description": "AI code review CLI that combines a deterministic pipeline with an LLM agent to produce precise, line-level comments.",
-    "homepage": "https://open-codereview.ai",
+    "version": "1.14.8",
+    "description": "A hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset.",
+    "homepage": "https://github.com/alibaba/open-code-review",
     "license": "Apache-2.0",
-    "suggest": {
-        "git": "main/git"
-    },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.6/opencodereview-windows-amd64.exe#/ocr.exe",
-            "hash": "15793e1bc2ca115d42db6001888f51670166161b4cd8f45d46f5ab6a41cadf57"
+            "url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.8/opencodereview-windows-amd64.exe#/ocr.exe",
+            "hash": "5c5c6475c4c3131620c2f2dd33cba92fbe5e554430454cb0ba01e01c3fccd1a3",
+            "bin": "ocr.exe"
         },
         "arm64": {
-            "url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.6/opencodereview-windows-arm64.exe#/ocr.exe",
-            "hash": "289a12a3595a42b3c9ca89d3f189ea7c69b2c602d2126c9094050cd43c6b81e6"
+            "url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.8/opencodereview-windows-arm64.exe#/ocr.exe",
+            "hash": "b37bf33b8ab822670813b68e30a190045b6d951888d32edc4fe6db928c205d2f",
+            "bin": "ocr.exe"
         }
     },
-    "bin": "ocr.exe",
+    "persist": ".opencodereview",
     "checkver": {
-        "github": "https://github.com/alibaba/open-code-review"
+        "url": "https://api.github.com/repos/alibaba/open-code-review/releases/latest",
+        "regex": "\"tag_name\":\"v?([^\"]+)\""
     },
     "autoupdate": {
         "architecture": {

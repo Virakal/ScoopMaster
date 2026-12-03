@@ -1,0 +1,40 @@
+{
+    "version": "0.0.380-main-eac749048f47",
+    "description": "Anima, a formally verified systems and UML modeling language: checker, bytecode VM, native compiler and language server in one executable. Nightly build from main.",
+    "homepage": "https://github.com/xiongnemo/anima",
+    "license": "Unknown",
+    "notes": [
+        "This is a prerelease built from main; there is no stable anima yet.",
+        "'anima build' compiles through C to a native executable and needs a C compiler with OpenSSL 3 and libgc (MSYS2, or Visual Studio with vcpkg): https://github.com/xiongnemo/anima/blob/main/docs/backends.md. 'anima check' and 'anima run' need nothing else.",
+        "The VS Code / Cursor extension (the anima-lang .vsix on the release page) uses this anima from PATH."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/xiongnemo/anima/releases/download/v0.0.380-main-eac749048f47/anima_v0.0.380-main-eac749048f47_windows_amd64.zip",
+            "hash": "20ca9f01b6bce226c5be73235fad6017882954862f1e2b8655b44da1a9a09b3d"
+        },
+        "arm64": {
+            "url": "https://github.com/xiongnemo/anima/releases/download/v0.0.380-main-eac749048f47/anima_v0.0.380-main-eac749048f47_windows_arm64.zip",
+            "hash": "0f81af51f5555854555fff11e623d1eb38a57dfd29e653362408cf347419d426"
+        }
+    },
+    "bin": "anima.exe",
+    "checkver": {
+        "script": [
+            "$headers = @{ Accept = 'application/vnd.github+json' }",
+            "if ($token = Get-GitHubToken) { $headers.Authorization = \"token $token\" }",
+            "(Invoke-WebRequest -UseBasicParsing -Headers $headers -Uri 'https://api.github.com/repos/xiongnemo/anima/releases').Content"
+        ],
+        "regex": "(?s)\"tag_name\":\\s*\"v(?<version>[^\"]+)\"(?:(?!\"tag_name\").)*?\"prerelease\":\\s*true(?:(?!\"tag_name\").)*?\"name\":\\s*\"anima_v\\k<version>_windows_amd64\\.zip\""
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/xiongnemo/anima/releases/download/v$version/anima_v$version_windows_amd64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/xiongnemo/anima/releases/download/v$version/anima_v$version_windows_arm64.zip"
+            }
+        }
+    }
+}
