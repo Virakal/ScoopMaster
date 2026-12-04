@@ -1,17 +1,17 @@
 {
   "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
-  "version": "1.28.1",
+  "version": "1.29.0",
   "description": "Tree-sitter language pack CLI - download and manage 371 parser grammars",
   "homepage": "https://github.com/xberg-io/tree-sitter-language-pack",
   "license": "MIT|Apache-2.0",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v1.28.1/ts-pack-x86_64-pc-windows-msvc.zip",
-      "hash": "d85ce128b5562cf7cc0c0d4e0dec70a3cfa366939472561da3783b3d5accc749"
+      "url": "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v1.29.0/ts-pack-x86_64-pc-windows-msvc.zip",
+      "hash": "5e438714a37590f7a9087347104d8db7636321e4fd688620e655babadc2dabd0"
     },
     "arm64": {
-      "url": "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v1.28.1/ts-pack-aarch64-pc-windows-msvc.zip",
-      "hash": "f14ef83d7a28b651d6f28b69969578b72726aab584c4dc767a2c9ffa12bc9a53"
+      "url": "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v1.29.0/ts-pack-aarch64-pc-windows-msvc.zip",
+      "hash": "4ca3808844a33c8d073d21abe486a9da35f9ddbb808049908582a106db45e235"
     }
   },
   "bin": "ts-pack.exe",

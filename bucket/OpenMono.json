@@ -45,6 +45,7 @@
             "}"
         ]
     },
+    "post_install": "iwr 'https://raw.githubusercontent.com/anomalyco/openmono/refs/heads/dev/OFL.txt' -OutFile \"$dir\\OFL.txt\"",
     "pre_uninstall": [
         "$fontInstallDir = if ($global) { \"$env:windir\\Fonts\" } else { \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\" }",
         "Get-ChildItem $dir -Filter '*.ttf' | ForEach-Object {",

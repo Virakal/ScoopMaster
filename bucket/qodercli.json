@@ -1,23 +1,38 @@
 {
-    "version": "1.1.104",
-    "description": "Qoder AI CLI tool - Terminal-based AI assistant for code development.",
-    "homepage": "https://qoder.com/cli",
-    "license": "Proprietary",
+    "version": "1.1.105",
+    "description": "Qoder CLI - An AI programming assistant for intelligent code editing and analysis.",
+    "homepage": "https://qoder.com",
+    "license": "Unlicense",
     "architecture": {
         "64bit": {
-            "url": "https://download.qoder.com/qodercli/releases/1.1.104/qodercli-windows-x64.zip",
-            "hash": "88fa82e683bd893a6ee1564ed18652f9bebbd5ce645f1382c356a49dd935f959"
+            "url": "https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/releases/1.1.105/qodercli-windows-x64.zip",
+            "hash": "01a0924321c57557edbbc36db57b79b7deae27481e52d486441b1d71d6ea84bb"
         }
     },
+    "pre_install": [
+        "$exe = Get-ChildItem \"$dir\\qodercli.exe\" -ErrorAction SilentlyContinue",
+        "if (-not $exe) { $exe = Get-ChildItem \"$dir\\*.exe\" | Select-Object -First 1 }",
+        "if ($exe) { Rename-Item $exe.FullName 'qodercli.exe' -Force }"
+    ],
     "bin": "qodercli.exe",
+    "shortcuts": [
+        [
+            "qodercli.exe",
+            "Qoder CLI"
+        ]
+    ],
     "checkver": {
         "url": "https://download.qoder.com/qodercli/channels/manifest.json",
-        "regex": "/releases/([\\d.]+)/qodercli-windows"
+        "jsonpath": "$.latest"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://download.qoder.com/qodercli/releases/$version/qodercli-windows-x64.zip"
+                "url": "https://qoder-ide.oss-accelerate.aliyuncs.com/qodercli/releases/$version/qodercli-windows-x64.zip",
+                "hash": {
+                    "url": "https://download.qoder.com/qodercli/channels/manifest.json",
+                    "jsonpath": "$.files[?(@.os == 'windows' && @.arch == 'amd64' && @.variant == 'standard')].sha256"
+                }
             }
         }
     }

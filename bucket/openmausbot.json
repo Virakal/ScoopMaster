@@ -1,33 +1,36 @@
 {
-    "version": "0.1.192",
-    "description": "Open-source Grok Bot alternative: a local-first chat app running a team of AI agents, each with its own computer.",
-    "homepage": "https://mausbot.com",
+    "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+    "version": "0.1.193",
+    "description": "A desktop chat app for running AI agents with access to a virtual machine.",
+    "homepage": "https://github.com/milind-soni/OpenMausBot",
     "license": "Apache-2.0",
+    "notes": "Use 'scoop update openmausbot' to update this installation.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.192/OpenMausBot-setup.exe#/dl.7z",
-            "hash": "076f8277cd93f6787d5508550d61f4d2118dfad9605509885b12025560f34ee4"
+            "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.193/OpenMausBot-0.1.193-setup.exe",
+            "hash": "0a8481f25dc1dd0e8a92ac0b5fa462865a9e00655a49d94d64056a088db4cf2f"
         }
     },
+    "depends": "7zip",
     "pre_install": [
-        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\" -Removal",
-        "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\" -Recurse -Force -ErrorAction SilentlyContinue"
+        "$payload = Join-Path $dir '$PLUGINSDIR\\app-64.7z'",
+        "Expand-7zipArchive -Path \"$dir\\$fname\" -DestinationPath $dir -Switches '-i!$PLUGINSDIR\\app-64.7z -ir!resources\\*' -Removal -ErrorAction Stop",
+        "Expand-7zipArchive -Path $payload -DestinationPath $dir -Removal -ErrorAction Stop",
+        "Remove-Item -LiteralPath (Split-Path $payload) -Force -ErrorAction Stop"
     ],
+    "bin": "OpenMausBot.exe",
     "shortcuts": [
         [
             "OpenMausBot.exe",
             "OpenMausBot"
         ]
     ],
-    "checkver": {
-        "github": "https://github.com/milind-soni/OpenMausBot"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v$version/OpenMausBot-setup.exe#/dl.7z"
+                "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v$version/OpenMausBot-$version-setup.exe"
             }
         }
-    },
-    "notes": "Bots drive the claude, codex or grok CLI already installed on this machine. State lives in %USERPROFILE%\\.openmausbot."
+    }
 }
