@@ -1,16 +1,16 @@
 {
-    "version": "0.16.1",
+    "version": "0.16.2",
     "description": "Send secrets and files through encrypted links that expire",
     "homepage": "https://nylzo.com",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/misaon/nylzo/releases/download/v0.16.1/nylzo_0.16.1_windows_amd64.zip",
-            "hash": "52071d62833ef5bf319a0706a35efd69fd0347a35eb3c96707afc67ae2e99ed7"
+            "url": "https://github.com/misaon/nylzo/releases/download/v0.16.2/nylzo_0.16.2_windows_amd64.zip",
+            "hash": "cb5f907519ae5ab3ae337b7acf3c9979d7b7d03ade4244841c0cdcab57e541cf"
         },
         "arm64": {
-            "url": "https://github.com/misaon/nylzo/releases/download/v0.16.1/nylzo_0.16.1_windows_arm64.zip",
-            "hash": "caaddc7c09362e1b266c3316fffef91af9cb3c1fcfdfc94389d3b9d00c251e9b"
+            "url": "https://github.com/misaon/nylzo/releases/download/v0.16.2/nylzo_0.16.2_windows_arm64.zip",
+            "hash": "6d41179b1721b6af9054ffdca87ff9612564bb3630dea96af885d97ddfb00643"
         }
     },
     "bin": "nylzo.exe"

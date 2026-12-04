@@ -1,44 +1,44 @@
 {
-    "version": "7.5.0",
-    "description": "A messaging app with a focus on speed and security",
-    "homepage": "https://telegram.org",
-    "license": "GPL-3.0-only",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.0/td-setup-win-x64-7.5.0.exe",
-            "hash": "f088c678037458451f7f4a65b87685ea75d33f4212951777c1200b97b52b55a5"
-        },
-        "32bit": {
-            "url": "https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.0/td-setup-win-x86-7.5.0.exe",
-            "hash": "65b57a7d714977f6a559e8de1c3babc2de58d2ea245ddfd1c68db127b3412c03"
-        },
-        "arm64": {
-            "url": "https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.0/td-setup-win-arm-7.5.0.exe",
-            "hash": "f4e46e5af3dec051f0e6e3b74bff8867008fd08336fdf6b322f37a66121e53eb"
-        }
+  "version": "7.5.0",
+  "description": "A messaging app with a focus on speed and security",
+  "homepage": "https://telegram.org",
+  "license": "GPL-3.0-only",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.0/td-setup-win-x64-7.5.0.exe",
+      "hash": "f088c678037458451f7f4a65b87685ea75d33f4212951777c1200b97b52b55a5"
     },
-    "innosetup": true,
-    "shortcuts": [
-        [
-            "Telegram.exe",
-            "Telegram"
-        ]
-    ],
-    "persist": "tdata",
-    "checkver": {
-        "github": "https://github.com/telegramdesktop/tdesktop"
+    "32bit": {
+      "url": "https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.0/td-setup-win-x86-7.5.0.exe",
+      "hash": "65b57a7d714977f6a559e8de1c3babc2de58d2ea245ddfd1c68db127b3412c03"
     },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/telegramdesktop/tdesktop/releases/download/v$version/td-setup-win-x64-$version.exe"
-            },
-            "32bit": {
-                "url": "https://github.com/telegramdesktop/tdesktop/releases/download/v$version/td-setup-win-x86-$version.exe"
-            },
-            "arm64": {
-                "url": "https://github.com/telegramdesktop/tdesktop/releases/download/v$version/td-setup-win-arm-$version.exe"
-            }
-        }
+    "arm64": {
+      "url": "https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.0/td-setup-win-arm-7.5.0.exe",
+      "hash": "f4e46e5af3dec051f0e6e3b74bff8867008fd08336fdf6b322f37a66121e53eb"
     }
+  },
+  "innosetup": true,
+  "shortcuts": [
+    [
+      "Telegram.exe",
+      "Telegram"
+    ]
+  ],
+  "persist": "tdata",
+  "checkver": {
+    "github": "https://github.com/telegramdesktop/tdesktop"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/telegramdesktop/tdesktop/releases/download/v$version/td-setup-win-x64-$version.exe"
+      },
+      "32bit": {
+        "url": "https://github.com/telegramdesktop/tdesktop/releases/download/v$version/td-setup-win-x86-$version.exe"
+      },
+      "arm64": {
+        "url": "https://github.com/telegramdesktop/tdesktop/releases/download/v$version/td-setup-win-arm-$version.exe"
+      }
+    }
+  }
 }

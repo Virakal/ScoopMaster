@@ -1,54 +1,54 @@
 {
-  "version": "5.4.11",
-  "description": "A lightweight Markdown and plain text editor built with Tauri 2.",
-  "homepage": "https://solomd.app",
-  "license": "MIT",
-  "architecture": {
-    "64bit": {
-      "url": "https://github.com/zhitongblog/solomd/releases/download/v5.4.11/SoloMD_5.4.11_x64_en-US.msi",
-      "hash": "4ac18bab5ff41e7b222a6508fbfae2aa1d2961bffac2f688cc5c34781e9a65e6"
-    },
-    "arm64": {
-      "url": "https://github.com/zhitongblog/solomd/releases/download/v5.4.11/SoloMD_5.4.11_arm64_en-US.msi",
-      "hash": "26e16fc76352ff34246732b88c78034bfa61fa7d1c1cdeb838c8def6d16065f8"
-    }
-  },
-  "extract_dir": "PFiles\\SoloMD",
-  "installer": {
-    "script": [
-      "# handle runtime cache",
-      "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name apps) scripts/AppsUtils.psm1)",
-      "Mount-ExternalRuntimeData -Source \"$persist_dir\\appdata\" -Target \"$env:LOCALAPPDATA\\app.solomd\"",
-      "Mount-ExternalRuntimeData -Source \"$persist_dir\\userdata\" -Target \"$env:APPDATA\\app.solomd\"",
-      "Remove-Module -Name AppsUtils"
-    ]
-  },
-  "uninstaller": {
-    "script": [
-      "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name apps) scripts/AppsUtils.psm1)",
-      "Dismount-ExternalRuntimeData -Target \"$env:LOCALAPPDATA\\app.solomd\"",
-      "Dismount-ExternalRuntimeData -Target \"$env:APPDATA\\app.solomd\"",
-      "Remove-Module -Name AppsUtils"
-    ]
-  },
-  "bin": "SoloMD.exe",
-  "shortcuts": [
-    [
-      "SoloMD.exe",
-      "SoloMD"
-    ]
-  ],
-  "checkver": {
-    "github": "https://github.com/zhitongblog/solomd"
-  },
-  "autoupdate": {
+    "version": "5.4.11",
+    "description": "A lightweight Markdown and plain text editor built with Tauri 2.",
+    "homepage": "https://solomd.app",
+    "license": "MIT",
     "architecture": {
-      "64bit": {
-        "url": "https://github.com/zhitongblog/solomd/releases/download/v$version/SoloMD_$version_x64_en-US.msi"
-      },
-      "arm64": {
-        "url": "https://github.com/zhitongblog/solomd/releases/download/v$version/SoloMD_$version_arm64_en-US.msi"
-      }
+        "64bit": {
+            "url": "https://github.com/zhitongblog/solomd/releases/download/v5.4.11/SoloMD_5.4.11_x64_en-US.msi",
+            "hash": "4ac18bab5ff41e7b222a6508fbfae2aa1d2961bffac2f688cc5c34781e9a65e6"
+        },
+        "arm64": {
+            "url": "https://github.com/zhitongblog/solomd/releases/download/v5.4.11/SoloMD_5.4.11_arm64_en-US.msi",
+            "hash": "26e16fc76352ff34246732b88c78034bfa61fa7d1c1cdeb838c8def6d16065f8"
+        }
+    },
+    "extract_dir": "PFiles\\SoloMD",
+    "installer": {
+        "script": [
+            "# handle runtime cache",
+            "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name apps) scripts/AppsUtils.psm1)",
+            "Mount-ExternalRuntimeData -Source \"$persist_dir\\appdata\" -Target \"$env:LOCALAPPDATA\\app.solomd\"",
+            "Mount-ExternalRuntimeData -Source \"$persist_dir\\userdata\" -Target \"$env:APPDATA\\app.solomd\"",
+            "Remove-Module -Name AppsUtils"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name apps) scripts/AppsUtils.psm1)",
+            "Dismount-ExternalRuntimeData -Target \"$env:LOCALAPPDATA\\app.solomd\"",
+            "Dismount-ExternalRuntimeData -Target \"$env:APPDATA\\app.solomd\"",
+            "Remove-Module -Name AppsUtils"
+        ]
+    },
+    "bin": "SoloMD.exe",
+    "shortcuts": [
+        [
+            "SoloMD.exe",
+            "SoloMD"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/zhitongblog/solomd"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/zhitongblog/solomd/releases/download/v$version/SoloMD_$version_x64_en-US.msi"
+            },
+            "arm64": {
+                "url": "https://github.com/zhitongblog/solomd/releases/download/v$version/SoloMD_$version_arm64_en-US.msi"
+            }
+        }
     }
-  }
 }
