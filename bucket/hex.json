@@ -1,16 +1,16 @@
 {
-    "version": "3.5.2",
-    "description": "Hex is local voice dictation for Mac, Windows and Linux. Hold a key, speak, and it pastes.",
-    "homepage": "https://anoma.ly/hex",
+    "version": "3.6.0",
+    "description": "Local-first voice dictation with on-device speech recognition.",
+    "homepage": "https://github.com/anomalyco/hex",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/anomalyco/hex/releases/download/v3.5.2/hex-3.5.2-windows-x64.exe#/hex.exe",
-            "hash": "74ec6b4ee62f272198864d469d8af772de5f68a2e873639320c1321eac85db60"
+            "url": "https://github.com/anomalyco/hex/releases/download/v3.6.0/hex-3.6.0-windows-x64.exe#/hex.exe",
+            "hash": "3ef8681cfcb5add6a1b9ce205d782209cc80f64e7d8ca3121c1f2c20262ddd27"
         },
         "arm64": {
-            "url": "https://github.com/anomalyco/hex/releases/download/v3.5.2/hex-3.5.2-windows-arm64.exe#/hex.exe",
-            "hash": "23fb54e659b341ae51bf71305d7fb7d967a7d66d1549604520a7aed01918f5cc"
+            "url": "https://github.com/anomalyco/hex/releases/download/v3.6.0/hex-3.6.0-windows-arm64.exe#/hex.exe",
+            "hash": "d4c908161a6f8d3cc5c12eb65b53075484a5cc4098093d3934d15350437d882d"
         }
     },
     "bin": "hex.exe",
@@ -20,8 +20,16 @@
             "Hex"
         ]
     ],
+    "notes": [
+        "Windows x64 requires an AVX2 CPU and a Vulkan graphics driver.",
+        "Complete model setup before dictation. Settings and models remain in %APPDATA%\\hex after uninstall.",
+        "Update this Scoop-managed installation with scoop update hex. Launching Hex enables its configured dictation shortcut.",
+        "Scoop disables in-app updates through the current-user Hex policy when registry permissions allow. If it warns that access was denied, ask an administrator to configure the policy. Use scoop update hex."
+    ],
     "checkver": {
-        "github": "https://github.com/anomalyco/hex"
+        "url": "https://api.github.com/repos/anomalyco/hex/releases?per_page=100",
+        "jsonpath": "$[?(@.prerelease == false)].tag_name",
+        "regex": "(?:^|\")v([0-9.]+)(?:\"|$)"
     },
     "autoupdate": {
         "architecture": {
@@ -32,5 +40,14 @@
                 "url": "https://github.com/anomalyco/hex/releases/download/v$version/hex-$version-windows-arm64.exe#/hex.exe"
             }
         }
-    }
+    },
+    "post_install": [
+        "$policy = 'HKCU:\\Software\\Policies\\Anomaly\\Hex'",
+        "try {",
+        "    New-Item -Path $policy -Force -ErrorAction Stop | Out-Null",
+        "    New-ItemProperty -Path $policy -Name DisableUpdates -Value 1 -PropertyType DWord -Force -ErrorAction Stop | Out-Null",
+        "} catch [System.UnauthorizedAccessException], [System.Security.SecurityException] {",
+        "    Write-Warning 'Cannot set the Hex update policy: the current user lacks registry access. In-app updates remain enabled unless an administrator configures the policy.'",
+        "}"
+    ]
 }

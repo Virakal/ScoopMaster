@@ -1,0 +1,43 @@
+{
+    "version": "4.1.0",
+    "description": "Pure Rust native offline clipboard manager and productivity drawer for Windows",
+    "homepage": "https://github.com/1Than499/CopyBox",
+    "license": "MIT",
+    "notes": "Clipboard history and images are persisted in '$persist_dir\\data', and 'settings.json' is preserved across Scoop updates. Press Alt+V or hover the screen edge to toggle CopyBox.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/1Than499/CopyBox/releases/download/v4.1.0/CopyBox-v4.1.0-Windows-x64-Portable.zip",
+            "hash": "9d5b1c27a08ebde8ef6dcc9ebb147a3b2115ebe71e914174c68ace042ad04f64"
+        }
+    },
+    "post_install": [
+        "if (Test-Path \"$persist_dir\\settings.json\") {",
+        "    Copy-Item \"$persist_dir\\settings.json\" \"$dir\\settings.json\" -Force",
+        "} elseif (!(Test-Path \"$dir\\settings.json\")) {",
+        "    $cfg = @{ FollowAppDirectory = $false; StorageDirectory = \"$persist_dir\\data\" } | ConvertTo-Json",
+        "    [System.IO.File]::WriteAllText(\"$dir\\settings.json\", $cfg, [System.Text.UTF8Encoding]::new($false))",
+        "}"
+    ],
+    "pre_uninstall": [
+        "if (Test-Path \"$dir\\settings.json\") {",
+        "    New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null",
+        "    Copy-Item \"$dir\\settings.json\" \"$persist_dir\\settings.json\" -Force",
+        "}"
+    ],
+    "bin": "CopyBox.exe",
+    "shortcuts": [
+        [
+            "CopyBox.exe",
+            "CopyBox"
+        ]
+    ],
+    "persist": "data",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/1Than499/CopyBox/releases/download/v$version/CopyBox-v$version-Windows-x64-Portable.zip"
+            }
+        }
+    }
+}

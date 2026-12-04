@@ -9,7 +9,10 @@
             "hash": "e43e3eb688df47307f3b769cac460cb743d8709368f4f8bb27d93afe7dc731aa"
         }
     },
-    "pre_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\uninstall.exe\" -Force -Recurse",
+    "installer": {
+        "script": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\" -Force -Recurse -ErrorAction SilentlyContinue"
+    },
+    "bin": "iloader.exe",
     "shortcuts": [
         [
             "iloader.exe",

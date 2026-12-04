@@ -1,19 +1,37 @@
 {
-    "version": "5.4.11",
-    "description": "Free, open-source Markdown editor with live preview, math, diagrams and export.",
+    "version": "5.4.12",
+    "description": "A lightweight Markdown and plain text editor built with Tauri 2.",
     "homepage": "https://solomd.app",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/zhitongblog/solomd/releases/download/v5.4.11/SoloMD_5.4.11_x64-portable.zip",
-            "hash": "d2ae011c3c6ac5546a6689ca5860ce7731d6ccf214a133b35cb8744bd25197f1"
+            "url": "https://github.com/zhitongblog/solomd/releases/download/v5.4.12/SoloMD_5.4.12_x64_en-US.msi",
+            "hash": "0eabca827f3e0a0f3dc970cff9ef14540b4b66e093140ec79ac1722bffcef73c"
         },
         "arm64": {
-            "url": "https://github.com/zhitongblog/solomd/releases/download/v5.4.11/SoloMD_5.4.11_arm64-portable.zip",
-            "hash": "1c517cbf63809172b1c5b0f6c2f73388301e51a2162c1694ce3789b733e8258d"
+            "url": "https://github.com/zhitongblog/solomd/releases/download/v5.4.12/SoloMD_5.4.12_arm64_en-US.msi",
+            "hash": "a1f9f62afdf603430357df079ba9d521cd2b0a2589bc50652a5f98d9a6dbea4f"
         }
     },
-    "bin": "solomd-mcp.exe",
+    "extract_dir": "PFiles\\SoloMD",
+    "installer": {
+        "script": [
+            "# handle runtime cache",
+            "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name apps) scripts/AppsUtils.psm1)",
+            "Mount-ExternalRuntimeData -Source \"$persist_dir\\appdata\" -Target \"$env:LOCALAPPDATA\\app.solomd\"",
+            "Mount-ExternalRuntimeData -Source \"$persist_dir\\userdata\" -Target \"$env:APPDATA\\app.solomd\"",
+            "Remove-Module -Name AppsUtils"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name apps) scripts/AppsUtils.psm1)",
+            "Dismount-ExternalRuntimeData -Target \"$env:LOCALAPPDATA\\app.solomd\"",
+            "Dismount-ExternalRuntimeData -Target \"$env:APPDATA\\app.solomd\"",
+            "Remove-Module -Name AppsUtils"
+        ]
+    },
+    "bin": "SoloMD.exe",
     "shortcuts": [
         [
             "SoloMD.exe",
@@ -26,14 +44,11 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/zhitongblog/solomd/releases/download/v$version/SoloMD_$version_x64-portable.zip"
+                "url": "https://github.com/zhitongblog/solomd/releases/download/v$version/SoloMD_$version_x64_en-US.msi"
             },
             "arm64": {
-                "url": "https://github.com/zhitongblog/solomd/releases/download/v$version/SoloMD_$version_arm64-portable.zip"
+                "url": "https://github.com/zhitongblog/solomd/releases/download/v$version/SoloMD_$version_arm64_en-US.msi"
             }
-        },
-        "hash": {
-            "url": "$baseurl/SHA256SUMS.txt"
         }
     }
 }

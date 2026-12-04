@@ -1,35 +1,36 @@
 {
-    "version": "0.8.36",
-    "description": "Ekko Studio is a local-first AI workspace for multi-agent chat, coding, and visual workflows, available on desktop and the web.",
-    "homepage": "https://github.com/EKKOLearnAI/ekko-studio",
-    "license": "BSL-1.1",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/EKKOLearnAI/ekko-studio/releases/download/v0.8.36/Ekko.Studio-0.8.36-x64.exe#/dl.7z",
-            "hash": "50ce346f984e1a1f7772fdbf4cef294919a8416540cb08aefeb49a73f43f53d3"
-        },
-        "arm64": {
-            "url": "https://github.com/EKKOLearnAI/ekko-studio/releases/download/v0.8.36/Ekko.Studio-0.8.36-arm64.exe#/dl.7z",
-            "hash": "79dba9cc506b3dfb003568d4dbe56930aa7812b7f788dda13d1cec8f254238ab"
+            "hash": "31c9b7b31ebf7b5d7e34d54684f5c7c43d0285eb5f8f4246c21b9074056a2826",
+            "url": "https://github.com/EKKOLearnAI/ekko-studio/releases/download/v0.8.37/Ekko.Studio-0.8.37-x64.exe#/dl.7z"
         }
     },
-    "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app*.7z\" \"$dir\"",
-    "post_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$*\", \"$dir\\Uninstall*\", \"$dir\\resources\\app-update.yml\" -Force -Recurse -ErrorAction SilentlyContinue",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/EKKOLearnAI/ekko-studio/releases/download/v$version/Ekko.Studio-$version-x64.exe#/dl.7z"
+            }
+        }
+    },
+    "checkver": {
+        "regex": "\"name\":\\s*\"Ekko\\.Studio-([\\d.]+)-x64\\.exe\"",
+        "url": "https://api.github.com/repos/EKKOLearnAI/ekko-studio/releases"
+    },
+    "description": "Ekko Studio desktop application.",
+    "homepage": "https://ekkostudio.xyz",
+    "installer": {
+        "script": [
+            "Expand-7zipArchive -Path \"$dir\\`$PLUGINSDIR\\app-64.7z\" -DestinationPath $dir -Removal",
+            "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\", \"$dir\\Uninstall*\" -Force -Recurse",
+            "Set-Content -LiteralPath \"$dir\\managed-by-package-manager\" -Value \"scoop\" -Encoding ASCII"
+        ]
+    },
+    "license": "BUSL-1.1",
     "shortcuts": [
         [
             "Ekko Studio.exe",
             "Ekko Studio"
         ]
     ],
-    "checkver": "github",
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/EKKOLearnAI/ekko-studio/releases/download/v$version/Ekko.Studio-$version-x64.exe#/dl.7z"
-            },
-            "arm64": {
-                "url": "https://github.com/EKKOLearnAI/ekko-studio/releases/download/v$version/Ekko.Studio-$version-arm64.exe#/dl.7z"
-            }
-        }
-    }
+    "version": "0.8.37"
 }

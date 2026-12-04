@@ -33,5 +33,5 @@
             "jsonpath": "$.assets[?(@.name =~ /WinOrbit-Portable.*win-x64\\.zip/)].digest"
         }
     },
-    "notes": "This manifest uses the publisher's portable ZIP, not the per-user Setup installer. Portable settings and data are stored in the Data folder next to WinOrbit.exe."
+    "notes": "Uses the publisher's portable ZIP. Settings and user data are stored in the Data folder next to WinOrbit.exe and persisted by Scoop."
 }

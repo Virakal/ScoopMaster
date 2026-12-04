@@ -1,6 +1,6 @@
 {
     "version": "0.11.0",
-    "description": "Interactive disk-usage treemap: scan a directory, see what's taking up space as a nested mosaic, and clean it up.",
+    "description": "A treemap disk usage analyzer. Find what is filling a disk, mark what should go, and remove it — with the volume's free space in view the whole time.",
     "homepage": "https://github.com/tobi/disktree",
     "license": "MIT",
     "architecture": {
@@ -15,6 +15,7 @@
             "extract_dir": "disktree-0.11.0-aarch64-windows"
         }
     },
+    "bin": "disktree.exe",
     "shortcuts": [
         [
             "disktree.exe",
@@ -34,7 +35,8 @@
             }
         },
         "hash": {
-            "url": "$url.sha256"
+            "url": "$url.sha256",
+            "regex": "([a-fA-F0-9]{64})"
         }
     }
 }

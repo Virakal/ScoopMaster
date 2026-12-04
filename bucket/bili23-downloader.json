@@ -1,30 +1,33 @@
 {
-    "version": "2.21.0",
-    "description": "Open source, cross-platform Bilibili video downloader.",
-    "homepage": "https://bili23.scott-sloan.cn",
-    "license": "GPL-3.0-only",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/ScottSloan/Bili23-Downloader/releases/download/v2.21.0/Bili23-Downloader_2.21.0_windows_x64_portable.zip",
-            "hash": "d5622116cf14c0c63e7d70a3be09636225ecd6831743780f2644a2f4bd725d7e"
-        }
-    },
+    "version": "2.22.0",
+    "description": "开源、免费、跨平台的 B 站视频下载工具，支持多线程加速、音视频分离、弹幕元数据获取、自定义命名与分类等功能。",
+    "homepage": "https://bili23.scott-sloan.cn/",
+    "license": "GPL-3.0-or-later",
+    "url": "https://github.com/ScottSloan/Bili23-Downloader/releases/download/v2.22.0/Bili23-Downloader_2.22.0_windows_x64_portable.zip",
+    "hash": "7952c2e3c3fd68322765ba8faeeb478b8dba3ceb9a421f4a282b3a286723066b",
     "extract_dir": "Bili23-Downloader",
-    "bin": "Bili23.exe",
     "shortcuts": [
         [
             "Bili23.exe",
             "Bili23 Downloader"
         ]
     ],
+    "installer": {
+        "script": [
+            ". \"$bucketsdir\\$bucket\\bin\\utils.ps1\"",
+            "New-PersistDirectory \"$env:APPDATA\\Bili23 Downloader\" \"$persist_dir\\AppData\" -Migrate"
+        ]
+    },
+    "pre_uninstall": [
+        "$bucket = $install.bucket",
+        ". \"$bucketsdir\\$bucket\\bin\\utils.ps1\"",
+        "Stop-App",
+        "Remove-Junction \"$env:APPDATA\\Bili23 Downloader\""
+    ],
     "checkver": {
         "github": "https://github.com/ScottSloan/Bili23-Downloader"
     },
     "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/ScottSloan/Bili23-Downloader/releases/download/v$version/Bili23-Downloader_$version_windows_x64_portable.zip"
-            }
-        }
+        "url": "https://github.com/ScottSloan/Bili23-Downloader/releases/download/v$version/Bili23-Downloader_$version_windows_x64_portable.zip"
     }
 }

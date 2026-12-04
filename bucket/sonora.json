@@ -1,68 +1,68 @@
 {
-  "version": "0.51.1",
-  "description": "A native music streaming client, built with Rust and GPUI.",
-  "homepage": "https://sonorahq.org/",
-  "license": "GPL-3.0-or-later",
-  "architecture": {
-    "64bit": {
-      "url": "https://github.com/sonorahq/sonora/releases/download/v0.51.1/sonora-v0.51.1-x86_64-pc-windows-msvc.exe#/sonora.exe",
-      "hash": "f240c0689b6c4e7321f63c7bb3a3beb04ff2cd0c2f838a22930814f795a5c40c"
-    },
-    "arm64": {
-      "url": "https://github.com/sonorahq/sonora/releases/download/v0.51.1/sonora-v0.51.1-aarch64-pc-windows-msvc.exe#/sonora.exe",
-      "hash": "11bdb93cb4ce6384c94a9873fc49c34ba2a49dcd313142056a6c0471089e4552"
-    }
-  },
-  "bin": "sonora.exe",
-  "shortcuts": [
-    [
-      "sonora.exe",
-      "Sonora"
-    ]
-  ],
-  "persist_external": [
-    [
-      "$env:AppData\\sonora",
-      "config",
-      "directory"
-    ],
-    [
-      "$env:LocalAppData\\sonora",
-      "data",
-      "directory"
-    ]
-  ],
-  "post_install": [
-    "$helper = (Resolve-Path \"$bucketsdir/*/scripts/persist-external.ps1\" -ErrorAction SilentlyContinue | Select-Object -First 1).Path",
-    "if (!$helper) { throw 'persist_external: persist-external.ps1 not found under scripts/ in any bucket' }",
-    ". $helper",
-    "Invoke-PersistExternalInstall"
-  ],
-  "pre_uninstall": [
-    "$helper = (Resolve-Path \"$bucketsdir/*/scripts/persist-external.ps1\" -ErrorAction SilentlyContinue | Select-Object -First 1).Path",
-    "if (!$helper) { throw 'persist_external: persist-external.ps1 not found under scripts/ in any bucket' }",
-    ". $helper",
-    "Invoke-PersistExternalUninstall"
-  ],
-  "checkver": {
-    "github": "https://github.com/sonorahq/sonora"
-  },
-  "autoupdate": {
+    "version": "0.51.1",
+    "description": "A native music streaming client, built with Rust and GPUI.",
+    "homepage": "https://sonorahq.org/",
+    "license": "GPL-3.0-or-later",
     "architecture": {
-      "64bit": {
-        "url": "https://github.com/sonorahq/sonora/releases/download/v$version/sonora-v$version-x86_64-pc-windows-msvc.exe#/sonora.exe",
-        "hash": {
-          "url": "$baseurl/SHA256SUMS",
-          "regex": "$sha256\\s+$basename"
+        "64bit": {
+            "url": "https://github.com/sonorahq/sonora/releases/download/v0.51.1/sonora-v0.51.1-x86_64-pc-windows-msvc.exe#/sonora.exe",
+            "hash": "f240c0689b6c4e7321f63c7bb3a3beb04ff2cd0c2f838a22930814f795a5c40c"
+        },
+        "arm64": {
+            "url": "https://github.com/sonorahq/sonora/releases/download/v0.51.1/sonora-v0.51.1-aarch64-pc-windows-msvc.exe#/sonora.exe",
+            "hash": "11bdb93cb4ce6384c94a9873fc49c34ba2a49dcd313142056a6c0471089e4552"
         }
-      },
-      "arm64": {
-        "url": "https://github.com/sonorahq/sonora/releases/download/v$version/sonora-v$version-aarch64-pc-windows-msvc.exe#/sonora.exe",
-        "hash": {
-          "url": "$baseurl/SHA256SUMS",
-          "regex": "$sha256\\s+$basename"
+    },
+    "bin": "sonora.exe",
+    "shortcuts": [
+        [
+            "sonora.exe",
+            "Sonora"
+        ]
+    ],
+    "persist_external": [
+        [
+            "$env:AppData\\sonora",
+            "config",
+            "directory"
+        ],
+        [
+            "$env:LocalAppData\\sonora",
+            "data",
+            "directory"
+        ]
+    ],
+    "post_install": [
+        "$helper = (Resolve-Path \"$bucketsdir/*/scripts/persist-external.ps1\" -ErrorAction SilentlyContinue | Select-Object -First 1).Path",
+        "if (!$helper) { throw 'persist_external: persist-external.ps1 not found under scripts/ in any bucket' }",
+        ". $helper",
+        "Invoke-PersistExternalInstall"
+    ],
+    "pre_uninstall": [
+        "$helper = (Resolve-Path \"$bucketsdir/*/scripts/persist-external.ps1\" -ErrorAction SilentlyContinue | Select-Object -First 1).Path",
+        "if (!$helper) { throw 'persist_external: persist-external.ps1 not found under scripts/ in any bucket' }",
+        ". $helper",
+        "Invoke-PersistExternalUninstall"
+    ],
+    "checkver": {
+        "github": "https://github.com/sonorahq/sonora"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/sonorahq/sonora/releases/download/v$version/sonora-v$version-x86_64-pc-windows-msvc.exe#/sonora.exe",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS",
+                    "regex": "$sha256\\s+$basename"
+                }
+            },
+            "arm64": {
+                "url": "https://github.com/sonorahq/sonora/releases/download/v$version/sonora-v$version-aarch64-pc-windows-msvc.exe#/sonora.exe",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS",
+                    "regex": "$sha256\\s+$basename"
+                }
+            }
         }
-      }
     }
-  }
 }
