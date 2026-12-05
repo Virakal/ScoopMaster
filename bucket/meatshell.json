@@ -1,21 +1,20 @@
 {
-    "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
-    "version": "0.8.5",
-    "description": "A lightweight, low-memory SSH and terminal client inspired by FinalShell. — 受 FinalShell 启发的轻量、低内存占用 SSH 和终端客户端",
+    "version": "0.8.6",
+    "description": "A lightweight, low-memory SSH / terminal client inspired by FinalShell. | 轻量级、低内存占用的 SSH / 终端客户端，灵感来自 FinalShell",
     "homepage": "https://github.com/yituorou/meatshell",
     "license": "MIT|Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yituorou/meatshell/releases/download/v0.8.5/meatshell-v0.8.5-windows-x86_64.zip",
-            "extract_dir": "meatshell-v0.8.5-windows-x86_64",
-            "hash": "7e27ae27d36ead244fdfbaac1885297e491df4bdfb557327bf93c5fb65836c5d"
+            "url": "https://github.com/yituorou/meatshell/releases/download/v0.8.6/meatshell-v0.8.6-windows-x86_64.zip",
+            "extract_dir": "meatshell-v0.8.6-windows-x86_64",
+            "hash": "a85abdfe97f25fe759a475ed6747b46f23a860fb0e92c57497e439734c77e7d4"
         }
     },
     "bin": "meatshell.exe",
     "shortcuts": [
         [
             "meatshell.exe",
-            "MeatShell"
+            "meatshell"
         ]
     ],
     "persist": "config",
