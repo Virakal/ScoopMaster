@@ -1,52 +1,70 @@
 {
     "version": "0.5.2",
-    "description": "Mister Download Manager - 纯 Rust 开源下载管理器，支持 HTTP/FTP/BT 与浏览器扩展",
+    "description": "Fast, resumable download manager with browser integration, video and torrent support, and an MCP server.",
     "homepage": "https://misterdownloadmanager.com",
     "license": "GPL-3.0-only",
-    "url": [
-        "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.5.2/MisterDownloadManager-0.5.2-portable.zip#/MisterDownloadManager.zip",
-        "https://github.com/anefzaoui/misterdownloadmanager/archive/refs/tags/v0.5.2.zip#/MisterDownloadManager-source.zip"
+    "suggest": {
+        "ffmpeg": "ffmpeg",
+        "yt-dlp": "yt-dlp",
+        "gallery-dl": "gallery-dl"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.5.2/MisterDownloadManager-0.5.2-x64.zip",
+            "hash": "703c1676c90e34869dfd8e7fb675e06c9093bb5e23db92232a6a7534a50b9f63",
+            "extract_dir": "MisterDownloadManager-0.5.2-x64"
+        }
+    },
+    "bin": [
+        [
+            "misterdownloadmanager-cli.exe",
+            "mdm"
+        ],
+        "misterdownloadmanager-cli.exe",
+        "misterdownloadmanager-mcp.exe",
+        "misterdownloadmanager.exe"
     ],
-    "hash": [
-        "0907a6c6aed5c4967e89549e883147d2b33b073e6f8b0d914dff84d32f3b7cf7",
-        "b8bf25623dce2c700be904507c5bf9fcdf7a6a83769f5f76a3f3369e3f9e637f"
-    ],
-    "extract_dir": [
-        "MisterDownloadManager-$version-portable",
-        "misterdownloadmanager-$version"
-    ],
-    "persist": "data",
     "shortcuts": [
         [
             "misterdownloadmanager.exe",
             "Mister Download Manager"
         ]
     ],
-    "checkver": "github",
+    "post_install": [
+        "$ErrorActionPreference = 'Stop'",
+        "& \"$dir\\misterdownloadmanager-nmhost.exe\" --register",
+        "if ($LASTEXITCODE -ne 0) { warn 'native messaging host 注册失败，浏览器扩展将无法接管下载' }"
+    ],
+    "pre_uninstall": [
+        "$ErrorActionPreference = 'Stop'",
+        "if (Get-Process 'misterdownloadmanager' -ErrorAction SilentlyContinue) {",
+        "    & \"$dir\\misterdownloadmanager.exe\" /exit",
+        "    Start-Sleep -Seconds 2",
+        "}",
+        "if (Test-Path \"$dir\\misterdownloadmanager-nmhost.exe\") {",
+        "    & \"$dir\\misterdownloadmanager-nmhost.exe\" --unregister | Out-Null",
+        "}"
+    ],
+    "checkver": {
+        "github": "https://github.com/anefzaoui/misterdownloadmanager"
+    },
     "autoupdate": {
-        "url": [
-            "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v$version/MisterDownloadManager-$version-portable.zip#/MisterDownloadManager.zip",
-            "https://github.com/anefzaoui/misterdownloadmanager/archive/refs/tags/v$version.zip#/MisterDownloadManager-source.zip"
-        ],
-        "extract_dir": [
-            "MisterDownloadManager-$version-portable",
-            "misterdownloadmanager-$version"
-        ],
-        "hash": [
-            {
-                "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v$version/SHA256SUMS.txt",
-                "regex": "([a-fA-F0-9]{64})\\s+MisterDownloadManager-$version-portable\\.zip"
-            },
-            {}
-        ]
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v$version/MisterDownloadManager-$version-x64.zip",
+                "extract_dir": "MisterDownloadManager-$version-x64"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
     },
     "notes": [
-        "【工具类型】: 下载工具",
-        "【主要功能】: 多线程 HTTP/FTP 下载、BitTorrent 下载、浏览器接管下载、断点续传与限速",
-        "【适用场景】: 替代 IDM 等商业下载器，浏览器下载接管与 BT 资源下载",
-        "【技术特点】: 纯 Rust 编写的原生 Windows 图形界面程序，已内置 CLI（misterdownloadmanager-cli.exe）与 MCP 服务（misterdownloadmanager-mcp.exe）",
-        "【注意事项】: 便携版把下载列表与设置保存在 data 目录（Scoop 升级时已做持久化），浏览器接管所需的本机服务需使用安装版 setup.exe 注册，便携包内已附带 Chromium 扩展目录与 Firefox 的 xpi 供手动加载",
-        "【注意事项】: 已附带 v0.5.2 源码归档 MisterDownloadManager-source.zip，便于审计与二次开发"
+        "浏览器集成已在安装时自动注册（HKCU，无需管理员），覆盖 Chrome / Chromium / Edge / Brave 等 Chromium 浏览器与 Firefox / Zen 等；升级或卸载时会自动重新注册、反注册。",
+        "还需要给浏览器装扩展：Chrome / Edge / Brave / Opera / Vivaldi 到 Chrome 应用商店安装「Mister Download Manager」，Firefox 到 addons.mozilla.org 安装。商店不可用时，在扩展页开启开发者模式 → 加载已解压的扩展 → 选 <安装目录>\\current\\extension\\chromium；Firefox 用 <安装目录>\\current\\extension\\mdm-firefox.xpi。",
+        "视频与图片站下载依赖 ffmpeg、yt-dlp、gallery-dl：scoop install ffmpeg yt-dlp gallery-dl，或在应用内 Helpers 里由 MDM 自行安装。",
+        "下载列表、设置、主题与日志保存在 %APPDATA%\\misterdownloadmanager（不在 Scoop 安装目录），升级与卸载都不会删除；要彻底清理请手动删除该目录（密码存在 Windows 凭据管理器）。",
+        "升级或卸载前会自动尝试关闭正在运行的 MDM；若提示文件被占用，请先手动退出 MDM（托盘图标 → Tasks → Exit）。",
+        "官方另有 portable.zip 便携版（配置放 data 目录，可整体搬走），但便携模式无法注册浏览器集成，故本清单使用 x64.zip。"
     ]
 }
-
