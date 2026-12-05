@@ -15,10 +15,7 @@
             "extract_dir": "wordcraft-0.20.1-windows-arm64-portable"
         }
     },
-    "bin": [
-        "wordcraft.exe",
-        "wordcraft-cli.exe"
-    ],
+    "bin": "wordcraft-cli.exe",
     "shortcuts": [
         [
             "wordcraft.exe",
