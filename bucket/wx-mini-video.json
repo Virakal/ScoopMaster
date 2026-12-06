@@ -6,6 +6,11 @@
     "identifier": "MIT with Commons Clause 1.0",
     "url": "https://github.com/muzijin701/wx-mini-video/blob/main/LICENSE"
   },
+  "notes": [
+    "Scoop installs store data in ~/.wx-mini-video/.",
+    "When upgrading from v0.2.1 or earlier, migrate your settings manually and trust the certificate again.",
+    "See https://github.com/muzijin701/wx-mini-video/blob/main/docs/user-guide.en.md"
+  ],
   "architecture": {
     "64bit": {
       "url": "https://github.com/muzijin701/wx-mini-video/releases/download/v0.3.1/wx-mini-video-0.3.1-windows-x86_64.zip",

@@ -1,23 +1,19 @@
 {
     "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
     "version": "2.1.2",
-    "description": "A local-first activity and time tracker.",
+    "description": "A beautiful Windows desktop time tracking app built with Tauri & React",
     "homepage": "https://github.com/Ceceliaee/patina",
     "license": "MIT",
-    "notes": "Use 'scoop update patina' to update this installation.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Ceceliaee/patina/releases/download/v2.1.2/Patina_2.1.2_x64-setup.exe",
+            "url": "https://github.com/Ceceliaee/patina/releases/download/v2.1.2/Patina_2.1.2_x64-setup.exe#/dl.7z",
             "hash": "cf1043057f05ea97ffc3b50acbf207b65edc702465cc7723eed8297904480df5"
-        },
-        "arm64": {
-            "url": "https://github.com/Ceceliaee/patina/releases/download/v2.1.2/Patina_2.1.2_arm64-setup.exe",
-            "hash": "9693a3561f011eb363ca92a5e3f899ff0b2f148a3e01f65a8a8b6d74717b71df"
         }
     },
-    "depends": "7zip",
-    "pre_install": "Expand-7zipArchive -Path \"$dir\\$fname\" -DestinationPath $dir -ExtractDir '.patina-staging' -Switches '-xr!Uninstall.exe' -Removal -ErrorAction Stop",
-    "bin": "patina.exe",
+    "extract_dir": ".patina-staging",
+    "installer": {
+        "script": "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Recurse"
+    },
     "shortcuts": [
         [
             "patina.exe",
@@ -28,14 +24,8 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Ceceliaee/patina/releases/download/v$version/Patina_$version_x64-setup.exe"
-            },
-            "arm64": {
-                "url": "https://github.com/Ceceliaee/patina/releases/download/v$version/Patina_$version_arm64-setup.exe"
+                "url": "https://github.com/Ceceliaee/patina/releases/download/v$version/Patina_$version_x64-setup.exe#/dl.7z"
             }
-        },
-        "hash": {
-            "url": "$baseurl/SHA256SUMS.txt"
         }
     }
 }

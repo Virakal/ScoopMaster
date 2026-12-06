@@ -1,13 +1,13 @@
 {
-    "version": "1.39.4",
+    "version": "1.39.6",
     "description": "Manage and run custom Linux virtual machines locally by using a portable, lightweight, self-contained virtual machine.",
     "homepage": "https://smolmachines.com",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/smol-machines/smolvm/releases/download/v1.39.4/smolvm-1.39.4-windows-x86_64.zip",
-            "hash": "e7bf03fa82b06ae13ccb0b127d50f4d35250721b234abbd7cea9b83ecc0b9ef2",
-            "extract_dir": "smolvm-1.39.4-windows-x86_64"
+            "url": "https://github.com/smol-machines/smolvm/releases/download/v1.39.6/smolvm-1.39.6-windows-x86_64.zip",
+            "hash": "fa43a88621432ac2089f69e1bd5019a7e6d6f02ea929248bde7a68b8c707c1b2",
+            "extract_dir": "smolvm-1.39.6-windows-x86_64"
         }
     },
     "bin": "smolvm.exe",

@@ -1,25 +1,17 @@
 {
     "version": "0.1.197",
-    "description": "Open-source Grok Bot alternative — local-first AI bots with a computer they can use",
+    "description": "Open-source Grok Bot alternative: a local-first chat app running a team of AI agents, each with its own computer.",
     "homepage": "https://mausbot.com",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.197/OpenMausBot-0.1.197-setup.exe#/dl.7z",
-            "hash": "sha512:1ed409247e22c79ef7761bc38380eb530abac7b713125b1d29fe8cfd8a6540f196f70d4b9c5502aa276faae158a07dfa9314f4869bc434b54a24ee5f5778baa4"
+            "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.197/OpenMausBot-setup.exe#/dl.7z",
+            "hash": "dcf6dacdd5460f09e9fdb6991b85d0ec88d7347c0b5f2865df0134102a9ddb1f"
         }
     },
-    "installer": {
-        "script": [
-            "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
-            "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*\", \"$dir\\`$R0\" -Force -Recurse -ErrorAction SilentlyContinue"
-        ]
-    },
-    "bin": [
-        [
-            "OpenMausBot.exe",
-            "openmausbot"
-        ]
+    "pre_install": [
+        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\" -Removal",
+        "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\" -Recurse -Force -ErrorAction SilentlyContinue"
     ],
     "shortcuts": [
         [
@@ -33,12 +25,9 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v$version/OpenMausBot-$version-setup.exe#/dl.7z"
+                "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v$version/OpenMausBot-setup.exe#/dl.7z"
             }
-        },
-        "hash": {
-            "url": "$baseurl/latest.yml",
-            "regex": "(?sm)$basename.*?sha512:\\s+$base64"
         }
-    }
+    },
+    "notes": "Bots drive the claude, codex or grok CLI already installed on this machine. State lives in %USERPROFILE%\\.openmausbot."
 }
