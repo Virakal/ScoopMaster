@@ -32,7 +32,7 @@
     "autoupdate": {
         "url": "https://dlcdn.apache.org/tika/$version/tika-app-$version.zip",
         "hash": {
-            "url": "$url.sha512"
+            "mode": "download"
         }
     }
 }

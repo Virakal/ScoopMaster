@@ -22,6 +22,9 @@
             "64bit": {
                 "url": "https://github.com/Flowdesktech/snapboard/releases/download/v$version/Snapboard-$version-win-x64.exe#/snapboard.exe"
             }
+        },
+        "hash": {
+            "mode": "download"
         }
     }
 }
