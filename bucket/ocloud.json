@@ -1,18 +1,15 @@
 {
-  "version": "3.18.1",
-  "description": "Olef Cloud CLI \u2014 remote workspaces, cloud emulators, remote device leasing, and host daemon.",
+  "version": "4.0.0",
+  "description": "Olef Cloud CLI \u2014 scopes, flows, approvals, workspaces and Blueprints on Olef 4.",
   "homepage": "https://olef.dev",
   "license": {
     "identifier": "Freeware",
     "url": "https://github.com/olef-dev/ocloud/blob/main/LICENSE.md"
   },
-  "depends": [
-    "olef"
-  ],
   "architecture": {
     "64bit": {
-      "url": "https://github.com/olef-dev/ocloud/releases/download/v3.18.1/ocloud-x86_64-pc-windows-msvc.zip",
-      "hash": "f5ed81c09147ff8edf7b5778ed113cc0b267d7e86cce1e719c39f83ce195d12f"
+      "url": "https://github.com/olef-dev/ocloud/releases/download/v4.0.0/ocloud-x86_64-pc-windows-msvc.zip",
+      "hash": "9439d8815b613d246a36caccd6523f418dc4c6979b3f3bf2a1d75b5f6bfa37fd"
     }
   },
   "bin": [
