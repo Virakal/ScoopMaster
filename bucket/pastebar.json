@@ -14,16 +14,6 @@
         }
     },
     "bin": "PasteBar.exe",
-    "persist_link": [
-        [
-            "$env:AppData\\app.anothervision.pasteBar",
-            "AppData"
-        ],
-        [
-            "$env:LocalAppData\\app.anothervision.pasteBar",
-            "LocalAppData"
-        ]
-    ],
     "shortcuts": [
         [
             "PasteBar.exe",
