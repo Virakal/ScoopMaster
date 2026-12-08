@@ -1,0 +1,32 @@
+{
+    "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+    "version": "0.4.0",
+    "homepage": "https://github.com/robbydf/claude-hookbell",
+    "license": "MIT",
+    "description": "Phone alerts for Claude Code via Slack and/or Telegram, driven by Claude Code hooks",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/robbydf/claude-hookbell/releases/download/v0.4.0/hookbell_0.4.0_windows_amd64.zip",
+            "hash": "ef61e0b3301084f9721e73373821b825f3cad24aa2f3e4367003091c266ea09b"
+        },
+        "arm64": {
+            "url": "https://github.com/robbydf/claude-hookbell/releases/download/v0.4.0/hookbell_0.4.0_windows_arm64.zip",
+            "hash": "9ff8bf34722c52c08bf233f59027447114c2aaa7936d433446f2e9dbd3ffcb9c"
+        }
+    },
+    "bin": "hookbell.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/robbydf/claude-hookbell/releases/download/v$version/hookbell_$version_windows_amd64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/robbydf/claude-hookbell/releases/download/v$version/hookbell_$version_windows_arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt"
+        }
+    }
+}

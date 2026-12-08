@@ -1,51 +1,33 @@
 {
-    "version": "0.1.14",
-    "description": "Desktop app for orchestrating AI coding agents like Claude Code, Codex, Cursor CLI and OpenCode",
+    "version": "0.1.15",
+    "description": "The open-source control plane for coding agents. Orchestrate Claude Code, Codex, OpenCode, Cursor, and Grok from one surface.",
     "homepage": "https://t3.codes",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/T3-Code-0.1.14-x64.exe#/dl.7z",
-            "hash": "sha512:011e3c1d4b9e228a22c22628e6b53fd496f7942279c93fda47c789c305d40780b576b2fc300979dac4edb60406ff9be2643b511868858516004fefd3a9efe7ba"
-        },
-        "arm64": {
-            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14/T3-Code-0.1.14-arm64.exe#/dl.7z",
-            "hash": "sha512:0e692d5f9d3d9de4c25489199f53ef99ea901fba16e948565db28cd34f77a0ea4ae250701c7c5a8b6a78d8772d0e602aff446e15dee7d67c17f00a8d0a431de8"
+            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.15/T3-Code-0.1.15-x64.exe#/dl.7z",
+            "hash": "sha512:c353c4a8c8b0a90f35d399a08ceb053cba0e12a24edd4a872476b7bd6127d44dbc87c7179c4ccd0696d19aec7255a968a45fbb9555b34da8478a2c3e9d498a47"
         }
     },
-    "pre_install": [
-        "Get-Item \"$dir\\`$PLUGINSDIR\\app*.7z\" | Select-Object -First 1 | Expand-7zipArchive -DestinationPath $dir",
-        "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Force -Recurse -ErrorAction Ignore"
-    ],
-    "post_install": [
-        "if (Test-Path $env:USERPROFILE\\.t3) {",
-        "    Write-Host \"`r`nMove user config from non-portable version...\"",
-        "    Copy-Item -Path $env:USERPROFILE\\.t3\\* -Destination \"$persist_dir\\user\" -Force -Recurse -ErrorAction Stop | Out-Null",
-        "    Remove-Item $env:USERPROFILE\\.t3 -Force -Recurse",
-        "}",
-        "if (Test-Path $env:APPDATA\\t3code) {",
-        "    Write-Host \"`r`nMove app config from non-portable version...\"",
-        "    Copy-Item -Path $env:APPDATA\\t3code\\* -Destination \"$persist_dir\\app\" -Force -Recurse -ErrorAction Stop | Out-Null",
-        "    Remove-Item $env:APPDATA\\t3code -Force -Recurse",
-        "}",
-        "New-Item -ItemType Junction -Path $env:USERPROFILE\\.t3 -Target \"$persist_dir\\user\" | Out-Null",
-        "New-Item -ItemType Junction -Path $env:APPDATA\\t3code -Target \"$persist_dir\\app\" | Out-Null"
-    ],
-    "uninstaller": {
+    "installer": {
         "script": [
-            "Remove-Item $env:USERPROFILE\\.t3 -Force -Recurse",
-            "Remove-Item $env:APPDATA\\t3code -Force -Recurse"
+            "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
+            "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*\", \"$dir\\`$R0\" -Force -Recurse -ErrorAction SilentlyContinue",
+            "$exe = Get-ChildItem \"$dir\\T3 Code*.exe\" -ErrorAction SilentlyContinue | Select-Object -First 1",
+            "if ($exe) { Rename-Item $exe.FullName 'T3 Code.exe' -Force }"
         ]
     },
-    "shortcuts": [
+    "bin": [
         [
-            "T3 Code (Beta).exe",
-            "T3 Code (Beta)"
+            "T3 Code.exe",
+            "t3code"
         ]
     ],
-    "persist": [
-        "user",
-        "app"
+    "shortcuts": [
+        [
+            "T3 Code.exe",
+            "T3 Code"
+        ]
     ],
     "checkver": {
         "github": "https://github.com/pingdotgg/t3code"
@@ -54,14 +36,11 @@
         "architecture": {
             "64bit": {
                 "url": "https://github.com/pingdotgg/t3code/releases/download/v$version/T3-Code-$version-x64.exe#/dl.7z"
-            },
-            "arm64": {
-                "url": "https://github.com/pingdotgg/t3code/releases/download/v$version/T3-Code-$version-arm64.exe#/dl.7z"
             }
         },
         "hash": {
             "url": "$baseurl/latest.yml",
-            "regex": "(?sm)$basename.*?$base64"
+            "regex": "(?sm)$basename.*?sha512:\\s+$base64"
         }
     }
 }

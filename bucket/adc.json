@@ -1,16 +1,16 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Wrapper around adb: command abbreviations, LAN IP completion, interactive device picker, setadb shell integration",
   "homepage": "https://github.com/huanfeng/adc",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/huanfeng/adc/releases/download/v0.2.0/adc-x86_64-pc-windows-msvc.zip",
+      "url": "https://github.com/huanfeng/adc/releases/download/v0.2.1/adc-x86_64-pc-windows-msvc.zip",
       "bin": [
         "adc.exe",
         "setadb.cmd"
       ],
-      "hash": "e95afac995772967a2d74a3731ae7f750ce3ac6e455e7cb7329dcb427a2ca101"
+      "hash": "5c2023b2e36a700a28ccadb08e7723df7cc3169b1404ad4fb142fdd9aee2d217"
     }
   },
   "persist": "config.toml",

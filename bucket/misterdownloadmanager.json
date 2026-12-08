@@ -1,12 +1,19 @@
 {
     "version": "0.5.2",
-    "description": "开源下载管理器 — 多连接加速、断点续传、视频与图库抓取、种子下载",
+    "description": "Fast, resumable download manager with browser integration, video/torrent support, and an MCP server",
     "homepage": "https://misterdownloadmanager.com",
-    "license": "GPL-3.0-or-later",
+    "license": "GPL-3.0-only",
+    "suggest": {
+        "FFmpeg": "ffmpeg",
+        "yt-dlp": "yt-dlp",
+        "gallery-dl": "gallery-dl"
+    },
     "notes": [
-        "仅支持 Windows 10 及以上的 64 位系统",
-        "程序未签名，首次运行可能触发 Windows SmartScreen，选择“更多信息”→“仍要运行”即可",
-        "请使用 scoop update misterdownloadmanager 更新；使用软件内的检查更新会让 Scoop 记录的版本和实际文件不一致"
+        "Install the browser extension to catch downloads automatically:",
+        "  Chrome / Edge / Brave: https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp",
+        "  Firefox: https://addons.mozilla.org/firefox/addon/mister-download-manager/",
+        "",
+        "Native messaging host has been automatically registered for your browsers."
     ],
     "architecture": {
         "64bit": {
@@ -16,15 +23,28 @@
         }
     },
     "bin": [
-        "misterdownloadmanager.exe",
+        [
+            "misterdownloadmanager-cli.exe",
+            "mdm"
+        ],
         "misterdownloadmanager-cli.exe",
-        "misterdownloadmanager-mcp.exe"
+        "misterdownloadmanager-mcp.exe",
+        [
+            "misterdownloadmanager.exe",
+            "misterdownloadmanager"
+        ]
     ],
     "shortcuts": [
         [
             "misterdownloadmanager.exe",
             "Mister Download Manager"
         ]
+    ],
+    "post_install": "& \"$dir\\misterdownloadmanager-nmhost.exe\" --register",
+    "pre_uninstall": [
+        "if (Test-Path \"$dir\\misterdownloadmanager-nmhost.exe\") {",
+        "    & \"$dir\\misterdownloadmanager-nmhost.exe\" --unregister",
+        "}"
     ],
     "checkver": {
         "github": "https://github.com/anefzaoui/misterdownloadmanager"
@@ -35,6 +55,9 @@
                 "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v$version/MisterDownloadManager-$version-x64.zip",
                 "extract_dir": "MisterDownloadManager-$version-x64"
             }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
         }
     }
 }
