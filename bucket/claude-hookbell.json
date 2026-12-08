@@ -1,17 +1,17 @@
 {
     "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
-    "version": "0.4.0",
+    "version": "0.5.0",
     "homepage": "https://github.com/robbydf/claude-hookbell",
     "license": "MIT",
     "description": "Phone alerts for Claude Code via Slack and/or Telegram, driven by Claude Code hooks",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/robbydf/claude-hookbell/releases/download/v0.4.0/hookbell_0.4.0_windows_amd64.zip",
-            "hash": "ef61e0b3301084f9721e73373821b825f3cad24aa2f3e4367003091c266ea09b"
+            "url": "https://github.com/robbydf/claude-hookbell/releases/download/v0.5.0/hookbell_0.5.0_windows_amd64.zip",
+            "hash": "15fb88c49cd86c3afc6951834572ce5e7a1bb393c4e8dbe6d6f70e87f7611253"
         },
         "arm64": {
-            "url": "https://github.com/robbydf/claude-hookbell/releases/download/v0.4.0/hookbell_0.4.0_windows_arm64.zip",
-            "hash": "9ff8bf34722c52c08bf233f59027447114c2aaa7936d433446f2e9dbd3ffcb9c"
+            "url": "https://github.com/robbydf/claude-hookbell/releases/download/v0.5.0/hookbell_0.5.0_windows_arm64.zip",
+            "hash": "dc1975540b0155e80e5112e60de6f792c1fbb456bb9d9bf3046df02cabde961a"
         }
     },
     "bin": "hookbell.exe",
