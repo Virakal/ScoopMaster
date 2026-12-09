@@ -1,5 +1,5 @@
 {
-    "version": "2.9.2",
+    "version": "2.9.3",
     "description": "极简 Windows dock 栏：纯 C + Win32，单文件免安装，无 Electron / .NET / VC++ 运行库依赖。",
     "homepage": "https://wang01116.github.io/MiniDock",
     "license": "Unknown",
@@ -7,8 +7,8 @@
         "配置与图标缓存在 %APPDATA%\\MiniDock（MiniDock.ini + icons），卸载不会删除。",
         "无需管理员权限；首次运行 Dock 出现在屏幕底部。"
     ],
-    "url": "https://github.com/wang01116/MiniDock/releases/download/v2.9.2/MiniDock-2.9.2-portable.zip",
-    "hash": "d07a2215d7bf60546ecc0331c7bc76ade10a96fb8009213d1bf3edc25f421d3b",
+    "url": "https://github.com/wang01116/MiniDock/releases/download/v2.9.3/MiniDock-2.9.3-portable.zip",
+    "hash": "3f23cad55fa4624291268f5b66586cd23004f43eaed3446a467ae1692c4b1e18",
     "pre_install": [
         "$exe = Get-ChildItem \"$dir\\MiniDock-*.exe\" | Select-Object -First 1",
         "if ($exe) { Rename-Item -LiteralPath $exe.FullName -NewName 'MiniDock.exe' }"

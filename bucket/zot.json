@@ -1,26 +1,26 @@
 {
-  "version": "0.5.0",
-  "description": "Yet another coding agent harness, lightweight and written in go.",
-  "homepage": "https://zot.sh/",
-  "license": "MIT",
-  "architecture": {
-    "64bit": {
-      "url": "https://github.com/patriceckhart/zot/releases/download/v0.5.0/zot_0.5.0_windows_amd64.zip",
-      "hash": "b7daeaac1505bc34dff395a10f4fb1d1b25dc0896d1cb73506be9f1ece09bfd0"
-    }
-  },
-  "bin": "zot.exe",
-  "checkver": {
-    "github": "https://github.com/patriceckhart/zot"
-  },
-  "autoupdate": {
+    "version": "0.5.0",
+    "description": "Yet another coding agent harness, lightweight and written in go.",
+    "homepage": "https://zot.sh/",
+    "license": "MIT",
     "architecture": {
-      "64bit": {
-        "url": "https://github.com/patriceckhart/zot/releases/download/v$version/zot_$version_windows_amd64.zip",
-        "hash": {
-          "url": "$baseurl/checksums.txt"
+        "64bit": {
+            "url": "https://github.com/patriceckhart/zot/releases/download/v0.5.0/zot_0.5.0_windows_amd64.zip",
+            "hash": "b7daeaac1505bc34dff395a10f4fb1d1b25dc0896d1cb73506be9f1ece09bfd0"
         }
-      }
+    },
+    "bin": "zot.exe",
+    "checkver": {
+        "github": "https://github.com/patriceckhart/zot"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/patriceckhart/zot/releases/download/v$version/zot_$version_windows_amd64.zip",
+                "hash": {
+                    "url": "$baseurl/checksums.txt"
+                }
+            }
+        }
     }
-  }
 }

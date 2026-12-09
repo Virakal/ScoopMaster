@@ -14,7 +14,5 @@
             "TorrentCheck.exe",
             "TorrentCheck"
         ]
-    ],
-    "post_uninstall": "if ($purge) { Remove-Item \"$env:APPDATA\\TorrentCheck\" -Force -Recurse -ErrorAction SilentlyContinue }",
-    "notes": "TorrentCheck is NOT portable. Settings are stored in '%APPDATA%\\TorrentCheck', and will be purged during uninstallation."
+    ]
 }

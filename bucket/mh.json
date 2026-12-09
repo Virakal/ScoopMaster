@@ -1,16 +1,16 @@
 {
-  "version": "0.0.18",
+  "version": "0.0.20",
   "description": "Magic Hour command-line tool",
   "homepage": "https://github.com/magichourhq/magic-hour-cli",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/magichourhq/magic-hour-cli/releases/download/v0.0.18/mh_0.0.18_windows_amd64.zip",
-      "hash": "afac1de16c238e842e9b46b0608a74c253408bf1eac2d15cb7e69dec85e7d8d7"
+      "url": "https://github.com/magichourhq/magic-hour-cli/releases/download/v0.0.20/mh_0.0.20_windows_amd64.zip",
+      "hash": "ff07f5a2bc59926a04fedb39fb5944929e310c23e6b356eabafa03e4ee49a034"
     },
     "arm64": {
-      "url": "https://github.com/magichourhq/magic-hour-cli/releases/download/v0.0.18/mh_0.0.18_windows_arm64.zip",
-      "hash": "df19844705e6cfa51f76db2d7be86e3a86e236bc3199f217fb8e70f9fddb51e6"
+      "url": "https://github.com/magichourhq/magic-hour-cli/releases/download/v0.0.20/mh_0.0.20_windows_arm64.zip",
+      "hash": "a5a52382ddf34765cd9f7c468fbb03916c2ecc99550896aeeebb4f8b1b9bea37"
     }
   },
   "bin": "mh.exe"

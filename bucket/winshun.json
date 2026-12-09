@@ -1,8 +1,8 @@
 {
     "architecture": {
         "64bit": {
-            "hash": "d4730c5d1b2bf40155e5280abbffa9687bb5c3d5c41935c5e998c12b86e82571",
-            "url": "https://github.com/LingCore/WinShun/releases/download/v0.74.0/WinShun-0.74.0-x64-portable.zip"
+            "hash": "6e8b3674bfa7b1162dc97ca9e5d555e73c0efa1eec1de0cd9b40ef3e96a1fbcd",
+            "url": "https://github.com/LingCore/WinShun/releases/download/v0.76.0/WinShun-0.76.0-x64-portable.zip"
         }
     },
     "autoupdate": {
@@ -34,5 +34,5 @@
     "uninstaller": {
         "script": "Stop-Process -Name WinShun -Force -ErrorAction SilentlyContinue"
     },
-    "version": "0.74.0"
+    "version": "0.76.0"
 }

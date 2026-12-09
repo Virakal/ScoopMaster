@@ -1,21 +1,21 @@
 {
-  "version": "2026-12-07",
-  "description": "Simple, expressive & portable programming language for efficient scripting",
-  "homepage": "https://arturo-lang.io/",
-  "license": "MIT",
-  "architecture": {
-    "64bit": {
-      "url": "https://github.com/arturo-lang/nightly/releases/download/2026-12-07/arturo-nightly.20261207-windows-amd64.zip",
-      "hash": "f55cba46f1d9737e67522130a42928a6d8686634453e1f44490d1c89a668bd78"
+    "version": "2026-12-08",
+    "description": "Simple, expressive & portable programming language for efficient scripting",
+    "homepage": "https://arturo-lang.io/",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/arturo-lang/nightly/releases/download/2026-12-08/arturo-nightly.20261208-windows-amd64.zip",
+            "hash": "3a40a7329213b508b1ad5c1c776f967218fcf4ed8f5a20246f36939422ce8f5e"
+        }
+    },
+    "bin": "arturo.exe",
+    "checkver": {
+        "url": "https://api.github.com/repositories/331569615/releases/latest",
+        "jsonpath": "$.assets[*].browser_download_url",
+        "regex": "download/(?<version>\\d{4}-\\d{2}-\\d{2})/arturo-nightly.(?<date>\\d{8})"
+    },
+    "autoupdate": {
+        "url": "https://github.com/arturo-lang/nightly/releases/download/$matchVersion/arturo-nightly.$matchDate-windows-amd64.zip"
     }
-  },
-  "bin": "arturo.exe",
-  "checkver": {
-    "url": "https://api.github.com/repositories/331569615/releases/latest",
-    "jsonpath": "$.assets[*].browser_download_url",
-    "regex": "download/(?<version>\\d{4}-\\d{2}-\\d{2})/arturo-nightly.(?<date>\\d{8})"
-  },
-  "autoupdate": {
-    "url": "https://github.com/arturo-lang/nightly/releases/download/$matchVersion/arturo-nightly.$matchDate-windows-amd64.zip"
-  }
 }
