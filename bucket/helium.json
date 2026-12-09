@@ -1,49 +1,32 @@
 {
     "version": "0.23.0.1",
-    "description": "The Chromium-based web browser made for people, with love. Best privacy by default, unbiased ad-blocking, no bloat and no noise.",
+    "description": "Privacy-first browser without distractions",
     "homepage": "https://helium.computer",
-    "license": "BSD-3-Clause, GPL-3.0-or-later",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/imputnet/helium-windows/releases/download/0.23.0.1/helium_0.23.0.1_x64-windows.zip",
-            "hash": "54d5e274236f437f9db6565964f375b2933e038fc2b60fc92fa4173769e8321c",
-            "extract_dir": "helium_0.23.0.1_x64-windows"
-        },
-        "arm64": {
-            "url": "https://github.com/imputnet/helium-windows/releases/download/0.23.0.1/helium_0.23.0.1_arm64-windows.zip",
-            "hash": "647ef8969b08a78665607ef0519be98808dc9d7243bf5163d4f535d643a20ad6",
-            "extract_dir": "helium_0.23.0.1_arm64-windows"
-        }
+    "license": {
+        "identifier": "GPL-3.0-or-later",
+        "url": "https://github.com/imputnet/helium/blob/main/LICENSE"
     },
+    "url": "https://github.com/imputnet/helium-windows/releases/download/0.23.0.1/helium_0.23.0.1_x64-windows.zip",
+    "hash": "54d5e274236f437f9db6565964f375b2933e038fc2b60fc92fa4173769e8321c",
+    "extract_dir": "helium_0.23.0.1_x64-windows",
     "bin": [
         [
             "chrome.exe",
-            "helium",
-            "--user-data-dir=\"$persist_dir\\User Data\""
+            "helium"
         ]
     ],
     "shortcuts": [
         [
             "chrome.exe",
-            "Helium",
-            "--user-data-dir=\"$persist_dir\\User Data\""
+            "Helium"
         ]
     ],
-    "persist": "User Data",
     "checkver": {
-        "url": "https://github.com/imputnet/helium-windows/releases",
-        "regex": "/releases/tag/(?:v)?([\\d.]+)"
+        "url": "https://api.github.com/repos/imputnet/helium-windows/releases",
+        "jsonpath": "$[0].tag_name"
     },
     "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/imputnet/helium-windows/releases/download/$version/helium_$version_x64-windows.zip",
-                "extract_dir": "helium_$version_x64-windows"
-            },
-            "arm64": {
-                "url": "https://github.com/imputnet/helium-windows/releases/download/$version/helium_$version_arm64-windows.zip",
-                "extract_dir": "helium_$version_arm64-windows"
-            }
-        }
+        "url": "https://github.com/imputnet/helium-windows/releases/download/$version/helium_$version_x64-windows.zip",
+        "extract_dir": "helium_$version_x64-windows"
     }
 }

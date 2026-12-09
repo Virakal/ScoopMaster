@@ -1,46 +1,42 @@
 {
     "version": "5.14.4",
-    "description": "A modern, high-performance local file search and productivity tool for Windows. A sleek, customizable alternative to Everything and Listary built with C# WPF and NT Services, featuring instant NTFS MFT parsing, real-time USN monitoring, and plugin support.",
-    "homepage": "https://lertaro.github.io/",
-    "license": {
-        "identifier": "MIT license",
-        "url": "https://github.com/Lertaro/Lertaro#MIT-1-ov-file"
-    },
+    "description": "A modern, high-performance local file search and productivity launcher for Windows. | 超轻量、极速、高度可扩展的 Windows 全局搜索与效率启动工具",
+    "homepage": "https://lertaro.github.io",
+    "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Lertaro/Lertaro/releases/download/v5.14.4/Lertaro-Setup.exe",
-            "hash": "8a16f949a1dc265aae1dea1e81c092f90ac4ecd6c0c5c8a066eddb8327d383a7"
+            "url": "https://github.com/Lertaro/Lertaro/releases/download/v5.14.4/Lertaro-Portable.zip",
+            "hash": "bfc07828883d0cbb1188f2e9dcab3b086239cd0566151c8e39e7239149153ae0"
         },
         "arm64": {
-            "url": "https://github.com/Lertaro/Lertaro/releases/download/v5.14.4/Lertaro-Setup-arm64.exe",
-            "hash": "8e460bd1c83a16ea620a21aa29b0c3d73ec8363c1159aff7af825c8cdb11a398"
+            "url": "https://github.com/Lertaro/Lertaro/releases/download/v5.14.4/Lertaro-Portable-arm64.zip",
+            "hash": "d97ff78e22175b0c6a960c9aa01c9a9e280f34f084d8349b4767e16e45f961bf"
         }
     },
-    "innosetup": true,
-    "bin": [
-        [
-            "Lertaro.App.exe",
-            "Lertaro"
-        ]
-    ],
+    "extract_dir": "Lertaro",
+    "bin": "lff.exe",
     "shortcuts": [
         [
             "Lertaro.App.exe",
             "Lertaro"
         ]
     ],
+    "pre_uninstall": "if (Get-Service -Name 'LertaroService' -ErrorAction SilentlyContinue | Where-Object { $_.Status -eq 'Running' }) { warn \"If file locks prevent uninstallation, run 'sudo sc stop LertaroService' and 'sudo sc delete LertaroService' manually.\" }",
+    "post_uninstall": [
+        "if ($purge) { Remove-Item -Path 'HKCU:\\Software\\Classes\\lertaro' -Recurse -ErrorAction SilentlyContinue }",
+        "if ($purge) { Remove-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name 'Lertaro' -ErrorAction SilentlyContinue }"
+    ],
+    "persist": "Data",
     "checkver": {
-        "github": "https://api.github.com/repos/Lertaro/Lertaro/releases",
-        "jp": "$[0].tag_name",
-        "regex": "v([\\d.]+)"
+        "github": "https://github.com/Lertaro/Lertaro"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Lertaro/Lertaro/releases/download/v$version/Lertaro-Setup.exe"
+                "url": "https://github.com/Lertaro/Lertaro/releases/download/v$version/Lertaro-Portable.zip"
             },
             "arm64": {
-                "url": "https://github.com/Lertaro/Lertaro/releases/download/v$version/Lertaro-Setup-arm64.exe"
+                "url": "https://github.com/Lertaro/Lertaro/releases/download/v$version/Lertaro-Portable-arm64.zip"
             }
         }
     }

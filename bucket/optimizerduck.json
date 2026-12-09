@@ -1,9 +1,8 @@
 {
     "version": "2.30.0",
-    "description": "Free, open-source Windows optimization tool focused on performance, privacy, and simplicity.",
-    "homepage": "https://optimizerduck.vercel.app/",
-    "license": "GPL-3.0-only",
-    "notes": "Applies tweaks that need administrator rights, so Windows prompts for elevation. Create a system restore point before changing anything.",
+    "description": "Free, open-source Windows optimization tool for performance, privacy, and simplicity.",
+    "homepage": "https://optimizerduck.app/",
+    "license": "GPL-3.0",
     "architecture": {
         "64bit": {
             "url": "https://github.com/itsfatduck/optimizerDuck/releases/download/v2.30.0/optimizerDuck-Windows-x64-2.30.0.exe#/optimizerDuck.exe",
@@ -14,6 +13,7 @@
             "hash": "de43e2bd2cbd7c079a0b55df36b064ca2f9a75549985eec8237d17abc8e09c9f"
         }
     },
+    "bin": "optimizerDuck.exe",
     "shortcuts": [
         [
             "optimizerDuck.exe",

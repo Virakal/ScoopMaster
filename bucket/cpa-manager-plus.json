@@ -1,19 +1,19 @@
 {
     "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
-    "version": "1.14.11",
+    "version": "1.14.12",
     "description": "https://github.com/seakee/CPA-Manager-Plus",
     "homepage": "https://github.com/seakee/CPA-Manager-Plus",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/seakee/CPA-Manager-Plus/releases/download/v1.14.11/cpa-manager-plus_v1.14.11_windows_amd64.zip",
-            "hash": "1ba18656229b1f7d5d53ad4c3e2691f0cf9ba8e96ea045070c71aea5a83af274",
-            "extract_dir": "cpa-manager-plus_v1.14.11_windows_amd64"
+            "url": "https://github.com/seakee/CPA-Manager-Plus/releases/download/v1.14.12/cpa-manager-plus_v1.14.12_windows_amd64.zip",
+            "hash": "4110555a4198186f699f8a96a4cfe9c79fc742e21470d74930231d5b65ab9c32",
+            "extract_dir": "cpa-manager-plus_v1.14.12_windows_amd64"
         },
         "arm64": {
-            "url": "https://github.com/seakee/CPA-Manager-Plus/releases/download/v1.14.11/cpa-manager-plus_v1.14.11_windows_arm64.zip",
-            "hash": "9981135c270299525037a6e75add4394c7fe9552bf2bb49ed0d6ac55fdfe30dd",
-            "extract_dir": "cpa-manager-plus_v1.14.11_windows_arm64"
+            "url": "https://github.com/seakee/CPA-Manager-Plus/releases/download/v1.14.12/cpa-manager-plus_v1.14.12_windows_arm64.zip",
+            "hash": "0e97058a5ade23825b52d534d36554f71f5ea9e68fa43df9782751139c1c6db8",
+            "extract_dir": "cpa-manager-plus_v1.14.12_windows_arm64"
         }
     },
     "bin": [

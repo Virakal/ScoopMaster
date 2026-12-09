@@ -1,11 +1,8 @@
 {
     "version": "0.21.3",
-    "description": "A fast, native WhatsApp client in Rust and egui",
+    "description": "A lightweight, native WhatsApp client",
     "homepage": "https://zapfast.rocks",
     "license": "MIT",
-    "suggest": {
-        "vcredist": "extras/vcredist2022"
-    },
     "architecture": {
         "64bit": {
             "url": "https://github.com/crmne/zapfast/releases/download/v0.21.3/zapfast-v0.21.3-x86_64-pc-windows-msvc.zip",
@@ -18,6 +15,8 @@
             "extract_dir": "zapfast-v0.21.3-aarch64-pc-windows-msvc"
         }
     },
+    "pre_install": "Remove-Item \"$dir\\zapfast-portable.txt\" -ErrorAction SilentlyContinue",
+    "bin": "zapfast.exe",
     "shortcuts": [
         [
             "zapfast.exe",
@@ -37,6 +36,9 @@
                 "url": "https://github.com/crmne/zapfast/releases/download/v$version/zapfast-v$version-aarch64-pc-windows-msvc.zip",
                 "extract_dir": "zapfast-v$version-aarch64-pc-windows-msvc"
             }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt"
         }
     }
 }
