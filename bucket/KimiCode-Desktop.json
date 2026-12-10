@@ -1,39 +1,39 @@
 {
-  "version": "1.6.1",
-  "description": "AI coding agent desktop app by Moonshot AI",
-  "homepage": "https://kimi.com/code",
-  "license": "MIT",
-  "architecture": {
-    "64bit": {
-      "url": "https://cdn.kimi.com/kimi-code/desktop/download/KimiCode-win-x64.exe#/dl.7z",
-      "hash": "47252ef6338277fa3831c3b24a317ccf9de7f7e0437e3a00dbb771558172578b",
-      "installer": {
-        "script": [
-          "Expand-7ZipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\" -Removal",
-          "Remove-Item \"$dir\\`$PLUGINSDIR\",\"$dir\\`$R0\" -Force -Recurse"
-        ]
-      }
-    }
-  },
-  "bin": "Kimi Code.exe",
-  "shortcuts": [
-    [
-      "Kimi Code.exe",
-      "Kimi Code Desktop"
-    ]
-  ],
-  "checkver": {
-    "url": "https://www.kimi.com/code/docs/en/kimi-code-desktop/changelog.html",
-    "regex": "<h2[^>]*>([\\d.]+)"
-  },
-  "autoupdate": {
+    "version": "1.7.0",
+    "description": "AI coding agent desktop app by Moonshot AI",
+    "homepage": "https://kimi.com/code",
+    "license": "MIT",
     "architecture": {
-      "64bit": {
-        "url": "https://cdn.kimi.com/kimi-code/desktop/download/KimiCode-win-x64.exe#/dl.7z",
-        "hash": {
-          "url": "https://cdn.kimi.com/kimi-code/desktop/download/KimiCode-win-x64.exe#/dl.7z"
+        "64bit": {
+            "url": "https://cdn.kimi.com/kimi-code/desktop/download/KimiCode-win-x64.exe#/dl.7z",
+            "hash": "4a04a6e4694c7c44b46cfde84632292de108e9a41d73a631007d0b0ebcf46255",
+            "installer": {
+                "script": [
+                    "Expand-7ZipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\" -Removal",
+                    "Remove-Item \"$dir\\`$PLUGINSDIR\",\"$dir\\`$R0\" -Force -Recurse"
+                ]
+            }
         }
-      }
+    },
+    "bin": "Kimi Code.exe",
+    "shortcuts": [
+        [
+            "Kimi Code.exe",
+            "Kimi Code Desktop"
+        ]
+    ],
+    "checkver": {
+        "url": "https://www.kimi.com/code/docs/en/kimi-code-desktop/changelog.html",
+        "regex": "<h2[^>]*>([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://cdn.kimi.com/kimi-code/desktop/download/KimiCode-win-x64.exe#/dl.7z",
+                "hash": {
+                    "url": "https://cdn.kimi.com/kimi-code/desktop/download/KimiCode-win-x64.exe#/dl.7z"
+                }
+            }
+        }
     }
-  }
 }

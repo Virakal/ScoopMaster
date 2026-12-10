@@ -1,35 +1,43 @@
 {
     "version": "596",
-    "description": "VERY experimental Nintendo Switch 2 emulator, forked from yuzu and Eden (PGO build).",
+    "description": "Open source Nintendo Switch 2 emulator (forked from Eglantine)",
     "homepage": "https://github.com/zortos293/Lichii",
     "license": {
         "identifier": "GPL-3.0-or-later",
-        "url": "https://github.com/zortos293/Lichii/raw/nx2/LICENSE.txt"
+        "url": "https://github.com/zortos293/Lichii/blob/nx2/LICENSE.txt"
     },
+    "notes": [
+        "ATTENTION: Lichii needs decryption keys to run games, and firmware for some of them.",
+        "Learn more at https://github.com/zortos293/Lichii/blob/nx2/docs/user/QuickStart.md"
+    ],
     "suggest": {
         "Microsoft Visual C++ Runtime 2022": "extras/vcredist2022"
     },
-    "url": "https://github.com/zortos293/Lichii/releases/download/build-596/lichii-windows-x86_64-pgo.zip",
-    "hash": "23b5607d2c54156f0425823bfa8055c24ae002dbd3339b4c7e3c3ddbf5269c8f",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/zortos293/Lichii/releases/download/build-596/lichii-windows-x86_64-pgo.zip",
+            "hash": "23b5607d2c54156f0425823bfa8055c24ae002dbd3339b4c7e3c3ddbf5269c8f"
+        }
+    },
     "pre_install": [
-        "if (!(Test-Path \"$persist_dir\\user\")) {",
-        "    New-Item \"$persist_dir\\user\" -ItemType Directory -Force | Out-Null",
-        "    if (Test-Path \"$env:APPDATA\\lichii\") {",
-        "        if (Get-Process lichii -ErrorAction SilentlyContinue) {",
-        "            warn 'Lichii is running, so its %APPDATA%\\lichii profile was not copied into the portable user directory.'",
-        "        } else {",
-        "            Write-Host 'Copying %APPDATA%\\lichii into the portable user directory...' -ForegroundColor Yellow",
-        "            Copy-Item -Path \"$env:APPDATA\\lichii\\*\" -Destination \"$persist_dir\\user\" -Recurse -Force -ErrorAction Continue",
-        "            warn 'The old profile in %APPDATA%\\lichii was kept as a copy; Lichii now uses the portable user directory.'",
-        "        }",
-        "    }",
+        "if (!(Test-Path \"$persist_dir\")) {",
+        "   New-item \"$persist_dir\" -ItemType Directory | Out-Null",
+        "   New-item \"$persist_dir\\user\" -ItemType Directory | Out-Null",
+        "   if (Test-Path \"$env:APPDATA\\lichii\") {",
+        "       Write-host \"Migrating AppData...\" -ForegroundColor yellow",
+        "       Copy-Item -Path \"$env:APPDATA\\lichii\\*\" -Destination \"$persist_dir\\user\" -Recurse",
+        "       Remove-Item -Path \"$env:APPDATA\\lichii\" -Recurse -Force",
+        "   }",
+        "   if (Test-Path \"$persist_dir\\user\\config\\qt-config.ini\") {",
+        "       (Get-Content -Path \"$persist_dir\\user\\config\\qt-config.ini\" -Encoding UTF8).Replace('check_for_updates\\default=true', 'check_for_updates\\default=false').Replace('check_for_updates=true', 'check_for_updates=false') | Set-Content -Path \"$persist_dir\\user\\config\\qt-config.ini\" -Encoding UTF8",
+        "   } else {",
+        "       New-Item \"$persist_dir\\user\\config\" -ItemType Directory -Force | Out-Null",
+        "       '[UI]', 'check_for_updates\\default=false', 'check_for_updates=false' | Set-Content -Path \"$persist_dir\\user\\config\\qt-config.ini\"",
+        "   }",
         "}"
     ],
     "bin": [
-        [
-            "lichii.exe",
-            "lichii"
-        ],
+        "lichii.exe",
         [
             "eden-cli.exe",
             "lichii-cli"
@@ -43,14 +51,14 @@
     ],
     "persist": "user",
     "checkver": {
-        "github": "https://github.com/zortos293/Lichii",
+        "github": "https://api.github.com/repos/zortos293/Lichii/releases/latest",
         "regex": "build-(\\d+)"
     },
     "autoupdate": {
-        "url": "https://github.com/zortos293/Lichii/releases/download/build-$version/lichii-windows-x86_64-pgo.zip",
-        "hash": {
-            "url": "https://api.github.com/repos/zortos293/Lichii/releases/tags/build-$version",
-            "jsonpath": "$.assets[?(@.name == '$basename')].digest"
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/zortos293/Lichii/releases/download/build-$version/lichii-windows-x86_64-pgo.zip"
+            }
         }
     }
 }
