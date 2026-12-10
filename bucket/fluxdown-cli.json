@@ -1,39 +1,38 @@
 {
     "version": "0.6.11",
-    "description": "Rust 驱动的多协议下载管理器，支持 HTTP/FTP/BitTorrent 磁力链接及 HLS/DASH 流媒体，智能多线程加速与浏览器无缝集成。精美界面，极致性能，永久免费，零广告。",
-    "homepage": "https://fluxdown.zerx.dev/",
+    "description": "An aria2c-style command-line client for FluxDown. | aria2c 风格的 FluxDown 命令行客户端",
+    "homepage": "https://fluxdown.zerx.dev/docs/en/api/cli/",
     "license": "AGPL-3.0-only",
-    "suggest": {
-        "FluxDown-Desktop": "sdoog/fluxdown",
-        "FluxDown-Server": "sdoog/fluxdown-server"
-    },
     "architecture": {
         "64bit": {
-            "url": "https://fluxdown.zerx.dev/api/download/FluxDown-CLI-0.6.11-windows-x64.zip",
+            "url": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.11/FluxDown-CLI-0.6.11-windows-x64.zip",
             "extract_dir": "fluxdown-cli-0.6.11-windows-x64",
             "hash": "fadb6b5ece5b835f5f69a229ba0cba1fd07906353c54da2db2a8688b4f875961"
         },
         "arm64": {
-            "url": "https://fluxdown.zerx.dev/api/download/FluxDown-CLI-0.6.11-windows-arm64.zip",
+            "url": "https://github.com/zerx-lab/FluxDown/releases/download/v0.6.11/FluxDown-CLI-0.6.11-windows-arm64.zip",
             "extract_dir": "fluxdown-cli-0.6.11-windows-arm64",
             "hash": "f2c8e957d70d024d5e676d6d882fdca816c11b6149bc6a5b5dd7a273ed62ea3a"
         }
     },
     "bin": "fluxdown.exe",
     "checkver": {
-        "url": "https://fluxdown.zerx.dev/api/release",
-        "jsonpath": "$.cli.version"
+        "url": "https://github.com/zerx-lab/FluxDown/releases.atom",
+        "regex": "Repository/\\d+/v(.+?)<"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://fluxdown.zerx.dev/api/download/FluxDown-CLI-$version-windows-x64.zip",
+                "url": "https://github.com/zerx-lab/FluxDown/releases/download/v$version/FluxDown-CLI-$version-windows-x64.zip",
                 "extract_dir": "fluxdown-cli-$version-windows-x64"
             },
             "arm64": {
-                "url": "https://fluxdown.zerx.dev/api/download/FluxDown-CLI-$version-windows-arm64.zip",
+                "url": "https://github.com/zerx-lab/FluxDown/releases/download/v$version/FluxDown-CLI-$version-windows-arm64.zip",
                 "extract_dir": "fluxdown-cli-$version-windows-arm64"
             }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
         }
     }
 }

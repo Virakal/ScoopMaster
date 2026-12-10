@@ -1,34 +1,32 @@
 {
-    "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
     "version": "1.14.10",
-    "description": "Open-source & free — Battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in fine-tuned ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible",
+    "description": "A hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset.",
     "homepage": "https://github.com/alibaba/open-code-review",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.10/opencodereview-windows-amd64.exe#/opencodereview.exe",
-            "hash": "01e4ee0e3e1da0829177edf8f6ddb42411692ffb3e00a2f1badaaa125823b6b3"
+            "url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.10/opencodereview-windows-amd64.exe#/ocr.exe",
+            "hash": "01e4ee0e3e1da0829177edf8f6ddb42411692ffb3e00a2f1badaaa125823b6b3",
+            "bin": "ocr.exe"
         },
         "arm64": {
-            "url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.10/opencodereview-windows-arm64.exe#/opencodereview.exe",
-            "hash": "b13297f88d12e7c61703ea714e605cddca50a7144972d1a7fe5de33dbc6d047c"
+            "url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.10/opencodereview-windows-arm64.exe#/ocr.exe",
+            "hash": "b13297f88d12e7c61703ea714e605cddca50a7144972d1a7fe5de33dbc6d047c",
+            "bin": "ocr.exe"
         }
     },
-    "bin": [
-        "opencodereview.exe",
-        [
-            "opencodereview.exe",
-            "ocr"
-        ]
-    ],
-    "checkver": "github",
+    "persist": ".opencodereview",
+    "checkver": {
+        "url": "https://api.github.com/repos/alibaba/open-code-review/releases/latest",
+        "regex": "\"tag_name\":\"v?([^\"]+)\""
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/alibaba/open-code-review/releases/download/v$version/opencodereview-windows-amd64.exe#/opencodereview.exe"
+                "url": "https://github.com/alibaba/open-code-review/releases/download/v$version/opencodereview-windows-amd64.exe#/ocr.exe"
             },
             "arm64": {
-                "url": "https://github.com/alibaba/open-code-review/releases/download/v$version/opencodereview-windows-arm64.exe#/opencodereview.exe"
+                "url": "https://github.com/alibaba/open-code-review/releases/download/v$version/opencodereview-windows-arm64.exe#/ocr.exe"
             }
         }
     }

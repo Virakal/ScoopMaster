@@ -1,33 +1,49 @@
 {
     "version": "0.1.0-beta.1",
-    "description": "A native email client focused on speed and low memory usage.",
-    "homepage": "https://flectar.com/mail/",
+    "description": "Native email client for Windows, macOS, and Linux.",
+    "homepage": "https://flectar.com",
     "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
             "url": "https://github.com/flectar/mail/releases/download/v0.1.0-beta.1/flectar-mail-0.1.0-beta.1-windows-x64.zip",
             "hash": "09633f32face040c93747273fdf83602b3d3fd1f57a2e0acd4cf57e8ef090c6f"
+        },
+        "arm64": {
+            "url": "https://github.com/flectar/mail/releases/download/v0.1.0-beta.1/flectar-mail-0.1.0-beta.1-windows-arm64.zip",
+            "hash": "9f86916282adfa56f3cac5f0244b693acd5eb0637cf8805ad9a60149a1e43efa"
         }
     },
+    "bin": "flectar-mail.exe",
     "shortcuts": [
         [
             "flectar-mail.exe",
             "Flectar Mail"
         ]
     ],
-    "notes": "Flectar Mail is NOT portable.",
     "checkver": {
-        "url": "https://github.com/flectar/mail/releases.atom",
-        "regex": "Repository/\\d+/v(.+?)<"
+        "url": "https://api.github.com/repos/flectar/mail/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "^v(?<version>.+)$"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/flectar/mail/releases/download/v$version/flectar-mail-$version-windows-x64.zip"
+                "url": "https://github.com/flectar/mail/releases/download/v$version/flectar-mail-$version-windows-x64.zip",
+                "hash": {
+                    "url": "https://api.github.com/repos/flectar/mail/releases/tags/v$version",
+                    "jsonpath": "$.assets[?(@.name == 'flectar-mail-$version-windows-x64.zip')].digest",
+                    "regex": "^sha256:([a-fA-F0-9]{64})$"
+                }
+            },
+            "arm64": {
+                "url": "https://github.com/flectar/mail/releases/download/v$version/flectar-mail-$version-windows-arm64.zip",
+                "hash": {
+                    "url": "https://api.github.com/repos/flectar/mail/releases/tags/v$version",
+                    "jsonpath": "$.assets[?(@.name == 'flectar-mail-$version-windows-arm64.zip')].digest",
+                    "regex": "^sha256:([a-fA-F0-9]{64})$"
+                }
             }
-        },
-        "hash": {
-            "url": "$baseurl/SHA256SUMS"
         }
-    }
+    },
+    "notes": "Flectar Mail is not portable; the application data is not stored alongside the Scoop package."
 }

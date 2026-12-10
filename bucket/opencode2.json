@@ -1,49 +1,31 @@
 {
-    "version": "2.5.0",
-    "description": "The open source AI coding agent. (v2)",
-    "homepage": "https://opencode.ai/v2",
+    "version": "2.5.1",
+    "description": "The open source AI coding agent.",
+    "homepage": "https://github.com/anomalyco/opencode",
     "license": "MIT",
-    "notes": [
-        "The v2 configuration is incompatible with v1. Uninstall 'opencode' first, then install this version.",
-        "See https://opencode.ai/v2/docs/migrate-v1/ for migration steps."
-    ],
     "architecture": {
         "64bit": {
-            "url": "https://registry.npmjs.org/@opencode/cli-windows-x64/-/cli-windows-x64-2.5.0.tgz",
-            "hash": "sha512:57b056382e975341ada4c0214904988c3a673c2905030d4db5d6309a063c44fc5844d7e10d6f6c2cc9da1de22452a652808f44fbcd7ed07b30db3018fd009ca2"
+            "url": "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-windows-x64.zip",
+            "hash": "0072544b2a8bc9c8abbd866c7989bf41e70e8ff003b077acec8edbe63e7fe430"
         },
         "arm64": {
-            "url": "https://registry.npmjs.org/@opencode/cli-windows-arm64/-/cli-windows-arm64-2.5.0.tgz",
-            "hash": "sha512:e64af48ad2a52a57e7074e3fc86a51cd6472038ea92e14de64eb04c3f27b5cc5a90c1387db9759562a72b92dd7dbb55396b18e5c50bc4760725c3f0bf2724037"
+            "url": "https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-windows-arm64.zip",
+            "hash": "a541edc0d6fd12d8ce5c3c768edbbeb92810dc0bb7b56e44b7909a2f3b8f759c"
         }
     },
-    "extract_dir": "package\\bin",
-    "bin": [
-        "opencode.exe",
-        [
-            "opencode.exe",
-            "opencode2"
-        ]
-    ],
+    "bin": "opencode.exe",
     "checkver": {
-        "url": "https://registry.npmjs.org/@opencode/cli/latest",
-        "jsonpath": "$.version"
+        "url": "https://api.github.com/repos/anomalyco/opencode/releases",
+        "jsonpath": "$..tag_name",
+        "regex": "\"v(\\d+\\.\\d+\\.\\d+)\""
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://registry.npmjs.org/@opencode/cli-windows-x64/-/cli-windows-x64-$version.tgz",
-                "hash": {
-                    "url": "https://registry.npmjs.org/@opencode/cli-windows-x64/$version",
-                    "regex": "sha512-$base64"
-                }
+                "url": "https://github.com/anomalyco/opencode/releases/download/v$version/opencode-windows-x64.zip"
             },
             "arm64": {
-                "url": "https://registry.npmjs.org/@opencode/cli-windows-arm64/-/cli-windows-arm64-$version.tgz",
-                "hash": {
-                    "url": "https://registry.npmjs.org/@opencode/cli-windows-arm64/$version",
-                    "regex": "sha512-$base64"
-                }
+                "url": "https://github.com/anomalyco/opencode/releases/download/v$version/opencode-windows-arm64.zip"
             }
         }
     }

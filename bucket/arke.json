@@ -1,21 +1,64 @@
 {
-    "version": "0.12.2",
-    "description": "A fast, beautiful file explorer for Windows that never makes you wait",
-    "homepage": "https://github.com/Koimsurai/Arke",
-    "license": "AGPL-3.0",
-    "url": "https://github.com/Koimsurai/Arke/releases/download/v0.12.2/arke-0.12.2.exe#/arke.exe",
-    "hash": "215f6428424c1e4ea2583e6ba5e7294eb00f547c0c2d1a4638fc0ccc18e30f27",
+    "architecture": {
+        "64bit": {
+            "hash": "215f6428424c1e4ea2583e6ba5e7294eb00f547c0c2d1a4638fc0ccc18e30f27",
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.12.2/arke-0.12.2.exe#/arke.exe"
+        },
+        "arm64": {
+            "hash": "60333d8ab35acbfed1885613bde1e63b0599d382d6e937469c2c13e317419482",
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.12.2/arke-0.12.2-arm64.exe#/arke.exe"
+        }
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "hash": {
+                    "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe.sha256"
+                },
+                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe#/arke.exe"
+            },
+            "arm64": {
+                "hash": {
+                    "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe.sha256"
+                },
+                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe#/arke.exe"
+            }
+        }
+    },
     "bin": "arke.exe",
+    "checkver": {
+        "regex": "/releases/tag/v([\\d.]+)\"",
+        "url": "https://github.com/Koimsurai/Arke/releases"
+    },
+    "description": "A file explorer for Windows that never freezes",
+    "homepage": "https://github.com/Koimsurai/Arke",
+    "license": "AGPL-3.0-only",
+    "notes": [
+        "Arke keeps its settings in %APPDATA%\\Arke.",
+        "Arke checks GitHub for a new version about once an hour and installs it itself; if it updates ahead of the bucket, a later scoop update reinstalls the bucket version."
+    ],
+    "pre_install": "Stop-Process -Name Arke -Force -ErrorAction SilentlyContinue",
+    "pre_uninstall": [
+        "if ($cmd -eq 'uninstall') {",
+        "    $arkeArgs = @('--uninstall', '--quiet')",
+        "    $scope = if ($global) { ' --global' } else { '' }",
+        "    $retry = \"scoop uninstall arke$scope\"",
+        "    if ($purge) { $retry += ' --purge' } else { $arkeArgs += '--keep-settings' }",
+        "    $arke = Start-Process \"$dir\\arke.exe\" -ArgumentList $arkeArgs -Wait -PassThru",
+        "    if ($arke.ExitCode -ne 0) {",
+        "        warn 'Arke could not undo everything it set up (for example the search service, if its administrator prompt was declined).'",
+        "        warn \"To finish, run 'scoop install arke$scope', then '$retry' again.\"",
+        "    }",
+        "}"
+    ],
     "shortcuts": [
         [
             "arke.exe",
             "Arke"
         ]
     ],
-    "checkver": {
-        "github": "https://github.com/Koimsurai/Arke"
+    "uninstaller": {
+        "script": "Stop-Process -Name Arke -Force -ErrorAction SilentlyContinue"
     },
-    "autoupdate": {
-        "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe#/arke.exe"
-    }
+    "version": "0.12.2"
 }

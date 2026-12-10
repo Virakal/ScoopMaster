@@ -1,0 +1,23 @@
+{
+    "version": "0.10.0",
+    "description": "Windows Notepad rebuild with a Windows 11 interface.",
+    "homepage": "https://github.com/nikkoxgonzales/RENotepad",
+    "license": "MIT",
+    "url": "https://github.com/nikkoxgonzales/RENotepad/releases/download/v0.10.0/RENotepad-0.10.0-portable.zip",
+    "hash": "f5ee19ccb13605ce0b6b5f6d27988fc735ee0a7be06b61f05311b502763f6169",
+    "shortcuts": [
+        [
+            "RENotepad.exe",
+            "RENotepad"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/nikkoxgonzales/RENotepad/releases/download/v$version/RENotepad-$version-portable.zip",
+        "hash": {
+            "url": "https://api.github.com/repos/nikkoxgonzales/RENotepad/releases/tags/v$version",
+            "jsonpath": "$.assets[?(@.name == 'RENotepad-$version-portable.zip')].digest",
+            "regex": "^sha256:([a-fA-F0-9]{64})$"
+        }
+    }
+}
