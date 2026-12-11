@@ -1,63 +1,44 @@
 {
-    "##": "Strata 桌面版官方 Windows 安装包（NSIS setup.exe，用户级安装）。release tag 为 v<version>，默认资产名 Strata-<version>-windows-x64-setup.exe；安装包不含推理引擎，首次启动时由应用按显卡下载。",
     "version": "0.2.29",
-    "description": "Strata 桌面应用（本地 AI 聊天与编码预览，官方 Windows 安装包）",
+    "description": "本地大语言模型推理引擎与桌面端，支持 NVIDIA、AMD、Intel 等消费级硬件一键运行",
     "homepage": "https://github.com/Niko1221/Strata",
-    "license": {
-        "identifier": "MIT",
-        "url": "https://github.com/Niko1221/Strata/blob/main/LICENSE"
-    },
-    "notes": [
-        "安装官方 setup.exe：用 NSIS 静默参数 /S /D=$dir 装进 Scoop 版本目录，无管理员权限",
-        "压缩包只含桌面应用；推理引擎和 GGUF 模型由应用在首次启动时下载，不随 Scoop 包分发",
-        "聊天与本机状态默认放在 ~/.strata，Scoop 不接管该目录",
-        "终端版与 AMD/CUDA 引擎包请装 strata-hip / strata-cuda；本包的 strata 命令启动 strata-desktop.exe 桌面 GUI",
-        "卸载：scoop uninstall strata"
-    ],
+    "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Niko1221/Strata/releases/download/v0.2.29/Strata-0.2.29-windows-x64-setup.exe",
+            "url": "https://github.com/Niko1221/Strata/releases/download/v0.2.29/Strata-0.2.29-windows-x64-setup.exe#/dl.7z",
             "hash": "ee51b93df5ef0d445b1226ab2429ac0eabbe085385381bc356b684cd36c72d29"
         }
     },
-    "installer": {
-        "script": [
-            "$installer = Join-Path $dir $fname",
-            "Start-Process -FilePath $installer -ArgumentList '/S', \"/D=$dir\" -Wait",
-            "Remove-Item $installer -Force -ErrorAction SilentlyContinue"
-        ]
-    },
-    "uninstaller": {
-        "script": [
-            "$c=@((Join-Path $dir 'uninstall.exe'), (Join-Path $env:LOCALAPPDATA 'Programs\\Strata\\uninstall.exe'), (Join-Path $dir 'unins000.exe'))",
-            "foreach ($u in $c) { if (Test-Path -LiteralPath $u) { Start-Process -FilePath $u -ArgumentList '/S' -Wait; break } }"
-        ]
-    },
-    "bin": [
-        [
-            "strata-desktop.exe",
-            "strata"
-        ]
-    ],
+    "pre_install": "Remove-Item (Join-Path $dir '$PLUGINSDIR') -Force -Recurse -ErrorAction SilentlyContinue",
     "shortcuts": [
         [
             "strata-desktop.exe",
             "Strata"
         ]
     ],
-    "checkver": {
-        "url": "https://github.com/Niko1221/Strata/releases/latest",
-        "regex": "releases/tag/v([\\d.]+)"
+    "persist": [
+        "home",
+        "models",
+        "tuning",
+        "time-skip",
+        "webview2"
+    ],
+    "env_set": {
+        "STRATA_HOME": "$persist_dir\\home",
+        "STRATA_MODELS_DIR": "$persist_dir\\models",
+        "STRATA_TUNE_DIR": "$persist_dir\\tuning",
+        "STRATA_TIMESKIP_DIR": "$persist_dir\\time-skip",
+        "WEBVIEW2_USER_DATA_FOLDER": "$persist_dir\\webview2"
     },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Niko1221/Strata/releases/download/v$version/Strata-$version-windows-x64-setup.exe"
+                "url": "https://github.com/Niko1221/Strata/releases/download/v$version/Strata-$version-windows-x64-setup.exe#/dl.7z"
             }
         },
         "hash": {
-            "url": "https://api.github.com/repos/Niko1221/Strata/releases/tags/v$version",
-            "regex": "\"name\"\\s*:\\s*\"Strata-$version-windows-x64-setup\\.exe\".*?\"digest\"\\s*:\\s*\"sha256:([0-9a-f]{64})\""
+            "url": "$baseurl/SHA256SUMS.txt"
         }
     }
 }

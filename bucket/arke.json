@@ -1,19 +1,18 @@
 {
     "version": "0.12.3",
-    "description": "A fast, beautiful file explorer for Windows that never makes you wait. Built with Rust and GPUI.",
+    "description": "Fast, GPU-rendered file explorer for Windows",
     "homepage": "https://github.com/Koimsurai/Arke",
-    "license": "AGPL-3.0-or-later",
+    "license": "AGPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.12.3/arke-0.12.3.exe",
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.12.3/arke-0.12.3.exe#/arke.exe",
             "hash": "961a3376eb408df4acb08a6335c090e6407ec81d4bf93bbf3296d02ba75420cc"
         },
         "arm64": {
-            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.12.3/arke-0.12.3-arm64.exe",
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.12.3/arke-0.12.3-arm64.exe#/arke.exe",
             "hash": "20e354794987026b0ef9db410d9a7a020a4204eb0f1175e71c4a7645927eddd3"
         }
     },
-    "pre_install": "Move-Item \"$dir\\arke-$version*.exe\" \"$dir\\arke.exe\" -Force",
     "bin": "arke.exe",
     "shortcuts": [
         [
@@ -21,18 +20,15 @@
             "Arke"
         ]
     ],
-    "checkver": {
-        "github": "https://github.com/Koimsurai/Arke"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe"
+                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe#/arke.exe"
             },
             "arm64": {
-                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe"
+                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe#/arke.exe"
             }
         }
-    },
-    "post_uninstall": "Remove-Item \"$dir\\arke.exe\" -Force -ErrorAction SilentlyContinue"
+    }
 }

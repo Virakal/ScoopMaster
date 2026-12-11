@@ -1,14 +1,14 @@
 {
   "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
-  "version": "3.0.3",
+  "version": "3.0.4",
   "description": "Universal LLM API client with native bindings for 14 languages",
   "homepage": "https://xberg.io",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/xberg-io/liter-llm/releases/download/v3.0.3/liter-llm-3.0.3-x86_64-pc-windows-msvc.zip",
-      "hash": "c445db55703d33bf63ec52d2d17b973a24b6bf42783635d15e00f25ae493bf2c",
-      "extract_dir": "liter-llm-3.0.3-x86_64-pc-windows-msvc"
+      "url": "https://github.com/xberg-io/liter-llm/releases/download/v3.0.4/liter-llm-3.0.4-x86_64-pc-windows-msvc.zip",
+      "hash": "92071a80008df957f08e75c6bce2d6badcd9db7d9ce1b21a79ab572c1dee627a",
+      "extract_dir": "liter-llm-3.0.4-x86_64-pc-windows-msvc"
     }
   },
   "bin": "liter-llm.exe",

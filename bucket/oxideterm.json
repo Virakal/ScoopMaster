@@ -1,36 +1,41 @@
 {
     "version": "2.5.2",
-    "description": "AI-native SSH client for remote servers — terminal, SFTP, port forwarding, and local shells in one Tauri workspace. Zero Electron, zero telemetry.",
+    "description": "AI-native workspace for local shells and remote machines.",
     "homepage": "https://oxideterm.app",
-    "license": "GPL-3.0",
+    "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v2.5.2/OxideTerm_2.5.2_windows_x64-setup.exe#/dl.7z",
-            "hash": "a983ec5fb6616e5b10ac333e39cd8ea3a239bb0de9c963655efe7c067aefebcc"
+            "url": "https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v2.5.2/OxideTerm_2.5.2_windows_x64_portable.zip",
+            "hash": "80416fa77d6d28ee01b6d385cc60d70e9e579c438f4b3293ed40a6a829d19ba2",
+            "extract_dir": "OxideTerm_2.5.2_windows_x64_portable",
+            "bin": "resources\\cli-bin\\x86_64-pc-windows-msvc\\oxideterm.exe"
         },
         "arm64": {
-            "url": "https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v2.5.2/OxideTerm_2.5.2_windows_arm64-setup.exe#/dl.7z",
-            "hash": "f536f6bc2f526c386421be78dd838372d2cfbb1dd338498098903049a2b09d8d"
+            "url": "https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v2.5.2/OxideTerm_2.5.2_windows_arm64_portable.zip",
+            "hash": "48da017e325879d7c4398d1b7404a216c726a1d60b04a4b47393460cde45940c",
+            "extract_dir": "OxideTerm_2.5.2_windows_arm64_portable",
+            "bin": "resources\\cli-bin\\aarch64-pc-windows-msvc\\oxideterm.exe"
         }
     },
-    "post_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\uninstall.exe\", \"$dir\\agents\" -Force -Recurse",
-    "bin": "cli-bin\\oxt.exe",
     "shortcuts": [
         [
-            "OxideTerm.exe",
+            "oxideterm-native.exe",
             "OxideTerm"
         ]
     ],
+    "persist": "data",
     "checkver": {
         "github": "https://github.com/AnalyseDeCircuit/oxideterm"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v$version/OxideTerm_$version_windows_x64-setup.exe#/dl.7z"
+                "url": "https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v$version/OxideTerm_$version_windows_x64_portable.zip",
+                "extract_dir": "OxideTerm_$version_windows_x64_portable"
             },
             "arm64": {
-                "url": "https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v$version/OxideTerm_$version_windows_arm64-setup.exe#/dl.7z"
+                "url": "https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v$version/OxideTerm_$version_windows_arm64_portable.zip",
+                "extract_dir": "OxideTerm_$version_windows_arm64_portable"
             }
         }
     }
