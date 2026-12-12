@@ -1,32 +1,44 @@
 {
-    "version": "0.1.201",
-    "description": "Open-source Grok Bot alternative with a virtual machine that bots can use.",
-    "homepage": "https://github.com/milind-soni/OpenMausBot",
+    "version": "0.1.203",
+    "description": "Open-source Grok Bot alternative — local-first AI bots with a computer they can use",
+    "homepage": "https://mausbot.com",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.201/OpenMausBot-0.1.201-setup.exe#/dl.7z",
-            "hash": "99754624cf673019149f3a847849be9d43f58412a09fa793de6eeab519ca5c2c"
+            "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.203/OpenMausBot-0.1.203-setup.exe#/dl.7z",
+            "hash": "sha512:27d730e4cd20d6da5a3130fdaff65f38fe06d5864fd22f03c5c7ffb2f9a0e47451a29f69aa5d13f4885df3c7f9a321d8ea6a79d2dd03e5dc1ed9fbcca95ac6b1"
         }
     },
-    "pre_install": [
-        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
-        "& \"$env:SystemRoot\\System32\\icacls.exe\" \"$dir\" /grant '*S-1-15-2-2:(OI)(CI)(RX)'",
-        "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Force -Recurse -ErrorAction Ignore"
+    "installer": {
+        "script": [
+            "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
+            "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*\", \"$dir\\`$R0\" -Force -Recurse -ErrorAction SilentlyContinue"
+        ]
+    },
+    "bin": [
+        [
+            "OpenMausBot.exe",
+            "openmausbot"
+        ]
     ],
-    "bin": "OpenMausBot.exe",
     "shortcuts": [
         [
             "OpenMausBot.exe",
             "OpenMausBot"
         ]
     ],
-    "checkver": "github",
+    "checkver": {
+        "github": "https://github.com/milind-soni/OpenMausBot"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
                 "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v$version/OpenMausBot-$version-setup.exe#/dl.7z"
             }
+        },
+        "hash": {
+            "url": "$baseurl/latest.yml",
+            "regex": "(?sm)$basename.*?sha512:\\s+$base64"
         }
     }
 }

@@ -1,50 +1,49 @@
 {
-    "version": "8.1.20",
-    "description": "Wrap Gemini CLI, Antigravity, ChatGPT Codex, Claude Code, Grok Build as an OpenAI/Gemini/Claude/Codex compatible API service.",
-    "homepage": "https://help.router-for.me",
+    "version": "8.1.22",
+    "description": "Wrap Gemini CLI, Antigravity, ChatGPT Codex, Claude Code, Qwen Code, iFlow as an OpenAI/Gemini/Claude/Codex compatible API service, allowing you to enjoy the free Gemini 2.5 Pro, GPT 5, Claude, Qwen model through API",
+    "homepage": "https://github.com/router-for-me/CLIProxyAPI",
     "license": "MIT",
-    "notes": [
-        "cli-proxy-api shim use \"$persist_dir\\config.yaml\" as the default config file.",
-        "To use a different config file, please run:",
-        "\"$dir\\cli-proxy-api.exe\" --config <NEW_CONFIG_FILE>"
-    ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.20/CLIProxyAPI_8.1.20_windows_amd64.zip",
-            "hash": "7598b923f7abb59ea58fc5a266901ca1eccdb183d14c4a2d86ee270bb717d359"
-        },
-        "arm64": {
-            "url": "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.20/CLIProxyAPI_8.1.20_windows_aarch64.zip",
-            "hash": "55aad9e557c962d32b5c686412292794a7856cd8dbd313054afb95a8570bed1d"
+            "url": "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.22/CLIProxyAPI_8.1.22_windows_amd64.zip",
+            "hash": "6aff1bea2e0d8592b43daf0549ba276d31a34710ffa9a7fd5db684f83fd2371b"
         }
     },
-    "pre_install": [
-        "if (-not (Test-Path -Path \"$persist_dir\\config.yaml\")) {",
-        "    Copy-Item -Path \"$dir\\config.example.yaml\" -Destination \"$dir\\config.yaml\"",
-        "}"
-    ],
-    "bin": [
+    "extract_to": "app",
+    "bin": "app\\cli-proxy-api.exe",
+    "persist": [
         [
-            "cli-proxy-api.exe",
-            "cli-proxy-api",
-            "--config \"$persist_dir\\config.yaml\""
+            "app\\config.yaml",
+            "config.yaml"
         ]
     ],
-    "persist": "config.yaml",
-    "checkver": {
-        "github": "https://github.com/router-for-me/CLIProxyAPI"
-    },
+    "pre_install": [
+        "if (!$bucket) { $bucket = 'margin' }",
+        ". $bucketsdir\\$bucket\\util\\_.ps1",
+        "if (!(Test-Path -LiteralPath \"$dir\\app\\config.yaml\")) { Copy-Item -LiteralPath \"$dir\\app\\config.example.yaml\" -Destination \"$dir\\app\\config.yaml\" -ErrorAction Stop }",
+        "A-Start-Install"
+    ],
+    "post_install": [
+        "if (!$bucket) { $bucket = 'margin' }",
+        ". $bucketsdir\\$bucket\\util\\_.ps1",
+        "A-Complete-Install"
+    ],
+    "pre_uninstall": [
+        "if (!$bucket) { $bucket = 'margin' }",
+        ". $bucketsdir\\$bucket\\util\\_.ps1",
+        "A-Start-Uninstall"
+    ],
+    "post_uninstall": [
+        "if (!$bucket) { $bucket = 'margin' }",
+        ". $bucketsdir\\$bucket\\util\\_.ps1",
+        "A-Complete-Uninstall"
+    ],
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
                 "url": "https://github.com/router-for-me/CLIProxyAPI/releases/download/v$version/CLIProxyAPI_$version_windows_amd64.zip"
-            },
-            "arm64": {
-                "url": "https://github.com/router-for-me/CLIProxyAPI/releases/download/v$version/CLIProxyAPI_$version_windows_aarch64.zip"
             }
-        },
-        "hash": {
-            "url": "$baseurl/checksums.txt"
         }
     }
 }

@@ -1,41 +1,27 @@
 {
     "version": "1.20.4",
-    "description": "Another Better Mihomo Client",
+    "description": "基于 Mihomo 内核的网络分流与 DNS 调试工具，轻量省资源，适合长期稳定运行。",
     "homepage": "https://github.com/appshubcc/Bettbox",
-    "license": {
-        "identifier": "GPL-3.0 license",
-        "url": "https://github.com/appshubcc/Bettbox#GPL-3.0-1-ov-file"
-    },
+    "license": "GPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.4/Bettbox-1.20.4-windows-amd64-setup.exe",
-            "hash": "66bc39269b3a10f8878652d588092103b6fbe8f46b3f139e47457fa6a3a2cad1"
-        },
-        "arm64": {
-            "url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.4/Bettbox-1.20.4-windows-arm64-setup.exe",
-            "hash": "9c3b25c2e88324b6747105761c28eacd6685f2ec7af7c416d2e7e8637aadfd00"
+            "url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.4/Bettbox-1.20.4-windows-amd64-portable.zip",
+            "hash": "20c607390ac201669ee11bebaeb904d3939fa3fe0719f6949b284b93652faf91"
         }
     },
-    "innosetup": true,
-    "bin": "Bettbox.exe",
+    "extract_dir": "Bettbox",
     "shortcuts": [
         [
             "Bettbox.exe",
             "Bettbox"
         ]
     ],
-    "checkver": {
-        "github": "https://api.github.com/repos/appshubcc/Bettbox/releases/latest",
-        "jp": "$.tag_name",
-        "regex": "v([\\d.]+)"
-    },
+    "persist": "portable",
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/appshubcc/Bettbox/releases/download/v$version/Bettbox-$version-windows-amd64-setup.exe"
-            },
-            "arm64": {
-                "url": "https://github.com/appshubcc/Bettbox/releases/download/v$version/Bettbox-$version-windows-arm64-setup.exe"
+                "url": "https://github.com/appshubcc/Bettbox/releases/download/v$version/Bettbox-$version-windows-amd64-portable.zip"
             }
         }
     }

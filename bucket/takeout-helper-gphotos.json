@@ -1,16 +1,16 @@
 {
-    "version": "0.1.4",
+    "version": "0.1.6",
     "description": "Organize Google Photos Takeout archives",
     "homepage": "https://github.com/shoon/takeout-helper-gphotos",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/shoon/takeout-helper-gphotos/releases/download/v0.1.4/takeout-helper-gphotos-v0.1.4-windows-x64.zip",
-            "hash": "108b3f61fa032eec896870edcab71ed5166e1a8e6b403c26109f5045abb1b10d"
+            "url": "https://github.com/shoon/takeout-helper-gphotos/releases/download/v0.1.6/takeout-helper-gphotos-v0.1.6-windows-x64.zip",
+            "hash": "075b900692f14bc3fa0ae40cefc78576016558f5389055aecb59dbb887cc0708"
         },
         "arm64": {
-            "url": "https://github.com/shoon/takeout-helper-gphotos/releases/download/v0.1.4/takeout-helper-gphotos-v0.1.4-windows-arm64.zip",
-            "hash": "b906198544f37f662a45d99e19c29d65cec90dd4e2d84e5a02e64e7947a88dae"
+            "url": "https://github.com/shoon/takeout-helper-gphotos/releases/download/v0.1.6/takeout-helper-gphotos-v0.1.6-windows-arm64.zip",
+            "hash": "2a1fff2e9419b0a5fd197977829c64fac821216627ebea66af4e2a4ff2ccb719"
         }
     },
     "bin": "takeout-helper-gphotos.exe",
