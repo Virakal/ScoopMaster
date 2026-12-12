@@ -1,5 +1,5 @@
 {
-    "version": "0.5.21",
+    "version": "0.5.22",
     "description": "Installer, incremental updater and clean uninstaller for the official Codex desktop app (third-party tool, not affiliated with OpenAI).",
     "homepage": "https://github.com/Wangnov/Codex-App-Manager",
     "license": "MIT",
@@ -12,17 +12,15 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Wangnov/Codex-App-Manager/releases/download/v0.5.21/CodexAppManager_0.5.21_x64-setup.exe#/dl.7z",
-            "hash": "40dc0c3d1d4e67a7ea50ca0ea75c35eca7f86ad61f283325ff5e1c4e73f88136"
+            "url": "https://github.com/Wangnov/Codex-App-Manager/releases/download/v0.5.22/CodexAppManager_0.5.22_x64-setup.exe#/dl.7z",
+            "hash": "730785863071dbd5c053e677dc2b72b8bfd7b3c25e480f0fcb030b9d9d34658e"
         },
         "arm64": {
-            "url": "https://github.com/Wangnov/Codex-App-Manager/releases/download/v0.5.21/CodexAppManager_0.5.21_arm64-setup.exe#/dl.7z",
-            "hash": "5b984bc9a4d997bcc762e9e8ad0b1477a4bbb21cff76b26c0170a34d2cabdf1b"
+            "url": "https://github.com/Wangnov/Codex-App-Manager/releases/download/v0.5.22/CodexAppManager_0.5.22_arm64-setup.exe#/dl.7z",
+            "hash": "5eaca344dc91c4d70ee02e7fbfd9d882575991df54ce1f1a852f8631c002a9ac"
         }
     },
-    "pre_install": [
-        "Remove-Item \"$dir\\`$PLUGINSDIR\" -Recurse -Force -ErrorAction SilentlyContinue"
-    ],
+    "pre_install": "Remove-Item \"$dir\\`$PLUGINSDIR\" -Recurse -Force -ErrorAction SilentlyContinue",
     "shortcuts": [
         [
             "codex-app-manager.exe",

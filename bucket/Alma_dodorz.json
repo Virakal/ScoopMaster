@@ -1,32 +1,32 @@
 {
-    "version": "0.4.2447",
-    "description": "Elegant AI Provider Orchestration",
-    "homepage": "https://alma.now/",
-    "license": "Proprietary",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/yetone/alma-releases/releases/download/v0.4.2447/alma-0.4.2447-win-x64.zip",
-            "hash": "sha512:53704a556962aa3769c0d43318c035662d1f1f33b5b337a4ae533eb1eaaf394014883100759aa81746c9992c6acf8eb36492185543ff10e9bf95d4a44259c89c"
-        }
-    },
-    "shortcuts": [
-        [
-            "Alma.exe",
-            "Alma"
-        ]
-    ],
-    "checkver": {
-        "github": "https://github.com/yetone/alma-releases"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/yetone/alma-releases/releases/download/v$version/alma-$version-win-x64.zip",
-                "hash": {
-                    "url": "$baseurl/latest.yml",
-                    "regex": "url: alma-$version-win-x64\\.zip\\s+sha512: $base64"
-                }
-            }
-        }
+  "version": "0.4.2447",
+  "description": "Elegant AI Provider Orchestration",
+  "homepage": "https://alma.now/",
+  "license": "Proprietary",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/yetone/alma-releases/releases/download/v0.4.2447/alma-0.4.2447-win-x64.zip",
+      "hash": "sha512:53704a556962aa3769c0d43318c035662d1f1f33b5b337a4ae533eb1eaaf394014883100759aa81746c9992c6acf8eb36492185543ff10e9bf95d4a44259c89c"
     }
+  },
+  "shortcuts": [
+    [
+      "Alma.exe",
+      "Alma"
+    ]
+  ],
+  "checkver": {
+    "github": "https://github.com/yetone/alma-releases"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/yetone/alma-releases/releases/download/v$version/alma-$version-win-x64.zip",
+        "hash": {
+          "url": "$baseurl/latest.yml",
+          "regex": "url: alma-$version-win-x64\\.zip\\s+sha512: $base64"
+        }
+      }
+    }
+  }
 }

@@ -1,15 +1,11 @@
 {
-    "version": "1.20.4",
-    "description": "基于 Mihomo 内核的网络分流与 DNS 调试工具，轻量省资源，适合长期稳定运行。",
     "homepage": "https://github.com/appshubcc/Bettbox",
-    "license": "GPL-3.0",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.4/Bettbox-1.20.4-windows-amd64-portable.zip",
-            "hash": "20c607390ac201669ee11bebaeb904d3939fa3fe0719f6949b284b93652faf91"
-        }
-    },
-    "extract_dir": "Bettbox",
+    "description": "Another Better Mihomo Client",
+    "version": "1.20.4",
+    "license": "GPL-3.0-only",
+    "url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.4/Bettbox-1.20.4-windows-amd64-standard-setup.exe",
+    "hash": "522251a36dba7867fb118894e0dd4f3ebae3bc5478497c9de1faab4919ac9e89",
+    "innosetup": true,
     "shortcuts": [
         [
             "Bettbox.exe",
@@ -19,10 +15,6 @@
     "persist": "portable",
     "checkver": "github",
     "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/appshubcc/Bettbox/releases/download/v$version/Bettbox-$version-windows-amd64-portable.zip"
-            }
-        }
+        "url": "https://github.com/appshubcc/Bettbox/releases/download/v$version/Bettbox-$version-windows-amd64-standard-setup.exe"
     }
 }

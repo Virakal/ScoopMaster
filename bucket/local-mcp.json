@@ -1,0 +1,44 @@
+{
+    "version": "0.2.8",
+    "description": "LocalMCP (本地智控) - a guarded stateless MCP server and cross-platform desktop client with smart tunneling and cross-agent orchestration.",
+    "homepage": "https://github.com/ssesweb/local-mcp",
+    "license": "Apache-2.0",
+    "notes": [
+        "Application data, settings, logs and downloaded runtimes are kept in '$persist_dir\\data'.",
+        "The built-in updater is set to notify-only for Scoop installations; use 'scoop update local-mcp' to update."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ssesweb/local-mcp/releases/download/v0.2.8/LocalMCP-0.2.8-win-x64-portable.zip",
+            "hash": "683b3562d6cfe767d8a2b0b59f3db18acfc28b1453583d9be24d962984a42a81",
+            "extract_dir": "LocalMCP-0.2.8-win-x64-portable"
+        }
+    },
+    "shortcuts": [
+        [
+            "LocalMCP.exe",
+            "LocalMCP"
+        ]
+    ],
+    "persist": "data",
+    "post_install": [
+        "$settings = \"$persist_dir\\data\\.mcp-artifacts\\desktop-settings.json\"",
+        "if (!(Test-Path -LiteralPath $settings)) {",
+        "    New-Item -ItemType Directory -Path (Split-Path -LiteralPath $settings) -Force | Out-Null",
+        "    '{\"updatePolicy\":\"notify_only\"}' | Set-Content -LiteralPath $settings -Encoding UTF8",
+        "}"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ssesweb/local-mcp/releases/download/v$version/LocalMCP-$version-win-x64-portable.zip",
+                "extract_dir": "LocalMCP-$version-win-x64-portable",
+                "hash": {
+                    "url": "https://github.com/ssesweb/local-mcp/releases/download/v$version/SHA256SUMS.txt",
+                    "regex": "(?m)^([a-fA-F0-9]{64})\\s+LocalMCP-$version-win-x64-portable\\.zip\\s*$"
+                }
+            }
+        }
+    }
+}

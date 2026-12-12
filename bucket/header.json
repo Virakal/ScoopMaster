@@ -1,0 +1,17 @@
+{
+  "version": "0.0.8",
+  "description": "Go CLI and library for extracting, validating, editing and visualizing website metadata, including Open Graph, Twitter Cards, JSON-LD and App Links.",
+  "homepage": "https://arran4.github.io/header/",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/arran4/header/releases/download/v0.0.8/header_0.0.8_windows_amd64.zip",
+      "hash": "78666a8a68780149780f93217e454dd524624de9ff7e7a745c2793d235f416ee"
+    },
+    "arm64": {
+      "url": "https://github.com/arran4/header/releases/download/v0.0.8/header_0.0.8_windows_arm64.zip",
+      "hash": "b030ac42937e937568cbd641005a28284ee8caafddd8f1ef61c0343d9ec09226"
+    }
+  },
+  "bin": "header.exe"
+}
