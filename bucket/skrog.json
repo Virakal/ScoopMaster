@@ -1,5 +1,5 @@
 {
-    "version": "0.13.0",
+    "version": "0.16.1",
     "description": "Run the upstream open source Docker Engine on Windows via WSL2, with no licence fees.",
     "homepage": "https://github.com/wslkit/skrog",
     "license": "Apache-2.0",
@@ -25,12 +25,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/wslkit/skrog/releases/download/v0.13.0/skrog_0.13.0_windows_amd64.zip",
-            "hash": "9c22318464deeabd3a077fd8bf4c74a488e710ecb0a8961f9f4f8f76e0042039"
+            "url": "https://github.com/wslkit/skrog/releases/download/v0.16.1/skrog_0.16.1_windows_amd64.zip",
+            "hash": "056452c751907a58a7caf9243bf6bcf8f48e9c615d28f5a8f94246deafa0f701"
         },
         "arm64": {
-            "url": "https://github.com/wslkit/skrog/releases/download/v0.13.0/skrog_0.13.0_windows_arm64.zip",
-            "hash": "e99c4fbde12a27136ae50ff6739fffa3a7b9a0c5fbecfa84e87450f9070fcd11"
+            "url": "https://github.com/wslkit/skrog/releases/download/v0.16.1/skrog_0.16.1_windows_arm64.zip",
+            "hash": "0febefcaee6e1d37db2af1072c06e2220ec781038326fe19ebd7911da67b9cf8"
         }
     },
     "bin": "skrog.exe",

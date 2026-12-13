@@ -1,42 +1,42 @@
 {
-  "##": "Extract to subfolder to avoid overwriting existing manifest.json.",
-  "version": "0.9.12",
-  "description": "A multi-platform proxy client based on ClashMeta, simple and easy to use, open-source and ad-free (Patched version).",
-  "homepage": "https://github.com/chenx-dust/FlClash-Patched",
-  "license": "GPL-3.0-only",
-  "notes": [
-    "Once you set up TUN mode successfully, you may find it hard to remove the older versions of FlClash by running 'scoop cleanup flclash-patched'.",
-    "Also, FlClash may be hard to uninstall either.",
-    "In both cases, just kill the running FlClashHelperService with Task Manager,",
-    "or run 'sc.exe stop FlClashHelperService' with privilege."
-  ],
-  "architecture": {
-    "64bit": {
-      "url": "https://github.com/chenx-dust/FlClash-Patched/releases/download/v0.9.12/FlClash-0.9.12-windows-x64.zip",
-      "hash": "91ebd806548d23aeb297897702b03cdca13cd292b8e9886c332b87ef461e9361"
-    },
-    "arm64": {
-      "url": "https://github.com/chenx-dust/FlClash-Patched/releases/download/v0.9.12/FlClash-0.9.12-windows-arm64.zip",
-      "hash": "8b9343d6263fb7ed6996832da8aabe57402511605ceba4293596670a74e345c2"
-    }
-  },
-  "extract_to": "app",
-  "shortcuts": [
-    [
-      "app\\FlClash.exe",
-      "FlClash Patched"
-    ]
-  ],
-  "persist": "app\\config",
-  "checkver": "github",
-  "autoupdate": {
+    "##": "Extract to subfolder to avoid overwriting existing manifest.json.",
+    "version": "0.9.12",
+    "description": "A multi-platform proxy client based on ClashMeta, simple and easy to use, open-source and ad-free (Patched version).",
+    "homepage": "https://github.com/chenx-dust/FlClash-Patched",
+    "license": "GPL-3.0-only",
+    "notes": [
+        "Once you set up TUN mode successfully, you may find it hard to remove the older versions of FlClash by running 'scoop cleanup flclash-patched'.",
+        "Also, FlClash may be hard to uninstall either.",
+        "In both cases, just kill the running FlClashHelperService with Task Manager,",
+        "or run 'sc.exe stop FlClashHelperService' with privilege."
+    ],
     "architecture": {
-      "64bit": {
-        "url": "https://github.com/chenx-dust/FlClash-Patched/releases/download/v$version/FlClash-$version-windows-x64.zip"
-      },
-      "arm64": {
-        "url": "https://github.com/chenx-dust/FlClash-Patched/releases/download/v$version/FlClash-$version-windows-arm64.zip"
-      }
+        "64bit": {
+            "url": "https://github.com/chenx-dust/FlClash-Patched/releases/download/v0.9.12/FlClash-0.9.12-windows-x64.zip",
+            "hash": "91ebd806548d23aeb297897702b03cdca13cd292b8e9886c332b87ef461e9361"
+        },
+        "arm64": {
+            "url": "https://github.com/chenx-dust/FlClash-Patched/releases/download/v0.9.12/FlClash-0.9.12-windows-arm64.zip",
+            "hash": "8b9343d6263fb7ed6996832da8aabe57402511605ceba4293596670a74e345c2"
+        }
+    },
+    "extract_to": "app",
+    "shortcuts": [
+        [
+            "app\\FlClash.exe",
+            "FlClash Patched"
+        ]
+    ],
+    "persist": "app\\config",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/chenx-dust/FlClash-Patched/releases/download/v$version/FlClash-$version-windows-x64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/chenx-dust/FlClash-Patched/releases/download/v$version/FlClash-$version-windows-arm64.zip"
+            }
+        }
     }
-  }
 }

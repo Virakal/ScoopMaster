@@ -1,18 +1,18 @@
 {
-    "version": "10.9.0-7329-887e7bb92-dev-third-party",
+    "version": "10.9.0-7334-5d29c2989",
     "description": "Visual Pinball (nightly)",
     "homepage": "https://github.com/vpinball/vpinball",
     "license": "GPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://nightly.link/vpinball/vpinball/workflows/vpinball/master/VPinballX-10.9.0-7329-887e7bb92-dev-third-party-windows-x64-Release.zip#/VPinballX_BGFX.zip",
-            "hash": "ebd5a3c42c2aff0d336adf585bc1bdd5e69bffe60139739734eb167e7ca4b187"
+            "url": "https://nightly.link/vpinball/vpinball/workflows/vpinball/master/VPinballX-10.9.0-7334-5d29c2989-windows-x64-Release.zip#/VPinballX_BGFX.zip",
+            "hash": "848c38b9aa74849a9f05e6274f92c564be887f420ab4ada6c5922d63c60adb99"
         }
     },
     "bin": "VPinballX_BGFX64.exe",
     "checkver": {
         "url": "https://nightly.link/vpinball/vpinball/workflows/vpinball/master?preview",
-        "regex": "https://nightly.link/vpinball/vpinball/workflows/vpinball/master/VPinballX-(.+?)-windows-x64-Release.zip"
+        "regex": "https://nightly.link/vpinball/vpinball/workflows/vpinball/master/VPinballX-([\\d.]+-\\d+-\\w+)-windows-x64-Release.zip"
     },
     "autoupdate": {
         "architecture": {

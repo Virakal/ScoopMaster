@@ -1,23 +1,39 @@
 {
-    "version": "1.1018",
-    "description": "Agent-first decompiler designed to be refined by other agents",
-    "homepage": "https://github.com/Noelo-Lab/kuna",
-    "license": "Apache-2.0",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/Noelo-Lab/kuna/releases/download/v1.1018/kuna-v1.1018-windows-x86_64.zip",
-            "hash": "ec9177c2639630f2726b5cacec2d12d140cddff8758bdf8247dde676de90b73a"
-        }
-    },
-    "extract_dir": "kuna-v1.1018-windows-x86_64",
-    "bin": "kuna.exe",
-    "checkver": "github",
-    "autoupdate": {
-        "extract_dir": "kuna-v$version-windows-x86_64",
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/Noelo-Lab/kuna/releases/download/v$version/kuna-v$version-windows-x86_64.zip"
-            }
-        }
+  "version": "1.1019",
+  "description": "Agent-first decompiler designed to be refined by other agents, ported from Ghidra and written in Rust",
+  "homepage": "https://github.com/Noelo-Lab/kuna",
+  "license": "Apache-2.0",
+  "extract_dir": "kuna-v1.1019-windows-x86_64",
+  "architecture": {
+    "64bit": {
+      "url": [
+        "https://github.com/Noelo-Lab/kuna/releases/download/v1.1019/kuna-v1.1019-windows-x86_64.zip",
+        "https://github.com/Noelo-Lab/kuna/releases/download/v1.1019/kuna-v1.1019-specs.tar.gz"
+      ],
+      "hash": [
+        "sha256:bd6173f13b787e9246d304ba5bb4832c801e8b0b89cfad5c2fdc37fdd5138060",
+        "sha256:6c2db6accf1a31340d76af68b4abd7c30e82bc79182837d30e6b616555e75b74"
+      ]
     }
+  },
+  "bin": [
+    "kuna.exe"
+  ],
+  "env_set": {
+    "KUNA_SPECS": "$dir\\specs"
+  },
+  "checkver": {
+    "github": "https://github.com/Noelo-Lab/kuna"
+  },
+  "autoupdate": {
+    "extract_dir": "kuna-v$version-windows-x86_64",
+    "architecture": {
+      "64bit": {
+        "url": [
+          "https://github.com/Noelo-Lab/kuna/releases/download/v$version/kuna-v$version-windows-x86_64.zip",
+          "https://github.com/Noelo-Lab/kuna/releases/download/v$version/kuna-v$version-specs.tar.gz"
+        ]
+      }
+    }
+  }
 }

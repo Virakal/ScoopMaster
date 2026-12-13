@@ -1,28 +1,39 @@
 {
-    "version": "0.121.2",
+    "version": "0.121.3",
     "description": "ML-powered manga translator, written in Rust.",
-    "homepage": "https://github.com/mayocream/koharu",
+    "homepage": "https://koharu.rs/",
     "license": "GPL-3.0-only|Apache-2.0",
+    "suggest": {
+        "vcredist": "extras/vcredist2022"
+    },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/mayocream/koharu/releases/download/0.121.2/koharu_0.121.2_x64-setup.exe#/dl.7z",
-            "hash": "3aaa83d6885baef98a45664ebcf5560134d05922965e1f40b90004ca5a8bedeb"
+            "url": "https://github.com/mayocream/koharu/releases/download/0.121.3/koharu_0.121.3_x64-setup.exe#/dl.7z",
+            "hash": "14638a3ab384cf21518c96070b8eea725d2e26906969b35a33a3a577fce96d70"
         }
     },
-    "post_install": "Remove-Item \"$dir\\uninstall*\", \"$dir\\`$*\" -Force -Recurse -ErrorAction SilentlyContinue",
-    "bin": "Koharu.exe",
+    "pre_install": [
+        "if (!(Test-Path \"$persist_dir\\config.toml\")) { New-Item \"$dir\\config.toml\" -ItemType File | Out-Null }",
+        "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*\" -Force -Recurse"
+    ],
+    "bin": "koharu.exe",
     "shortcuts": [
         [
-            "Koharu.exe",
+            "koharu.exe",
             "Koharu"
         ]
     ],
-    "post_uninstall": "if ($purge) { Remove-Item \"$env:LOCALAPPDATA\\Koharu\" -Force -Recurse -ErrorAction SilentlyContinue }",
-    "notes": [
-        "Koharu is NOT portable.",
-        "Settings are stored in '%LOCALAPPDATA%\\Koharu', and can be purged using 'scoop uninstall --purge koharu'."
+    "persist": [
+        "blobs",
+        "fonts",
+        "models",
+        "projects",
+        "runtime",
+        "config.toml"
     ],
-    "checkver": "github",
+    "checkver": {
+        "github": "https://github.com/mayocream/koharu"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
