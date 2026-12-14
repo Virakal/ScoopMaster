@@ -1,17 +1,17 @@
 {
-    "version": "1.1.0-rc.2",
+    "version": "1.1.0-rc.3",
     "description": "Lightweight Tauri-based web app service and workspace hub (preview channel)",
     "homepage": "https://github.com/Akkitto/Tauridium",
     "license": "MIT",
     "notes": "Requires Microsoft Edge WebView2 Runtime. Windows 10 (April 2018 or later) and Windows 11 normally provide it with the operating system.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Akkitto/Tauridium/releases/download/v1.1.0-rc.2/tauridium-1.1.0-rc.2-windows-x64-portable.zip",
-            "hash": "b35b311f85cc004b66ca7421114ac83a17bc4b886f0c60b26059802aabd97314"
+            "url": "https://github.com/Akkitto/Tauridium/releases/download/v1.1.0-rc.3/tauridium-1.1.0-rc.3-windows-x64-portable.zip",
+            "hash": "5d7af56f5a84b8dd2109da55cf79bf64a7fdc8fedb3467ce4d6adb8138d27712"
         },
         "arm64": {
-            "url": "https://github.com/Akkitto/Tauridium/releases/download/v1.1.0-rc.2/tauridium-1.1.0-rc.2-windows-arm64-portable.zip",
-            "hash": "de72f0ff3c13c82c63ac85293d8711687786145a9c50758d07e72e273ea1c6df"
+            "url": "https://github.com/Akkitto/Tauridium/releases/download/v1.1.0-rc.3/tauridium-1.1.0-rc.3-windows-arm64-portable.zip",
+            "hash": "51eb9e55e5b551dfc2cdc2967831e837788c19b9a25e91d1af7d202ac2fbf0ae"
         }
     },
     "shortcuts": [

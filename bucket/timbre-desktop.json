@@ -1,0 +1,33 @@
+{
+    "version": "0.1.3",
+    "description": "Desktop client for a Timbre music server",
+    "homepage": "https://github.com/gettimbre/timbre-client",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/gettimbre/timbre-client/releases/download/v0.1.3/timbre-desktop-v0.1.3-x86_64-pc-windows-msvc.zip",
+            "hash": "f77dc6acc94091be3bbebe8ea01af5f03d36a570900f2b9344d44dfd5754e303"
+        }
+    },
+    "bin": "timbre-desktop.exe",
+    "shortcuts": [
+        [
+            "timbre-desktop.exe",
+            "Timbre"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/gettimbre/timbre-client"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/gettimbre/timbre-client/releases/download/v$version/timbre-desktop-v$version-x86_64-pc-windows-msvc.zip",
+                "hash": {
+                    "url": "https://github.com/gettimbre/timbre-client/releases/download/v$version/SHA256SUMS.txt",
+                    "regex": "([a-fA-F0-9]{64})\\s+\\*?$basename"
+                }
+            }
+        }
+    }
+}

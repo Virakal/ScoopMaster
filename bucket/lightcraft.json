@@ -1,17 +1,12 @@
 {
     "version": "0.23.0",
-    "description": "Photo library and non-destructive RAW developer.",
-    "homepage": "https://github.com/storytold/lightcraft",
-    "license": {
-        "identifier": "MIT OR Apache-2.0",
-        "url": "https://github.com/storytold/lightcraft/blob/v0.22.0/LICENSE-MIT"
-    },
+    "description": "Photo library and raw development; an open-source, clean-room reimplementation of Adobe Lightroom, rebuilt in pure Rust",
+    "homepage": "https://getartcraft.com/apps/lightcraft",
+    "license": "MIT|Apache-2.0",
     "notes": [
-        "Use Scoop for updates.",
-        "Numbered releases may still be early development builds.",
-        "Portable data is documented in %USERPROFILE%\\scoop\\persist\\LightCraft\\LightCraftData. Install without -g.",
-        "The ZIP lacks portable.txt; the install hook creates it.",
-        "Windows runtime behavior and VirusTotal status have not been verified."
+        "Portable settings are now persisted in '$persist_dir\\LightCraftData'.",
+        "Existing settings from earlier installations or user-profile folders are not migrated automatically.",
+        "If settings appear reset, close the app and copy your existing settings into the persistent folder, keeping a backup."
     ],
     "architecture": {
         "64bit": {
@@ -25,30 +20,7 @@
             "extract_dir": "lightcraft-0.23.0-windows-arm64-portable"
         }
     },
-    "pre_install": [
-        "if ($global) { error 'This portable profile writes beside the executable. Install without -g. Use scoop uninstall -g LightCraft to remove leftovers from a failed global install.'; break }",
-        "if ($cmd -eq 'install') {",
-        "    $roots = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall', 'HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall'",
-        "    $other = Get-ChildItem $roots -ErrorAction SilentlyContinue | Get-ItemProperty -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -match '^LightCraft(?:\\s+v?[\\d.]+)?$' } | Select-Object -First 1",
-        "    if ($other) { error 'An existing LightCraft installation was found. Back up your data and uninstall the standalone copy before installing. The next scoop install or scoop uninstall removes leftovers from a failed install.'; break }",
-        "    $parents = @($env:LOCALAPPDATA, $env:ProgramFiles, ${env:ProgramFiles(x86)}) | Where-Object { $_ }",
-        "    $locations = foreach ($parent in $parents) {",
-        "        foreach ($base in @($parent, (Join-Path $parent 'Programs'), (Join-Path $parent 'ArtCraft'), (Join-Path $parent 'Programs\\ArtCraft'))) {",
-        "            Join-Path (Join-Path $base 'LightCraft') 'lightcraft.exe'",
-        "        }",
-        "    }",
-        "    $found = $locations | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1",
-        "    if ($found) { error \"A standalone or launcher-managed copy was found at '$($found -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')'. Back up your data and remove that copy first. A new scoop install or scoop uninstall removes leftovers.\"; break }",
-        "}",
-        "if (!(Test-Path -LiteralPath \"$dir\\lightcraft.exe\" -PathType Leaf)) { error 'The expected GUI executable is missing; check the upstream archive layout.'; break }",
-        "if (!(Test-Path -LiteralPath \"$dir\\portable.txt\" -PathType Leaf)) { Set-Content -LiteralPath \"$dir\\portable.txt\" -Value '' -Encoding ascii }",
-        "$conflictHelper = Join-Path (Find-BucketDirectory -Name $bucket -Root) 'scripts\\common\\Find-CommandConflict.ps1'",
-        "if (!(Test-Path -LiteralPath $conflictHelper)) { error 'The bucket command-conflict helper is missing. Update the bucket and retry.'; break }",
-        "$conflicts = @(& $conflictHelper -App $app -Command 'lightcraft-cli' -ShimDir \"$scoopdir\\shims\", \"$globaldir\\shims\")",
-        "if ($conflicts | Where-Object Kind -eq 'Scoop') { error 'Another Scoop package owns the CLI shim. Remove that package before retrying. The next scoop install or scoop uninstall cleans up this failed install.'; break }",
-        "foreach ($conflict in ($conflicts | Where-Object Kind -eq 'Outside')) { warn \"An external CLI is on PATH at '$($conflict.Path -replace [regex]::Escape($env:USERPROFILE), '%USERPROFILE%')'; the first copy on PATH wins.\" }"
-    ],
-    "pre_uninstall": "if (Get-Process -Name @('lightcraft', 'lightcraft-cli') -ErrorAction SilentlyContinue) { error 'Close the running application and CLI before updating or uninstalling.'; break }",
+    "pre_install": "if (!(Test-Path \"$dir\\portable.txt\")) { Set-Content \"$dir\\portable.txt\" '' -Encoding Ascii }",
     "bin": "lightcraft-cli.exe",
     "shortcuts": [
         [

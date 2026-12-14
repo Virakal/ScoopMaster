@@ -1,19 +1,19 @@
 {
-  "version": "9.5.0",
+  "version": "9.5.4",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/blacktop/ida-mcp-rs/releases/download/v9.5.0/ida-mcp_9.5.0_Windows_x86_64.zip",
+      "url": "https://github.com/blacktop/ida-mcp-rs/releases/download/v9.5.4/ida-mcp_9.5.4_Windows_x86_64.zip",
       "bin": [
         "ida-mcp.exe"
       ],
-      "hash": "50a21b6488da4f6ac620249a1f5b2328d61028cbee9c5f8e4f4f875fa2a60a6c"
+      "hash": "74afad2026d5c07ddfe3b1b3b174312f612952253a3747321b62493538a9da0f"
     },
     "arm64": {
-      "url": "https://github.com/blacktop/ida-mcp-rs/releases/download/v9.5.0/ida-mcp_9.5.0_Windows_arm64.zip",
+      "url": "https://github.com/blacktop/ida-mcp-rs/releases/download/v9.5.4/ida-mcp_9.5.4_Windows_arm64.zip",
       "bin": [
         "ida-mcp.exe"
       ],
-      "hash": "11d33793a7651ef0dfe1d5027e4dcca4422b13813ffb0925f1ec2edb5979c000"
+      "hash": "cdb0f37dfae8787518657c28d71d38a18818bb3fb51d32860d22bfa7b28bbabf"
     }
   },
   "homepage": "https://github.com/blacktop/ida-mcp-rs",

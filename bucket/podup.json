@@ -1,12 +1,12 @@
 {
-  "version": "7.0.3",
+  "version": "7.1.1",
   "description": "Docker-compose translator and runner for rootless Podman",
   "homepage": "https://github.com/Glyndor/podup",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Glyndor/podup/releases/download/v7.0.3/podup-windows-x86_64.exe",
-      "hash": "63d629983a58e40580e54af24b4aa06c7bb94dd933288cb04ccaf024aaa2050d",
+      "url": "https://github.com/Glyndor/podup/releases/download/v7.1.1/podup-windows-x86_64.exe",
+      "hash": "c7eb46283810c654f8793459966a29d1bec727f0ef59f3339b298d80f62be27d",
       "bin": [
         [
           "podup-windows-x86_64.exe",
@@ -15,8 +15,8 @@
       ]
     },
     "arm64": {
-      "url": "https://github.com/Glyndor/podup/releases/download/v7.0.3/podup-windows-arm64.exe",
-      "hash": "8868ccffeb9d97ff63974849e3588d6f94b6b8ea8d05c4534e176871066fa837",
+      "url": "https://github.com/Glyndor/podup/releases/download/v7.1.1/podup-windows-arm64.exe",
+      "hash": "151d7b9a3b3dc25625bb6d074affc04db506b1ee3803f805145f55ff6fedeb62",
       "bin": [
         [
           "podup-windows-arm64.exe",

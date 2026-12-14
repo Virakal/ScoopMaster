@@ -1,10 +1,10 @@
 {
-    "version": "3.6.9",
+    "version": "3.7.0",
     "description": "轻量的PC灵动岛，集成剪贴板历史、快捷翻译、媒体控制、每日待办等功能",
     "homepage": "https://github.com/flyl1u/fly-island",
     "license": "MIT",
-    "url": "https://github.com/flyl1u/fly-island/releases/download/v3.6.9/fly-island_3.6.9_x64-setup.exe",
-    "hash": "3daa8ca09d6f1ddf78e97ecab1a7c8347d0b3065dfeb138463a0f0faf665add8",
+    "url": "https://github.com/flyl1u/fly-island/releases/download/v3.7.0/fly-island_3.7.0_x64-setup.exe",
+    "hash": "10f9936335cc81fafafc3bb9005d7c83b365ca3d0acc99c008a4c02cd8dfd593",
     "installer": {
         "script": [
             "Start-Process -FilePath \"$dir\\fly-island_0.2.20_x64-setup.exe\" -ArgumentList '/S', \"/D=$dir\" -Wait",
