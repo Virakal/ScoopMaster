@@ -1,5 +1,5 @@
 {
-    "version": "1.0.136",
+    "version": "1.0.137",
     "description": "StealthSurf VPN client (portable, proxy and TUN modes)",
     "homepage": "https://stealthsurf.net/",
     "license": {
@@ -14,12 +14,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://cdn.stealthsurf.io/app/desktop/1.0.136/StealthSurf-1.0.136-windows-x64-portable-tun.zip",
-            "hash": "923b75f03e3e40b465a201b5a6c78d9d74dbafb56b64dc637f28fff09f57a2c8"
+            "url": "https://cdn.stealthsurf.io/app/desktop/1.0.137/StealthSurf-1.0.137-windows-x64-portable-tun.zip",
+            "hash": "14e8068ebf3f9ead1294403d24b32e25f6095e7b0842e1f4b716896ffe7b2f8c"
         },
         "arm64": {
-            "url": "https://cdn.stealthsurf.io/app/desktop/1.0.136/StealthSurf-1.0.136-windows-arm64-portable-tun.zip",
-            "hash": "43cb89fd127f1aca05b5d6cac0787fc091dfad4a009a0de9e0d224faa6e066fc"
+            "url": "https://cdn.stealthsurf.io/app/desktop/1.0.137/StealthSurf-1.0.137-windows-arm64-portable-tun.zip",
+            "hash": "dde0db8f5fa4c184e4d9644f40020dab7d0166e71df25a62110828dd098277fa"
         }
     },
     "post_install": [

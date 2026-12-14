@@ -1,0 +1,31 @@
+{
+    "version": "0.38.0",
+    "description": "Keyboard-first file manager: fuzzy quick-open (Ctrl+P), ripgrep content search and a command palette for every action.",
+    "homepage": "https://tauri-explorer.vercel.app",
+    "license": "MIT",
+    "notes": "The app has a built-in updater that runs the NSIS installer. To keep updates managed by Scoop, use 'scoop update tauri-explorer' instead.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/xnmp/tauri-explorer/releases/download/v0.38.0/tauri-explorer_0.38.0_x64-setup.exe#/dl.7z",
+            "hash": "112a4db546ed469cf30945fb71594b70792043b1be3cb222c8e6b06251cd7c15"
+        }
+    },
+    "post_install": "Remove-Item \"$dir\\`$*\", \"$dir\\uninstall*\" -Force -Recurse -ErrorAction Ignore",
+    "bin": "tauri-explorer.exe",
+    "shortcuts": [
+        [
+            "tauri-explorer.exe",
+            "Tauri Explorer"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/xnmp/tauri-explorer"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/xnmp/tauri-explorer/releases/download/v$version/tauri-explorer_$version_x64-setup.exe#/dl.7z"
+            }
+        }
+    }
+}

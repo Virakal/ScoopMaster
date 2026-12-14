@@ -1,19 +1,19 @@
 {
-    "version": "0.2.3",
+    "version": "0.2.4",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/dakort-app/dakort/releases/download/v0.2.3/dakort_0.2.3_windows_amd64.zip",
+            "url": "https://github.com/dakort-app/dakort/releases/download/v0.2.4/dakort_0.2.4_windows_amd64.zip",
             "bin": [
                 "dakort.exe"
             ],
-            "hash": "ce0e79429eb0d0fdcbd41666919d940c31343b2c32ad50b1496eb2036d29e7dc"
+            "hash": "28da33264d330b21b2b47c79bcbf10ad8f5ffb4bb8ea0bf6398fa53cb7a8943c"
         },
         "arm64": {
-            "url": "https://github.com/dakort-app/dakort/releases/download/v0.2.3/dakort_0.2.3_windows_arm64.zip",
+            "url": "https://github.com/dakort-app/dakort/releases/download/v0.2.4/dakort_0.2.4_windows_arm64.zip",
             "bin": [
                 "dakort.exe"
             ],
-            "hash": "fd711cc4560c71eaa24e36db5c8b70ba69a6176bea2f85669875c50b09fb1ab0"
+            "hash": "c4240a7a048ef36d244cffb8531c46b1447c1a43aae0387a58f70322bd1de8b3"
         }
     },
     "homepage": "https://github.com/dakort-app/dakort",
