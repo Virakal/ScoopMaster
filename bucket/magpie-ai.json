@@ -1,37 +1,21 @@
 {
-    "version": "0.1.6463",
-    "description": "Unified model, provider, and gateway manager for AI coding agents. (rolling release, tracks GitHub latest)",
+    "version": "0.1.6560",
+    "description": "Unified model, provider, and gateway manager for AI coding agents.",
     "homepage": "https://usemagpie.ai",
     "license": "MIT",
     "notes": [
-        "Tracks the latest GitHub releases of Magpie (rolling channel), auto-updated by CI every 6 hours.",
-        "To update: exit Magpie (tray - Quit) first, then run 'scoop update' followed by 'scoop update magpie-ai'. Scoop silently skips update/uninstall while Magpie is running.",
-        "In-app auto update is preset off via data/settings.json (only when it doesn't already exist; existing settings are kept as-is).",
-        "scoop uninstall won't remove external integration (Open at login, magpie:// handler, user PATH entry from Settings - Command line). Use in-app Settings - Uninstall magpie to clean up, or 'magpie uninstall --keep-data' to keep settings."
+        "Scoop persists data since version 0.1.1067. You may need to move data by yourself.",
+        "Before: '$env:USERPROFILE\\.config\\magpie'",
+        "After : '$persist_dir\\data'"
     ],
-    "suggest": {
-        "WebView2": "extras/webview2"
-    },
     "architecture": {
         "64bit": {
-            "url": [
-                "https://github.com/yetone/magpie-releases/releases/download/v0.1.6463/magpie-windows-amd64.exe#/magpie.exe",
-                "https://github.com/yetone/magpie-releases/releases/download/v0.1.6463/magpie-cli-windows-amd64.exe#/magpie-cli.exe"
-            ],
-            "hash": [
-                "bf1b292ee8307bd4217434731e0c581809879a43cdf7a2fd64aa8ab444cb7621",
-                "a93cdc9a3f9b3b0ba8b2c3ff04d16c091592a680f743f7909326f726692c26d4"
-            ]
+            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6560/magpie-windows-amd64.exe#/magpie.exe",
+            "hash": "f3f1dba3b82d8aa8e7a4089fb5c1e09b23532edc3ed0989a963df432f35748ae"
         },
         "arm64": {
-            "url": [
-                "https://github.com/yetone/magpie-releases/releases/download/v0.1.6463/magpie-windows-arm64.exe#/magpie.exe",
-                "https://github.com/yetone/magpie-releases/releases/download/v0.1.6463/magpie-cli-windows-arm64.exe#/magpie-cli.exe"
-            ],
-            "hash": [
-                "285725e006fb540b55930aefc5e8b80890f05af06046122fc910df20ba02f507",
-                "5fa0265d15f1abf1bf57dd0ab34a208fe6c30af652f872e29a2c4c67e76ff45a"
-            ]
+            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6560/magpie-windows-arm64.exe#/magpie.exe",
+            "hash": "aa42384f688bbe697c43faeda7cadb598e48a28d95eb8958e028578596bed165"
         }
     },
     "pre_install": [
@@ -40,16 +24,10 @@
         "    @{ noAutoUpdate = $true } | ConvertTo-Json | Set-Content -LiteralPath \"$dir\\data\\settings.json\" -Force -Encoding ASCII",
         "}"
     ],
-    "bin": [
-        [
-            "magpie-cli.exe",
-            "magpie"
-        ]
-    ],
     "shortcuts": [
         [
             "magpie.exe",
-            "Magpie AI"
+            "Magpie"
         ]
     ],
     "persist": "data",
@@ -59,16 +37,10 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": [
-                    "https://github.com/yetone/magpie-releases/releases/download/v$version/magpie-windows-amd64.exe#/magpie.exe",
-                    "https://github.com/yetone/magpie-releases/releases/download/v$version/magpie-cli-windows-amd64.exe#/magpie-cli.exe"
-                ]
+                "url": "https://github.com/yetone/magpie-releases/releases/download/v$version/magpie-windows-amd64.exe#/magpie.exe"
             },
             "arm64": {
-                "url": [
-                    "https://github.com/yetone/magpie-releases/releases/download/v$version/magpie-windows-arm64.exe#/magpie.exe",
-                    "https://github.com/yetone/magpie-releases/releases/download/v$version/magpie-cli-windows-arm64.exe#/magpie-cli.exe"
-                ]
+                "url": "https://github.com/yetone/magpie-releases/releases/download/v$version/magpie-windows-arm64.exe#/magpie.exe"
             }
         },
         "hash": {

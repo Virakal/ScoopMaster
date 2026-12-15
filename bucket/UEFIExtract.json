@@ -1,16 +1,16 @@
 {
-    "version": "A77",
+    "version": "A78",
     "description": "Command-line tool that extracts all components of a UEFI firmware image (UEFITool NE project)",
     "homepage": "https://github.com/LongSoft/UEFITool",
     "license": "BSD-2-Clause",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/LongSoft/UEFITool/releases/download/A77/UEFIExtract_NE_A77_win64.zip",
-            "hash": "354e9bb55ce217e7ee84d2e1fbd2b6b6e3666e71a1c3fe1f7ca050f53e4ec185"
+            "url": "https://github.com/LongSoft/UEFITool/releases/download/A78/UEFIExtract_NE_A78_win64.zip",
+            "hash": "57ad98480148cb6bb0327484e12626f0f18b7c411d06b7386bbf8224f8f5764e"
         },
         "32bit": {
-            "url": "https://github.com/LongSoft/UEFITool/releases/download/A77/UEFIExtract_NE_A77_win32.zip",
-            "hash": "65c90c10e77e1c399256f408fa0073e1bf3a3d7962a5c8ef1224805c2b526039"
+            "url": "https://github.com/LongSoft/UEFITool/releases/download/A78/UEFIExtract_NE_A78_win32.zip",
+            "hash": "2fdd26ebb23b756e5ebbf850efab34a018435e948b56b36cedc107eca730b59c"
         }
     },
     "bin": "UEFIExtract.exe",

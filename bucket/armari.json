@@ -1,16 +1,16 @@
 {
-  "version": "0.1.3",
+  "version": "0.1.5",
   "description": "Local-first reference manager and PDF reader for research papers (CLI, server, and MCP)",
   "homepage": "https://signalridge.github.io/armari/",
   "license": "AGPL-3.0-or-later",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/signalridge/armari/releases/download/v0.1.3/armari-cli_0.1.3_windows_amd64.exe#/armari.exe",
-      "hash": "758c1236a7604f5c6180970a7fb97b2f64b672fb50689f80dd22f8ef6eefb9da"
+      "url": "https://github.com/signalridge/armari/releases/download/v0.1.5/armari-cli_0.1.5_windows_amd64.exe#/armari.exe",
+      "hash": "8e0278f3c948cf865162eac0197e1a5db3af30d42b01bb35dffef8ce94798cdb"
     },
     "arm64": {
-      "url": "https://github.com/signalridge/armari/releases/download/v0.1.3/armari-cli_0.1.3_windows_arm64.exe#/armari.exe",
-      "hash": "c9b270600053439a9ad17afe0fb16d53fe2e480e9006f3469dcba411d473a039"
+      "url": "https://github.com/signalridge/armari/releases/download/v0.1.5/armari-cli_0.1.5_windows_arm64.exe#/armari.exe",
+      "hash": "05252d2391cac718b295ef6a86e08dbeb91e75adf0604204aacf1efa2106b53a"
     }
   },
   "bin": "armari.exe",

@@ -10,7 +10,7 @@
         "Global install only, from an elevated shell: scoop install -g gesu/USB-Serial-Drivers-All",
         "Installs SiLabs-CP210x-Driver, WCH-CH341SER-Driver, WCH-CH343SER-Driver; Windows chooses matching drivers.",
         "Windows x86, x64 and ARM64; install individual drivers when only one interface is needed.",
-        "Includes the three currently packaged USB UART bridge drivers. FTDI CDM remains in TODO and is not included; native Windows CDC and unrelated serial interfaces are not separate dependencies.",
+        "Includes the three non-FTDI USB UART bridge drivers. For genuine FTDI components only, explicitly select USB-Serial-Drivers-All-With-FTDI. Native CDC is not a separate dependency.",
         "Uninstalling this metapackage leaves all dependencies installed. Its only download is the bucket's LICENSE.",
         "",
         "After connecting the device, check the selected driver version and published INF in PowerShell:",
@@ -26,5 +26,8 @@
     ],
     "pre_install": [
         "if (!$global) { error \"Drivers are installed for the whole machine; install this globally from an elevated shell: scoop install -g $app\"; break }"
-    ]
+    ],
+    "suggest": {
+        "Optional genuine FTDI CDM": "gesu/FTDI-CDM-Driver"
+    }
 }

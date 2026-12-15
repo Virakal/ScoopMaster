@@ -1,41 +1,44 @@
 {
-    "version": "2.5.2",
-    "description": "AI-native workspace for local shells and remote machines.",
+    "version": "2.5.3",
+    "description": "All-in-one terminal workspace — local shells, SSH, SFTP, remote IDE, AI agent, and file manager in a single native binary. Built with Tauri 2 and pure Rust SSH (no OpenSSL). Smart reconnect, MCP, RAG, plugins, 30+ themes, 11 languages",
     "homepage": "https://oxideterm.app",
-    "license": "GPL-3.0-only",
+    "license": "GPL-3.0-or-later",
+    "notes": [
+        "config location: C:\\Users\\<your username>\\AppData\\Local\\com.oxideterm.app",
+        "config location: C:\\Users\\<your username>\\\\AppData\\\\Roaming\\OxideTerm - https://github.com/vicrack/scoop-bucket/blob/master/bucket/oxideterm.json https://github.com/vicrack/scoop-bucket"
+    ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v2.5.2/OxideTerm_2.5.2_windows_x64_portable.zip",
-            "hash": "80416fa77d6d28ee01b6d385cc60d70e9e579c438f4b3293ed40a6a829d19ba2",
-            "extract_dir": "OxideTerm_2.5.2_windows_x64_portable",
-            "bin": "resources\\cli-bin\\x86_64-pc-windows-msvc\\oxideterm.exe"
+            "url": "https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v2.5.3/OxideTerm_2.5.3_windows_x64-setup.exe#/dl.7z",
+            "hash": "8e54408445e796545b72bc84a5a6e5fb08c4f44252cf8f5ff7dbcdbfb38b47b3"
         },
         "arm64": {
-            "url": "https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v2.5.2/OxideTerm_2.5.2_windows_arm64_portable.zip",
-            "hash": "48da017e325879d7c4398d1b7404a216c726a1d60b04a4b47393460cde45940c",
-            "extract_dir": "OxideTerm_2.5.2_windows_arm64_portable",
-            "bin": "resources\\cli-bin\\aarch64-pc-windows-msvc\\oxideterm.exe"
+            "url": "https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v2.5.3/OxideTerm_2.5.3_windows_arm64-setup.exe",
+            "hash": "00bd3d8dc735453e5107631bc7aee8892c7982d2cd8cae3acd55619cac705629",
+            "shortcuts": [
+                [
+                    "oxideterm.exe",
+                    "Oxideterm"
+                ]
+            ]
         }
     },
     "shortcuts": [
         [
-            "oxideterm-native.exe",
-            "OxideTerm"
+            "oxideterm.exe",
+            "Oxideterm"
         ]
     ],
-    "persist": "data",
     "checkver": {
         "github": "https://github.com/AnalyseDeCircuit/oxideterm"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v$version/OxideTerm_$version_windows_x64_portable.zip",
-                "extract_dir": "OxideTerm_$version_windows_x64_portable"
+                "url": "https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v$version/OxideTerm_$version_windows_x64-setup.exe#/dl.7z"
             },
             "arm64": {
-                "url": "https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v$version/OxideTerm_$version_windows_arm64_portable.zip",
-                "extract_dir": "OxideTerm_$version_windows_arm64_portable"
+                "url": "https://github.com/AnalyseDeCircuit/oxideterm/releases/download/v$version/OxideTerm_$version_windows_arm64-setup.exe"
             }
         }
     }

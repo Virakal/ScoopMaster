@@ -1,17 +1,17 @@
 {
-    "version": "0.38.6-nightly-4194",
+    "version": "0.38.6-nightly-4242",
     "description": "Private YouTube client (nightly development builds)",
     "homepage": "https://opentubex.org/",
     "license": "AGPL-3.0-or-later",
     "notes": "Nightly builds are meant for testing and may be unstable. They share settings and data with the stable opentubex package.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.38.6-nightly-4194/opentubex-0.38.6-nightly-4194-win-x64-portable.zip",
-            "hash": "db82045709f7ec84b54b6211a454b777d089c9f127a2b6f9135cb3cad3b46ba9"
+            "url": "https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.38.6-nightly-4242/opentubex-0.38.6-nightly-4242-win-x64-portable.zip",
+            "hash": "1665b15d6f868206f72c2adf17c4104b4cd77cc0c88da8bfa7cc0adf05f3d000"
         },
         "arm64": {
-            "url": "https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.38.6-nightly-4194/opentubex-0.38.6-nightly-4194-win-arm64-portable.zip",
-            "hash": "11eaad62b095e1cf3a7e5204848049d845788486c066edc5f9bbb280e46eaaef"
+            "url": "https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.38.6-nightly-4242/opentubex-0.38.6-nightly-4242-win-arm64-portable.zip",
+            "hash": "5266de34def6b6a81d47b046df419c116ee4aa5289be39421f921cf7736354dd"
         }
     },
     "pre_install": [

@@ -1,16 +1,16 @@
 {
-    "version": "0.1.6-dev",
+    "version": "0.1.9-dev",
     "description": "Local-first native API workbench for HTTP requests, environments, API documentation, tests and Git workflows.",
     "homepage": "https://github.com/Flyinsky2004/GoRequest",
     "license": "AGPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Flyinsky2004/GoRequest/releases/download/0.1.6-dev/gorequest-0.1.6-dev-windows-amd64.zip",
-            "hash": "322440d91d7fd3f45d7537109058ee3705179cd0be16277565df513a75072af3"
+            "url": "https://github.com/Flyinsky2004/GoRequest/releases/download/0.1.9-dev/gorequest-0.1.9-dev-windows-amd64.zip",
+            "hash": "fafc0181f2fd92aa675c891d61f8bc1d42be8b20e37c54552412186cf232f04e"
         },
         "arm64": {
-            "url": "https://github.com/Flyinsky2004/GoRequest/releases/download/0.1.6-dev/gorequest-0.1.6-dev-windows-arm64.zip",
-            "hash": "f7b6694cd155a01cc960b3779af82848a1a564969753c92af1c1b4696e47c7e0"
+            "url": "https://github.com/Flyinsky2004/GoRequest/releases/download/0.1.9-dev/gorequest-0.1.9-dev-windows-arm64.zip",
+            "hash": "f49a178a0855e76534c8f75634efafa164a401334494b6abc72d1a49bff5a9c9"
         }
     },
     "bin": "GoRequest.exe",

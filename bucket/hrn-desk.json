@@ -1,12 +1,12 @@
 {
-    "version": "0.1.4",
+    "version": "0.1.6",
     "description": "Native desktop client for the hrn agent daemon",
     "homepage": "https://github.com/hrn-rs/hrn-desk",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/hrn-rs/hrn-desk/releases/download/v0.1.4/hrn-desk-x86_64-pc-windows-msvc.zip",
-            "hash": "f4bfdf5505b7d996c02a3aa3715fd539babd9433c06403a3b01546fc8c9630a7"
+            "url": "https://github.com/hrn-rs/hrn-desk/releases/download/v0.1.6/hrn-desk-x86_64-pc-windows-msvc.zip",
+            "hash": "df785bb3b4dba98287a621a784f0695f085cf4837b35b074a86b49c922646a0b"
         }
     },
     "bin": "hrn-desk.exe",

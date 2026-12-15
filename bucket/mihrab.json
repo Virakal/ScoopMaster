@@ -1,17 +1,17 @@
 {
-    "version": "2.44.0",
+    "version": "2.45.0",
     "description": "Prayer times with the adhan, the Madinah muṣḥaf with recitation and tajwīd, duʿāʾ and a prayer journal. Open source, no ads, no account.",
     "homepage": "https://mihrab.elghamri.se",
     "license": "AGPL-3.0-or-later",
     "notes": "Mihrab keeps its settings in $env:APPDATA\\Mihrab. 'scoop uninstall mihrab' leaves them; remove that folder too to start over.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/MihrabHQ/Mihrab/releases/download/v2.44.0/Mihrab-2.44.0-win-x64.exe#/dl.7z",
-            "hash": "08685d68a5980b156b339719d4ccdfac1f113e78939f6f3e58351cffaeba205c"
+            "url": "https://github.com/MihrabHQ/Mihrab/releases/download/v2.45.0/Mihrab-2.45.0-win-x64.exe#/dl.7z",
+            "hash": "7aa867dc285fff920eebf038edf4b6b97f3ca581fb6005ad24a6b80964321bce"
         },
         "arm64": {
-            "url": "https://github.com/MihrabHQ/Mihrab/releases/download/v2.44.0/Mihrab-2.44.0-win-arm64.exe#/dl.7z",
-            "hash": "b5a8417247374f97a9a8c0e095d18562f63f78abbafc03dd0a9a71beac0c95d2"
+            "url": "https://github.com/MihrabHQ/Mihrab/releases/download/v2.45.0/Mihrab-2.45.0-win-arm64.exe#/dl.7z",
+            "hash": "d720b3c448935a716918814ee21c5def488b41e6ee7c58da77c3a7fcf52cb93a"
         }
     },
     "installer": {

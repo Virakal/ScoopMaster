@@ -1,5 +1,5 @@
 {
-    "version":  "0.4.13",
+    "version":  "0.5.7",
     "description":  "Bowel is a mihomo client for macOS, Windows, Linux and Android.",
     "homepage":  "https://github.com/21stware/bowel",
     "license":  {
@@ -12,12 +12,12 @@
               ],
     "architecture":  {
                          "64bit":  {
-                                       "url":  "https://github.com/21stware/bowel/releases/download/v0.4.13/bowel-0.4.13-windows-amd64.tar.gz",
-                                       "hash":  "e65185d6e27abf6438b70aba805c9c44c669c2cb854d3835320061f76eb16008"
+                                       "url":  "https://github.com/21stware/bowel/releases/download/v0.5.7/bowel-0.5.7-windows-amd64.tar.gz",
+                                       "hash":  "61e0d0714b5f00ae6466ed4dd2d3a24dfb8d4b0600c239c8e4786d3ab1decdee"
                                    },
                          "arm64":  {
-                                       "url":  "https://github.com/21stware/bowel/releases/download/v0.4.13/bowel-0.4.13-windows-arm64.tar.gz",
-                                       "hash":  "c488bae95d9cb52200c60b403343208f807feb432fa5b50c0047c3039a309539"
+                                       "url":  "https://github.com/21stware/bowel/releases/download/v0.5.7/bowel-0.5.7-windows-arm64.tar.gz",
+                                       "hash":  "0ee76082787c77d0230ac71f5785d22fa36d12596a8f6b90579d0fd8d436fdf4"
                                    }
                      },
     "bin":  "bowel.exe",
