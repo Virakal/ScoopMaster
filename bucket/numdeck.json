@@ -6,7 +6,7 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/Naveen-io/NumDeck/releases/download/v3.2.0/NumDeck-Windows-Portable.exe",
-            "hash": "5b3dc4b803d584e494baa2a06a38e43ac4f63f53f2cee0cd4f80028a84a7f60a"
+            "hash": "e11f6677a0ebf51b66ee58e90661d8c2415c249ca0258900c4b35916fa0c038a"
         }
     },
     "shortcuts": [
@@ -16,8 +16,13 @@
         ]
     ],
     "checkver": {
-        "github": "https://github.com/Naveen-io/NumDeck",
-        "regex": "^v(?<version>[\\d.]+)$"
+        "script": [
+            "$readme = (Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/Naveen-io/NumDeck/main/README.md' -TimeoutSec 30).Content",
+            "$match = [regex]::Match($readme, '(?is)Release-v(?<version>[\\d.]+)-blue')",
+            "if (-not $match.Success) { throw 'Could not find the current NumDeck Community release version in the official README.' }",
+            "Write-Output $match.Groups['version'].Value"
+        ],
+        "regex": "^(?<version>\\d+\\.\\d+\\.\\d+)$"
     },
     "autoupdate": {
         "architecture": {
@@ -28,7 +33,8 @@
         "hash": {
             "mode": "json",
             "url": "https://api.github.com/repos/Naveen-io/NumDeck/releases/tags/v$version",
-            "jp": "$.assets[?(@.name == '$basename')].digest"
+            "jsonpath": "$.assets[?(@.name == '$basename')].digest",
+            "regex": "^sha256:([a-fA-F0-9]{64})$"
         }
     },
     "notes": "Settings and profiles are stored under %APPDATA%\\NumpadDeck and remain after Scoop uninstall."

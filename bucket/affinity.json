@@ -1,16 +1,21 @@
 {
-    "version": "3.3.3.5004",
+    "##": "ltguillaume/schep",
+    "version": "3.3.4.5118",
     "description": "Professional creative software, free for everyone. Portable.",
     "homepage": "https://www.affinity.studio",
     "license": "Proprietary",
+    "notes": [
+        "- If starting Affinity shows a software exception, install extras/vcredist2022.",
+        "- If View Help remains empty, you may need to install extras/webview2."
+    ],
     "architecture": {
         "64bit": {
             "url": "https://downloads.affinity.studio/Affinity%20x64.msix#/dl.7z",
-            "hash": "012910a060a4fae20ed815c0589bb22aa49d7c8078ce5a2d8c48a7b19dfcef95"
+            "hash": "9492bf910df67709051d815a84333af2dd23c5e68f0b1301d1ead015e2e2ba77"
         },
         "arm64": {
             "url": "https://downloads.affinity.studio/Affinity%20arm64.msix#/dl.7z",
-            "hash": "2bfa7fafd4c10af73effdb4f4a7c6ade261d6292aa3539488dc70874fd5dbefb"
+            "hash": "48fe27c32f2b4efc7862874312d7332e72d731f85973fd3cbc4fcada4ca47617"
         }
     },
     "extract_dir": "App",
@@ -50,12 +55,12 @@
         "    Remove-Item 'HKLM:SOFTWARE\\Microsoft\\Tracing\\Affinity_RASMANCS' -Force -Recurse 2>$null",
         "}",
         "Write-Host \"`nUnregistering affinity:// protocol handler\"",
-        "Remove-Item \"HKCU:\\SOFTWARE\\Classes\\affinity\" -Recurse -Force"
+        "Remove-Item \"HKCU:\\SOFTWARE\\Classes\\affinity\" -Force -Recurse 2>$null"
     ],
     "checkver": {
         "url": "https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/c/Canva/Affinity",
         "regex": "([\\d\\.]+)\"[\\s}\\]]+$",
-        "useragent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0"
+        "useragent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:153.0) Gecko/20100101 Firefox/153.0"
     },
     "autoupdate": {
         "architecture": {

@@ -20,15 +20,12 @@
             "$versionDir = Get-ChildItem \"$dir\\versions\" -Directory -ErrorAction Ignore | Sort-Object Name | Select-Object -Last 1",
             "if ($versionDir) { Get-ChildItem -LiteralPath $versionDir.FullName -Force | ForEach-Object { $dest = Join-Path $dir $_.Name; if (Test-Path -LiteralPath $dest) { Remove-Item -LiteralPath $dest -Recurse -Force }; Move-Item -LiteralPath $_.FullName -Destination $dest -Force }; Remove-Item -LiteralPath $versionDir.FullName -Recurse -Force -ErrorAction Ignore }",
             "Remove-Item \"$dir\\versions\" -Recurse -Force -ErrorAction Ignore",
-            "Remove-Item \"$dir\\.versioned-layout-complete.json\" -Force -ErrorAction Ignore",
-            "$appExe = Get-ChildItem \"$dir\\WorkBuddy*-app.exe\" -File -ErrorAction Ignore | Select-Object -First 1",
-            "if ($appExe) { Remove-Item \"$dir\\WorkBuddy.exe\" -Force -ErrorAction Ignore; Move-Item -LiteralPath $appExe.FullName -Destination \"$dir\\WorkBuddy.exe\" -Force }",
             "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Force -Recurse -ErrorAction Ignore"
         ]
     },
     "shortcuts": [
         [
-            "WorkBuddy.exe",
+            "WorkBuddy-app.exe",
             "WorkBuddy"
         ]
     ],

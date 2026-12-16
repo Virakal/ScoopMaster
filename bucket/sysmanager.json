@@ -1,10 +1,10 @@
 {
-    "version": "1.137.57",
+    "version": "1.137.75",
     "description": "Modern Windows system monitoring and management toolkit.",
     "homepage": "https://github.com/laurentiu021/SystemManager",
     "license": "MIT",
-    "url": "https://github.com/laurentiu021/SystemManager/releases/download/v1.137.57/SysManager-v1.137.57.exe",
-    "hash": "7c82f74fcae62eee54d745f9ee1bbfefbe77bcfa9344149f389bf5cd248dad34",
+    "url": "https://github.com/laurentiu021/SystemManager/releases/download/v1.137.75/SysManager-v1.137.75.exe",
+    "hash": "e50a35767bbe1690acdcce3834d205bd670ffb6eb9f5e57eaf7e72bbf4cc0dac",
     "installer": {
         "script": "Rename-Item \"$dir\\$fname\" \"SysManager.exe\""
     },
