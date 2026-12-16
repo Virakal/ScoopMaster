@@ -1,15 +1,19 @@
 {
     "version": "0.16.0",
-    "description": "CLI for Multica, an AI-powered browser and workflow automation tool.",
-    "homepage": "https://github.com/multica-ai/multica",
+    "description": "Project management for human + agent teams (CLI)",
+    "homepage": "https://multica.ai",
     "license": {
-        "identifier": "Apache-2.0+custom",
+        "identifier": "Apache-2.0",
         "url": "https://github.com/multica-ai/multica/blob/main/LICENSE"
     },
     "architecture": {
         "64bit": {
             "url": "https://github.com/multica-ai/multica/releases/download/v0.16.0/multica-cli-0.16.0-windows-amd64.zip",
             "hash": "486c87d4c079364b5c51a662027c9fa9d13297c19c7b74368b6dc16f8fcf2051"
+        },
+        "arm64": {
+            "url": "https://github.com/multica-ai/multica/releases/download/v0.16.0/multica-cli-0.16.0-windows-arm64.zip",
+            "hash": "18f1d5e6deb337456e80745c7c91b7361a5faabf23d867ee11e09c5b9dc73975"
         }
     },
     "bin": "multica.exe",
@@ -20,7 +24,13 @@
         "architecture": {
             "64bit": {
                 "url": "https://github.com/multica-ai/multica/releases/download/v$version/multica-cli-$version-windows-amd64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/multica-ai/multica/releases/download/v$version/multica-cli-$version-windows-arm64.zip"
             }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt"
         }
     }
 }

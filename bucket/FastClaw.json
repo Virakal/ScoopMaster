@@ -1,48 +1,48 @@
 {
-    "version": "1.7.7",
-    "description": "A lightweight AI agent runtime written in Go",
-    "homepage": "https://github.com/fastclaw-ai/fastclaw",
-    "license": {
-        "identifier": "Other",
-        "url": "https://github.com/fastclaw-ai/fastclaw/blob/dev/LICENSE"
+  "version": "1.7.7",
+  "description": "A lightweight AI agent runtime written in Go",
+  "homepage": "https://github.com/fastclaw-ai/fastclaw",
+  "license": {
+    "identifier": "Other",
+    "url": "https://github.com/fastclaw-ai/fastclaw/blob/dev/LICENSE"
+  },
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/fastclaw-ai/fastclaw/releases/download/v1.7.7/fastclaw_windows_amd64.zip",
+      "hash": "d0d3c8908779e1c24b76b4acb7cc7b7fd09dae77410d4e225a0c610cb1c520f3"
     },
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/fastclaw-ai/fastclaw/releases/download/v1.7.7/fastclaw_windows_amd64.zip",
-            "hash": "d0d3c8908779e1c24b76b4acb7cc7b7fd09dae77410d4e225a0c610cb1c520f3"
-        },
-        "arm64": {
-            "url": "https://github.com/fastclaw-ai/fastclaw/releases/download/v1.7.7/fastclaw_windows_arm64.zip",
-            "hash": "17ece9ce57167e2e45d74abf6c72202f0622632bb58dc48e44314a066b08ece5"
-        }
-    },
-    "installer": {
-        "script": [
-            "Set-Content \"$dir\\fastclaw.cmd\" @(",
-            "    '@echo off',",
-            "    'set \"FASTCLAW_HOME=%~dp0data\"',",
-            "    '\"%~dp0fastclaw.exe\" %*'",
-            ") -Encoding Ascii"
-        ]
-    },
-    "bin": [
-        [
-            "fastclaw.cmd",
-            "fastclaw"
-        ]
-    ],
-    "persist": "data",
-    "checkver": {
-        "github": "https://github.com/fastclaw-ai/fastclaw"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/fastclaw-ai/fastclaw/releases/download/v$version/fastclaw_windows_amd64.zip"
-            },
-            "arm64": {
-                "url": "https://github.com/fastclaw-ai/fastclaw/releases/download/v$version/fastclaw_windows_arm64.zip"
-            }
-        }
+    "arm64": {
+      "url": "https://github.com/fastclaw-ai/fastclaw/releases/download/v1.7.7/fastclaw_windows_arm64.zip",
+      "hash": "17ece9ce57167e2e45d74abf6c72202f0622632bb58dc48e44314a066b08ece5"
     }
+  },
+  "installer": {
+    "script": [
+      "Set-Content \"$dir\\fastclaw.cmd\" @(",
+      "    '@echo off',",
+      "    'set \"FASTCLAW_HOME=%~dp0data\"',",
+      "    '\"%~dp0fastclaw.exe\" %*'",
+      ") -Encoding Ascii"
+    ]
+  },
+  "bin": [
+    [
+      "fastclaw.cmd",
+      "fastclaw"
+    ]
+  ],
+  "persist": "data",
+  "checkver": {
+    "github": "https://github.com/fastclaw-ai/fastclaw"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/fastclaw-ai/fastclaw/releases/download/v$version/fastclaw_windows_amd64.zip"
+      },
+      "arm64": {
+        "url": "https://github.com/fastclaw-ai/fastclaw/releases/download/v$version/fastclaw_windows_arm64.zip"
+      }
+    }
+  }
 }

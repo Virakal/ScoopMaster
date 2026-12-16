@@ -1,12 +1,12 @@
 {
-    "version": "1.4.0",
-    "description": "A translation assistant for academic literature reading and fast cross-language communication. | 面向学术文献阅读与跨语言快捷交流的翻译助手",
+    "version": "1.4.1",
+    "description": "A desktop translation and screenshot OCR assistant for academic reading, web browsing, and cross-language communication.",
     "homepage": "https://manggo.pylogmon.cn/",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://gitcode.com/Pylogmon/Manggo/releases/download/1.4.0/manggo-setup-1.4.0-amd64.exe#/dl.7z",
-            "hash": "f86c134bcd25f8c7692b8400797ef96e3e21900c01df2810a908d8e8f85ae49a"
+            "url": "https://gitcode.com/Pylogmon/Manggo/releases/download/1.4.1/manggo-setup-1.4.1-amd64.exe#/dl.7z",
+            "hash": "4f29c4494113296d2f79c810a169f6fa3ee4db0e4f495662346369ba66ee10b6"
         }
     },
     "shortcuts": [
@@ -15,11 +15,31 @@
             "Manggo"
         ]
     ],
-    "post_install": "Remove-Item \"$dir\\uninstall*\", \"$dir\\`$*\" -Force -Recurse -ErrorAction SilentlyContinue",
-    "notes": "Manggo is NOT portable.",
+    "installer": {
+        "script": [
+            "$runtimeCache = \"$env:LocalAppData\\Manggo\\Manggo\"",
+            "$runtimeCachePersist = \"$persist_dir\\Manggo\"",
+            "if (!(Test-Path $runtimeCachePersist) -and (Test-Path $runtimeCache)) {",
+            "    New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null",
+            "    Move-Item -Path $runtimeCache -Destination $runtimeCachePersist -Force",
+            "}"
+        ]
+    },
+    "post_install": [
+        "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall.exe\" -Force -Recurse -ErrorAction SilentlyContinue",
+        "$runtimeCache = \"$env:LocalAppData\\Manggo\\Manggo\"",
+        "$runtimeCachePersist = \"$persist_dir\\Manggo\"",
+        "Remove-Item -Path $runtimeCache -Force -Recurse -ErrorAction SilentlyContinue",
+        "New-DirectoryJunction $runtimeCache $runtimeCachePersist | Out-Null"
+    ],
+    "post_uninstall": [
+        "$runtimeCache = \"$env:LocalAppData\\Manggo\\Manggo\"",
+        "Remove-Item -Path $runtimeCache -Force -Recurse -ErrorAction SilentlyContinue"
+    ],
+    "persist": "Manggo",
     "checkver": {
-        "url": "https://manggo.pylogmon.cn/api/v1/public/homepage",
-        "jsonpath": "$..download.items[?(@.platform == 'Windows' && @.architecture == 'x64')].version"
+        "url": "https://api.gitcode.com/api/v5/repos/Pylogmon/Manggo/releases/latest",
+        "jsonpath": "$.tag_name"
     },
     "autoupdate": {
         "architecture": {
