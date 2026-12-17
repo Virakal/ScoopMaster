@@ -1,0 +1,22 @@
+{
+    "version": "0.1.2",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/obay/croc-login/releases/download/v0.1.2/croc-login_0.1.2_windows_amd64.zip",
+            "bin": [
+                "croc-login.exe"
+            ],
+            "hash": "2b79ca3f2898d7d22614327e77e030b52d34c566e519fb88669af51fa1f483fe"
+        },
+        "arm64": {
+            "url": "https://github.com/obay/croc-login/releases/download/v0.1.2/croc-login_0.1.2_windows_arm64.zip",
+            "bin": [
+                "croc-login.exe"
+            ],
+            "hash": "8b904d1b2898f935633a9e1c3fdc1b69676f0474a04fbb815c3ad2d0111c2493"
+        }
+    },
+    "homepage": "https://github.com/obay/croc-login",
+    "license": "MIT",
+    "description": "A sign-in page in front of a self-hosted croc-web, via nginx auth_request"
+}
