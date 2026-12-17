@@ -1,41 +1,29 @@
 {
-    "version": "3.15.0-20261217",
-    "description": "Keyguard is an alternative client for the Bitwarden® platform, created to provide the best user experience possible",
+    "version": "3.15.0",
+    "description": "Keyguard is an alternative client for the Bitwarden® platform, created to provide the best user experience possible.",
     "homepage": "https://github.com/AChep/keyguard-app",
-    "license": {
-        "identifier": "Proprietary",
-        "url": "https://github.com/AChep/keyguard-app/blob/master/LICENSE"
-    },
+    "license": "MIT",
     "architecture": {
         "64bit": {
             "url": "https://github.com/AChep/keyguard-app/releases/download/r20261217/Keyguard-3.15.0.msi",
             "hash": "1a04f66935715d1490582f12ab4829048ba3b9f7e35b5affb941f3464f2415ee"
-        },
-        "arm64": {
-            "url": "https://github.com/AChep/keyguard-app/releases/download/r20261217/Keyguard-3.15.0-aarch64.msi",
-            "hash": "bff4dd139467ba6cd3933bd9c26065ef3036e2c99344a376733d30dc877f70de"
         }
     },
-    "bin": "Keyguard\\Keyguard.exe",
+    "extract_dir": "Keyguard",
     "shortcuts": [
         [
-            "Keyguard\\Keyguard.exe",
+            "keyguard.exe",
             "Keyguard"
         ]
     ],
     "checkver": {
-        "github": "https://api.github.com/repos/AChep/keyguard-app/releases/latest",
-        "jsonpath": "$.name",
-        "regex": "Release v([\\d\\.]+)-([\\d\\.]+)",
-        "replace": "${1}-${2}"
+        "url": "https://api.github.com/repos/AChep/keyguard-app/releases",
+        "re": "(?<url>download/\\w+/Keyguard-(?<version>[\\d\\.]+).msi)"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/AChep/keyguard-app/releases/download/r$preReleaseVersion/Keyguard-$matchHead.msi"
-            },
-            "arm64": {
-                "url": "https://github.com/AChep/keyguard-app/releases/download/r$preReleaseVersion/Keyguard-$matchHead-aarch64.msi"
+                "url": "https://github.com/AChep/keyguard-app/releases/$matchUrl"
             }
         }
     }

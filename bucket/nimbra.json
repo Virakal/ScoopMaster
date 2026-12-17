@@ -1,13 +1,13 @@
 {
-    "version": "0.1.68",
+    "version": "0.1.70",
     "description": "Blazing fast native email client (Gmail, Outlook/Microsoft 365, IMAP, JMAP) written in Rust and drawn on the GPU with GPUI, storing mail locally and working offline",
     "homepage": "https://nimbra.me",
     "license": "MIT",
     "suggest": {
         "Microsoft Edge WebView2": "extras/webview2"
     },
-    "url": "https://github.com/nimbra-mail/desktop/releases/download/v0.1.68/Nimbra-Setup-0.1.68.exe",
-    "hash": "2d3e3685d8ebb243b69df1c8c438c85f91b9af773cee4fc0f3ce5db54c031ccd",
+    "url": "https://github.com/nimbra-mail/desktop/releases/download/v0.1.70/Nimbra-Setup-0.1.70.exe",
+    "hash": "2a178d36058120cf0048d571fc651a2a7587e2f3f309ba2bd2aec4a524ca3207",
     "innosetup": true,
     "bin": [
         "nimbra.exe",
