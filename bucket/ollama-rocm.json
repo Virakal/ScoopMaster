@@ -1,26 +1,94 @@
 {
-    "version": "0.40.22",
-    "description": "Get up and running with large language models locally, with ROCm support.",
-    "homepage": "https://ollama.com/",
-    "license": "MIT",
-    "notes": "Ollama with daemon has been moved to 'extras/ollama-full'.",
-    "suggest": {
-        "Ollama": "main/ollama",
-        "Ollama Full": "extras/ollama-full"
+    "version": "0.40.23",
+    "description": "Ollama with the ROCm libraries for AMD Radeon GPUs: the regular Windows build plus upstream's ROCm add-on. CLI and server.",
+    "homepage": "https://ollama.com",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/ollama/ollama/blob/HEAD/LICENSE"
     },
+    "notes": [
+        "Command: ollama. Scoop Apps: 'Ollama Server' runs the server (ollama serve) in a console window; 'Ollama' shows",
+        "the version and common commands. The server must run for ollama run, pull and list to work.",
+        "AMD Radeon GPUs use ROCm (see README_ROCm.txt and Ollama's GPU list); NVIDIA CUDA and Vulkan are included too.",
+        "",
+        "Models, keys and history are in %USERPROFILE%\\.ollama (OLLAMA_MODELS moves the models), outside Scoop:",
+        "they survive updates and uninstall and are shared by every Ollama.",
+        "",
+        "Only one of gesu/Ollama, gesu/Ollama-ROCm and gesu/Ollama-App can be installed."
+    ],
     "architecture": {
         "64bit": {
             "url": [
-                "https://github.com/ollama/ollama/releases/download/v0.40.22/ollama-windows-amd64.zip",
-                "https://github.com/ollama/ollama/releases/download/v0.40.22/ollama-windows-amd64-rocm.zip"
+                "https://github.com/ollama/ollama/releases/download/v0.40.23/ollama-windows-amd64.zip",
+                "https://github.com/ollama/ollama/releases/download/v0.40.23/ollama-windows-amd64-rocm.zip"
             ],
             "hash": [
-                "8c07d3b7cdc20d8d5a5e129b44f2001e1bd55a06623c448ddcfa91673103f0a8",
-                "6c605f1e61416c4e6dc105926459708962980bdead5a7d0fb09779f5bfce64dd"
+                "c43626a8ce01eb4c7b87cc2feca472871ce4acf040c8a3ddccde176e02af8358",
+                "a989baadcb06ce26efa64e4bf3bcde18ea9c4c73148521db851d894ba4b51e0e"
             ]
         }
     },
+    "pre_install": [
+        "# A running Ollama (server, runners, tray app) from this package locks its files: Scoop cannot replace them.",
+        "$appRoot = (Split-Path -Parent $dir) + '\\'",
+        "$running = Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith($appRoot, [StringComparison]::OrdinalIgnoreCase) }",
+        "if ($running -and $cmd -eq 'update') { error \"Stop Ollama first (the server window, or the tray icon > Quit Ollama): $(@($running | ForEach-Object { \"$($_.Name) ($($_.Id))\" }) -join ', '). Then run 'scoop update $app' again.\"; break }",
+        "# Only one of the three Ollama packages: they share the ollama command and the models.",
+        "if ($cmd -eq 'install') {",
+        "  $other = @('ollama', 'ollama-app') | Where-Object { (installed $_ $false) -or (installed $_ $true) } | Select-Object -First 1",
+        "  # (break inside a foreach would only leave the loop, so the check is outside one.)",
+        "  if ($other) { error \"$app conflicts with $other, which is installed and provides the same ollama command. Run 'scoop uninstall $other' first; your models in %USERPROFILE%\\.ollama stay. Scoop has already downloaded ${app}: run 'scoop uninstall $app' or simply install again, which cleans that up.\"; break }",
+        "  # Ollama's own setup installs into %LOCALAPPDATA%\\Programs\\Ollama and puts it on the user PATH.",
+        "  if ((Test-Path -LiteralPath \"$env:LOCALAPPDATA\\Programs\\Ollama\\ollama.exe\") -and $env:GESU_ALLOW_EXISTING -ne '1') {",
+        "    error \"Ollama is already installed with its own setup (%LOCALAPPDATA%\\Programs\\Ollama). Uninstall 'Ollama' in Settings > Apps first (your models in %USERPROFILE%\\.ollama stay), or run `$env:GESU_ALLOW_EXISTING = '1' to install anyway: both then exist side by side. Scoop has already downloaded ${app}: run 'scoop uninstall $app' or simply install again.\"",
+        "    break",
+        "  }",
+        "}"
+    ],
+    "installer": {
+        "script": [
+            "# The shortcut opens this micro-launcher: Ollama is a console tool.",
+            "$lines = @(",
+            "  '@ECHO OFF',",
+            "  ':: Ollama: shows the version and common commands, then waits for a key.',",
+            "  ':: Written by the gesu Scoop bucket at install time.',",
+            "  'ECHO Ollama runs large language models on this computer.',",
+            "  'ECHO Run it from any console as ollama. The server must run: the Ollama Server shortcut starts it.',",
+            "  'ECHO.',",
+            "  'CALL \"%~dp0ollama.exe\" --version',",
+            "  'ECHO.',",
+            "  'ECHO Examples:',",
+            "  'ECHO   ollama run llama3.2',",
+            "  'ECHO       Downloads a model and chats with it',",
+            "  'ECHO   ollama pull qwen3',",
+            "  'ECHO       Downloads a model',",
+            "  'ECHO   ollama list',",
+            "  'ECHO       Lists the downloaded models',",
+            "  'ECHO   ollama ps',",
+            "  'ECHO       Shows loaded models and whether they use the GPU',",
+            "  'ECHO.',",
+            "  'ECHO Run ollama --help for every command.',",
+            "  'ECHO.',",
+            "  'PAUSE',",
+            "  ''",
+            ")",
+            "[IO.File]::WriteAllText(\"$dir\\Ollama.cmd\", ($lines -join \"`r`n\") + \"`r`n\")",
+            "# Ollama Server shortcut: runs the server in a console window; closing the window stops it.",
+            "$serve = @('@ECHO OFF', ':: Ollama Server: runs ollama serve until the window is closed.', ':: Written by the gesu Scoop bucket at install time.', 'TITLE Ollama Server', 'ECHO Ollama server on http://127.0.0.1:11434 - close this window to stop it.', 'ECHO.', 'CALL \"%~dp0ollama.exe\" serve', 'ECHO.', 'PAUSE', '')",
+            "[IO.File]::WriteAllText(\"$dir\\Ollama-Server.cmd\", ($serve -join \"`r`n\"))"
+        ]
+    },
     "bin": "ollama.exe",
+    "shortcuts": [
+        [
+            "Ollama-Server.cmd",
+            "Ollama Server"
+        ],
+        [
+            "Ollama.cmd",
+            "Ollama"
+        ]
+    ],
     "checkver": {
         "github": "https://github.com/ollama/ollama"
     },

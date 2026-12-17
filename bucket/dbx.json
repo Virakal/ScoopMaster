@@ -1,44 +1,37 @@
 {
-    "version": "0.6.82",
-    "description": "Lightweight, cross-platform database client",
-    "homepage": "https://dbxio.com",
+    "version": "0.6.83",
+    "description": "Open-source database management tool",
+    "homepage": "https://github.com/t8y2/dbx",
     "license": "Apache-2.0",
-    "suggest": {
-        "DBX MCP Server": "versions/dbx-mcp",
-        "DBX CLI": "versions/dbx-cli"
-    },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.82/DBX_0.6.82_x64-portable.zip",
-            "hash": "6563e20f572781dc6d55a3d9eb2355b7592c7ecd9ac2ec932bcabb21f48ccb12"
+  "url": "https://github.com/t8y2/dbx/releases/download/v0.6.83/DBX_0.6.83_x64-setup.exe",
+  "hash": "32687c5d992c98bcc19b445aed5703f0661c463dbcb46fe00814ccdea0c9c365"
         },
         "arm64": {
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.82/DBX_0.6.82_arm64-portable.zip",
-            "hash": "870dac8148c123237904ba773874cf10d944fc37b05f85001729b9b793f7aad2"
+  "url": "https://github.com/t8y2/dbx/releases/download/v0.6.83/DBX_0.6.83_arm64-setup.exe",
+  "hash": "322af42d55e4bddcfade24b1253c241dd0740dfe8de767bd45d6e89c7a50092a"
         }
     },
-    "shortcuts": [
-        [
-            "DBX.exe",
-            "DBX"
-        ]
-    ],
-    "env_set": {
-        "DBX_DATA_DIR": "$dir\\data"
+    "innosetup": false,
+    "installer": {
+        "args": ["/S", "/D=$dir"]
     },
-    "persist": "data",
+    "uninstaller": {
+        "file": "uninstall.exe",
+        "args": ["/S"]
+    },
     "checkver": {
-        "github": "https://github.com/t8y2/dbx",
-        "regex": "(?<tag>v(?<version>[\\d.]+)(?:-beta\\.\\d{8}\\.\\d+)?)"
+        "github": "https://github.com/t8y2/dbx"
     },
     "autoupdate": {
         "architecture": {
-            "64bit": {
-                "url": "https://github.com/t8y2/dbx/releases/download/$matchTag/DBX_$version_x64-portable.zip"
-            },
-            "arm64": {
-                "url": "https://github.com/t8y2/dbx/releases/download/$matchTag/DBX_$version_arm64-portable.zip"
-            }
+  "64bit": {
+      "url": "https://github.com/t8y2/dbx/releases/latest/download/DBX_$version_x64-setup.exe"
+  },
+  "arm64": {
+      "url": "https://github.com/t8y2/dbx/releases/latest/download/DBX_$version_arm64-setup.exe"
+  }
         }
     }
 }
