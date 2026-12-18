@@ -1,5 +1,5 @@
 {
-    "version": "7.9.0",
+    "version": "7.10.0",
     "description": "Kilo Code CLI: the Kilo Code AI coding agent in the terminal (TUI) and its local web console, with any model provider. Native build from the official npm packages.",
     "homepage": "https://kilo.ai",
     "license": {
@@ -14,17 +14,17 @@
     "architecture": {
         "64bit": {
             "url": [
-                "https://registry.npmjs.org/@kilocode/cli-windows-x64/-/cli-windows-x64-7.9.0.tgz#/cli-windows-x64.bin",
-                "https://registry.npmjs.org/@kilocode/cli-windows-x64-baseline/-/cli-windows-x64-baseline-7.9.0.tgz#/cli-windows-x64-baseline.bin"
+                "https://registry.npmjs.org/@kilocode/cli-windows-x64/-/cli-windows-x64-7.10.0.tgz#/cli-windows-x64.bin",
+                "https://registry.npmjs.org/@kilocode/cli-windows-x64-baseline/-/cli-windows-x64-baseline-7.10.0.tgz#/cli-windows-x64-baseline.bin"
             ],
             "hash": [
-                "sha512:a78a98ef7aed344c2f6fa86167a6d72b36625a5d1027e4dce5e75d2c16003a89d9d67214d8ea181273cc4cc322885c0de8caeeea9bb3912e6cd5aa4a6037d971",
-                "sha512:7716d1c41f6eafa0bb180bb63ca25e71cf4f50016babec86b2e93c411646893df6dca1c336a4ce5f82808d3e5e0d321d5b37edf009962851c7e67c027d015a15"
+                "sha512:b9557bb396d8e7175490079dc2d11178ee95acbd47de45710fc4082ca28ff169cace022931816cd62387d6eaad53e98a0ff667f1342a040c1daf8e8680bccd4b",
+                "sha512:df3d8d034bdf3e416b4aee2977700fa7e63bbabe382d079ec64216ce8d349010088666c275abefef8e4547bb58a85762d2bfab8a9c8d5353da8126eb4c41c69a"
             ]
         },
         "arm64": {
-            "url": "https://registry.npmjs.org/@kilocode/cli-windows-arm64/-/cli-windows-arm64-7.9.0.tgz#/cli-windows-arm64.bin",
-            "hash": "sha512:17746624164f8fc9e10a344fa43e2f6d2b665ad437d084750e6f49e7ce3085fd9f15a85f12fb6abe060ec4cba380ca4f88b3980fbf2b0df11f89aa8e52f355f7"
+            "url": "https://registry.npmjs.org/@kilocode/cli-windows-arm64/-/cli-windows-arm64-7.10.0.tgz#/cli-windows-arm64.bin",
+            "hash": "sha512:5d8dd0979663c660857570f96ccf8a5c7d3d326992a78b83db50c34447071c79b6472a785d69b065ee76ca395e82e153cc35eee612e331937715d0d58f5e48b0"
         }
     },
     "pre_install": [
