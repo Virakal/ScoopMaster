@@ -1,35 +1,35 @@
 {
-  "version": "0.21.5",
-  "description": "Coding agents from your phone, desktop and CLI (Desktop Edition)",
-  "homepage": "https://paseo.sh",
-  "license": "AGPL-3.0-only",
-  "architecture": {
-    "64bit": {
-      "url": "https://github.com/getpaseo/paseo/releases/download/v0.21.5/Paseo-Setup-0.21.5-x64.zip",
-      "hash": "d4f1cb53f2e1ac55a8a4b8cd03b35c4392a84595bcd7f9422d7d320662082097"
-    },
-    "arm64": {
-      "url": "https://github.com/getpaseo/paseo/releases/download/v0.21.5/Paseo-Setup-0.21.5-arm64.zip",
-      "hash": "ab5e40f57b1328efdb9ba944659e63dc9e7e97ab353850d93fda9746216ea9ad"
-    }
-  },
-  "shortcuts": [
-    [
-      "Paseo.exe",
-      "Paseo"
-    ]
-  ],
-  "checkver": {
-    "github": "https://github.com/getpaseo/paseo"
-  },
-  "autoupdate": {
+    "version": "0.21.5",
+    "description": "Coding agents from your phone, desktop and CLI (Desktop Edition)",
+    "homepage": "https://paseo.sh",
+    "license": "AGPL-3.0-only",
     "architecture": {
-      "64bit": {
-        "url": "https://github.com/getpaseo/paseo/releases/download/v$version/Paseo-Setup-$version-x64.zip"
-      },
-      "arm64": {
-        "url": "https://github.com/getpaseo/paseo/releases/download/v$version/Paseo-Setup-$version-arm64.zip"
-      }
+        "64bit": {
+            "url": "https://github.com/getpaseo/paseo/releases/download/v0.21.5/Paseo-Setup-0.21.5-x64.zip",
+            "hash": "d4f1cb53f2e1ac55a8a4b8cd03b35c4392a84595bcd7f9422d7d320662082097"
+        },
+        "arm64": {
+            "url": "https://github.com/getpaseo/paseo/releases/download/v0.21.5/Paseo-Setup-0.21.5-arm64.zip",
+            "hash": "ab5e40f57b1328efdb9ba944659e63dc9e7e97ab353850d93fda9746216ea9ad"
+        }
+    },
+    "shortcuts": [
+        [
+            "Paseo.exe",
+            "Paseo"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/getpaseo/paseo"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/getpaseo/paseo/releases/download/v$version/Paseo-Setup-$version-x64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/getpaseo/paseo/releases/download/v$version/Paseo-Setup-$version-arm64.zip"
+            }
+        }
     }
-  }
 }

@@ -1,30 +1,30 @@
 {
-    "version": "2.19.5",
-    "description": "LightC 是一款免费、轻量且高性能的 Windows C 盘清理工具",
-    "homepage": "https://www.lightc.app/",
-    "license": {
-        "identifier": "Other",
-        "url": "https://github.com/Chunyu33/light-c/blob/main/LICENSE"
-    },
-    "url": "https://github.com/Chunyu33/light-c/releases/download/v2.19.5/LightC_portable_x64_v2.19.5.zip",
-    "hash": "f7cb0242df5ed7cf8d6aec7340af93f537a46c1a22a2604a2f1544b8d1f2a19f",
-    "shortcuts": [
-        [
-            "LightC.exe",
-            "LightC"
-        ]
-    ],
-    "persist": [
-        "config",
-        "data",
-        "webview"
-    ],
-    "checkver": {
-        "url": "https://api.github.com/repos/Chunyu33/light-c/releases",
-        "jsonpath": "$[0].tag_name",
-        "regex": "^v(?<version>.*)$"
-    },
-    "autoupdate": {
-        "url": "https://github.com/Chunyu33/light-c/releases/download/v$version/LightC_portable_x64_v$version.zip"
-    }
+  "version": "2.19.5",
+  "description": "LightC 是一款免费、轻量且高性能的 Windows C 盘清理工具",
+  "homepage": "https://www.lightc.app/",
+  "license": {
+    "identifier": "Other",
+    "url": "https://github.com/Chunyu33/light-c/blob/main/LICENSE"
+  },
+  "url": "https://github.com/Chunyu33/light-c/releases/download/v2.19.5/LightC_portable_x64_v2.19.5.zip",
+  "hash": "f7cb0242df5ed7cf8d6aec7340af93f537a46c1a22a2604a2f1544b8d1f2a19f",
+  "shortcuts": [
+    [
+      "LightC.exe",
+      "LightC"
+    ]
+  ],
+  "persist": [
+    "config",
+    "data",
+    "webview"
+  ],
+  "checkver": {
+    "url": "https://api.github.com/repos/Chunyu33/light-c/releases",
+    "jsonpath": "$[0].tag_name",
+    "regex": "^v(?<version>.*)$"
+  },
+  "autoupdate": {
+    "url": "https://github.com/Chunyu33/light-c/releases/download/v$version/LightC_portable_x64_v$version.zip"
+  }
 }
