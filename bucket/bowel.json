@@ -1,5 +1,5 @@
 {
-    "version": "0.5.7",
+    "version": "0.5.8",
     "description": "Native mihomo (Clash Meta) client with TUN, system proxy, rule routing, subscription management and a command line.",
     "homepage": "https://github.com/21stware/bowel",
     "license": "PolyForm-Noncommercial-1.0.0",
@@ -11,12 +11,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/21stware/bowel/releases/download/v0.5.7/bowel-0.5.7-windows-amd64.tar.gz",
-            "hash": "61e0d0714b5f00ae6466ed4dd2d3a24dfb8d4b0600c239c8e4786d3ab1decdee"
+            "url": "https://github.com/21stware/bowel/releases/download/v0.5.8/bowel-0.5.8-windows-amd64.tar.gz",
+            "hash": "e5e76bbfdd25c216ffb0cba9dcbd3eeb58b00732a343c61e2ef820a529cd153f"
         },
         "arm64": {
-            "url": "https://github.com/21stware/bowel/releases/download/v0.5.7/bowel-0.5.7-windows-arm64.tar.gz",
-            "hash": "0ee76082787c77d0230ac71f5785d22fa36d12596a8f6b90579d0fd8d436fdf4"
+            "url": "https://github.com/21stware/bowel/releases/download/v0.5.8/bowel-0.5.8-windows-arm64.tar.gz",
+            "hash": "03553185b4f6457ea2f18747f7c4ecf8dae08bc19f3253378b3116c1bf4c1d48"
         }
     },
     "bin": "bowel.exe",
