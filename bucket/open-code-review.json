@@ -1,32 +1,40 @@
 {
     "version": "1.14.15",
-    "description": "A hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset.",
-    "homepage": "https://github.com/alibaba/open-code-review",
+    "description": "Open Code Review brings Alibaba's battle-tested code review Agent into your workflow.",
+    "homepage": "https://open-codereview.ai",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.15/opencodereview-windows-amd64.exe#/ocr.exe",
+            "url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.15/opencodereview-windows-amd64.exe",
             "hash": "96cdae41ce861a9e9136cf3adc9b248652c38dfd8d7ce336b5d9af29b41bd9fd",
-            "bin": "ocr.exe"
+            "bin": [
+                [
+                    "opencodereview-windows-amd64.exe",
+                    "ocr"
+                ]
+            ]
         },
         "arm64": {
-            "url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.15/opencodereview-windows-arm64.exe#/ocr.exe",
+            "url": "https://github.com/alibaba/open-code-review/releases/download/v1.14.15/opencodereview-windows-arm64.exe",
             "hash": "e9da5e45c39dd609f07ce2be9c73ef2c7dd28962fb67c8f6e78186fba3c6a2dd",
-            "bin": "ocr.exe"
+            "bin": [
+                [
+                    "opencodereview-windows-arm64.exe",
+                    "ocr"
+                ]
+            ]
         }
     },
-    "persist": ".opencodereview",
     "checkver": {
-        "url": "https://api.github.com/repos/alibaba/open-code-review/releases/latest",
-        "regex": "\"tag_name\":\"v?([^\"]+)\""
+        "github": "https://github.com/alibaba/open-code-review"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/alibaba/open-code-review/releases/download/v$version/opencodereview-windows-amd64.exe#/ocr.exe"
+                "url": "https://github.com/alibaba/open-code-review/releases/download/v$version/opencodereview-windows-amd64.exe"
             },
             "arm64": {
-                "url": "https://github.com/alibaba/open-code-review/releases/download/v$version/opencodereview-windows-arm64.exe#/ocr.exe"
+                "url": "https://github.com/alibaba/open-code-review/releases/download/v$version/opencodereview-windows-arm64.exe"
             }
         }
     }

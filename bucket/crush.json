@@ -1,7 +1,4 @@
 {
-    "homepage": "https://charm.sh/crush",
-    "license": "FSL-1.1-MIT",
-    "description": "A powerful terminal-based AI assistant for developers, providing intelligent coding assistance directly in your terminal.",
     "version": "1.1.0",
     "architecture": {
         "32bit": {
@@ -20,6 +17,9 @@
             "hash": "21d61db92081cc983831244268a7fadd72edddc82c9bd25cb86d118aae5a8c17"
         }
     },
+    "homepage": "https://charm.sh/crush",
+    "license": "FSL-1.1-MIT",
+    "description": "A powerful terminal-based AI assistant for developers, providing intelligent coding assistance directly in your terminal.",
     "checkver": {
         "github": "https://github.com/charmbracelet/crush"
     },
@@ -37,9 +37,6 @@
                 "url": "https://github.com/charmbracelet/crush/releases/download/v$version/crush_$version_Windows_arm64.zip",
                 "bin": "crush_$version_Windows_arm64/crush.exe"
             }
-        },
-        "hash": {
-            "url": "$baseurl/checksums.txt"
         }
     }
 }
