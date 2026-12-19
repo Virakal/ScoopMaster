@@ -1,9 +1,8 @@
 {
     "version": "0.14.0",
-    "description": "快速、美观的 Windows 文件资源管理器，使用 Rust 与 GPUI 构建。",
+    "description": "A fast, beautiful file explorer for Windows built with Rust and GPUI.",
     "homepage": "https://github.com/Koimsurai/Arke",
-    "license": "AGPL-3.0-only",
-    "notes": "Arke 将设置保存在 %APPDATA%\\Arke，请使用 scoop update arke 更新。",
+    "license": "AGPL-3.0",
     "architecture": {
         "64bit": {
             "url": "https://github.com/Koimsurai/Arke/releases/download/v0.14.0/arke-0.14.0.exe#/arke.exe",
@@ -21,33 +20,14 @@
             "Arke"
         ]
     ],
-    "pre_uninstall": [
-        "if ($cmd -eq 'uninstall') {",
-        "    $arkeArgs = @('--uninstall', '--quiet')",
-        "    $scope = if ($global) { ' --global' } else { '' }",
-        "    $retry = \"scoop uninstall arke$scope\"",
-        "    if ($purge) { $retry += ' --purge' } else { $arkeArgs += '--keep-settings' }",
-        "    $arke = Start-Process \"$dir\\arke.exe\" -ArgumentList $arkeArgs -Wait -PassThru",
-        "    if ($arke.ExitCode -ne 0) {",
-        "        warn 'Arke could not undo everything it set up (for example the search service, if its administrator prompt was declined).'",
-        "        warn \"To finish, run 'scoop install arke$scope', then '$retry' again.\"",
-        "    }",
-        "}"
-    ],
     "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe#/arke.exe",
-                "hash": {
-                    "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe.sha256"
-                }
+                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe#/arke.exe"
             },
             "arm64": {
-                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe#/arke.exe",
-                "hash": {
-                    "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe.sha256"
-                }
+                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe#/arke.exe"
             }
         }
     }

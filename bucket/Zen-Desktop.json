@@ -1,38 +1,33 @@
 {
-    "version": "0.31.2",
-    "description": "Simple, free and efficient ad-blocker and privacy guard for Windows, macOS and Linux ",
-    "homepage": "https://zenprivacy.net/",
-    "license": "MIT",
-    "notes": "",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/ZenPrivacy/zen-desktop/releases/download/v0.31.2/Zen_windows_amd64_noselfupdate.zip",
-            "hash": "9fc54afdbcaa24755fee10289bc833e6374292ec0c792be746ce0401c8f61407"
-        },
-        "arm64": {
-            "url": "https://github.com/ZenPrivacy/zen-desktop/releases/download/v0.31.2/Zen_windows_arm64_noselfupdate.zip",
-            "hash": "534c06d1be8db4e5485f802bbc96a320f50658313758f734ee8bdcd94559b0c2"
-        }
+  "version": "0.31.2",
+  "description": "Simple, free and efficient ad-blocker and privacy guard for Windows, macOS and Linux ",
+  "homepage": "https://zenprivacy.net/",
+  "license": "MIT",
+  "notes": "",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/ZenPrivacy/zen-desktop/releases/download/v0.31.2/Zen_windows_amd64_noselfupdate.zip",
+      "hash": "9fc54afdbcaa24755fee10289bc833e6374292ec0c792be746ce0401c8f61407"
     },
-    "bin": "Zen.exe",
-    "checkver": {
-        "github": "https://github.com/ZenPrivacy/zen-desktop/",
-        "regex": "v(?<version>[\\d\\.]+)"
-    },
-    "shortcuts": [
-        [
-            "Zen.exe",
-            "Zen Desktop"
-        ]
-    ],
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/ZenPrivacy/zen-desktop/releases/download/v$version/Zen_windows_amd64_noselfupdate.zip"
-            },
-            "arm64": {
-                "url": "https://github.com/ZenPrivacy/zen-desktop/releases/download/v$version/Zen_windows_arm64_noselfupdate.zip"
-            }
-        }
+    "arm64": {
+      "url": "https://github.com/ZenPrivacy/zen-desktop/releases/download/v0.31.2/Zen_windows_arm64_noselfupdate.zip",
+      "hash": "534c06d1be8db4e5485f802bbc96a320f50658313758f734ee8bdcd94559b0c2"
     }
+  },
+  "bin": "Zen.exe",
+  "checkver": {
+    "github": "https://github.com/ZenPrivacy/zen-desktop/",
+    "regex": "v(?<version>[\\d\\.]+)"
+  },
+  "shortcuts": [["Zen.exe", "Zen Desktop"]],
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/ZenPrivacy/zen-desktop/releases/download/v$version/Zen_windows_amd64_noselfupdate.zip"
+      },
+      "arm64": {
+        "url": "https://github.com/ZenPrivacy/zen-desktop/releases/download/v$version/Zen_windows_arm64_noselfupdate.zip"
+      }
+    }
+  }
 }

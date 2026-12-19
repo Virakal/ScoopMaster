@@ -1,6 +1,6 @@
 {
     "version": "0.36.0",
-    "description": "Self-hosted alternative to Grok Bot: persistent AI teammates with their own memory, routines and computer, on your own model and sandbox.",
+    "description": "Open-source Grok Bot alternative. Choose your own model and sandbox.",
     "homepage": "https://rakazo.com",
     "license": "Apache-2.0",
     "architecture": {
@@ -9,9 +9,17 @@
             "hash": "95464e36e254f7792454f2ac9e2ee3292927299e5e5b354b2e6b788da4296faf"
         }
     },
-    "pre_install": [
-        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\" -Removal",
-        "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\" -Recurse -Force -ErrorAction SilentlyContinue"
+    "installer": {
+        "script": [
+            "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
+            "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*\", \"$dir\\`$R0\" -Force -Recurse -ErrorAction SilentlyContinue"
+        ]
+    },
+    "bin": [
+        [
+            "Rakazo.exe",
+            "rakazo"
+        ]
     ],
     "shortcuts": [
         [
@@ -25,7 +33,11 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/elie222/rakazo/releases/download/v$version/Rakazo-Setup-$version.exe#/dl.7z"
+                "url": "https://github.com/elie222/rakazo/releases/download/v$version/Rakazo-Setup-$version.exe#/dl.7z",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS",
+                    "regex": "(?m)^($sha256)\\s+\\.?/?$basename"
+                }
             }
         }
     }

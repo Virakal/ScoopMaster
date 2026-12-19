@@ -1,21 +1,35 @@
 {
     "version": "4.0.59",
-    "description": "A cross-platform desktop All-in-One assistant tool for Claude Code, Codex, OpenCode, openclaw & Gemini CLI.",
-    "homepage": "https://github.com/farion1231/cc-switch",
+    "description": "A desktop all-in-one assistant tool for AI coding agents.",
+    "homepage": "https://ccswitch.io",
     "license": "MIT",
-    "checkver": "github",
-    "autoupdate": {
-        "url": "https://github.com/farion1231/cc-switch/releases/download/v$version/CC-Switch-v$version-Windows-Portable.zip"
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/farion1231/cc-switch/releases/download/v4.0.59/CC-Switch-v4.0.59-Windows-Portable.zip",
+            "hash": "deb1aa9e9e42b728674bd856b9ba6cfe0971847e416cb02322fec460ddcfb0ef"
+        },
+        "arm64": {
+            "url": "https://github.com/farion1231/cc-switch/releases/download/v4.0.59/CC-Switch-v4.0.59-Windows-arm64-Portable.zip",
+            "hash": "ac0f2bbad623a677b33dbf9ef57d3ca61ba213025a92d288c13e9d64a4caee1f"
+        }
     },
-    "url": "https://github.com/farion1231/cc-switch/releases/download/v4.0.59/CC-Switch-v4.0.59-Windows-Portable.zip",
-    "hash": "deb1aa9e9e42b728674bd856b9ba6cfe0971847e416cb02322fec460ddcfb0ef",
     "shortcuts": [
         [
             "cc-switch.exe",
-            "CC Switch"
+            "CC-Switch"
         ]
     ],
-    "persist": "portable.ini",
-    "bin": "",
-    "pre_uninstall": ""
+    "checkver": {
+        "github": "https://github.com/farion1231/cc-switch"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/farion1231/cc-switch/releases/download/v$version/CC-Switch-v$version-Windows-Portable.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/farion1231/cc-switch/releases/download/v$version/CC-Switch-v$version-Windows-arm64-Portable.zip"
+            }
+        }
+    }
 }
