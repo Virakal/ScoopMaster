@@ -1,6 +1,6 @@
 {
     "version": "0.1.192",
-    "description": "Open-source AI agent that brings multiple harnesses, models and tools together to finish real work locally.",
+    "description": "Consider it done. The open-source AI agent that works out of the box (Global edition)",
     "homepage": "https://cindy.app",
     "license": "Apache-2.0",
     "architecture": {
@@ -9,8 +9,18 @@
             "hash": "668b49b6a3c11f7a332f5c7723f5b8b39ef2fd57cb480e78f246428d9bec03fa"
         }
     },
-    "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
-    "post_install": "Remove-Item -Recurse -Force \"$dir\\`$PLUGINSDIR\", \"$dir\\`$*\" -ErrorAction SilentlyContinue",
+    "installer": {
+        "script": [
+            "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
+            "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\", \"$dir\\uninstallerIcon.ico\" -Force -Recurse -ErrorAction SilentlyContinue"
+        ]
+    },
+    "bin": [
+        [
+            "Cindy.exe",
+            "cindy"
+        ]
+    ],
     "shortcuts": [
         [
             "Cindy.exe",
@@ -18,9 +28,7 @@
         ]
     ],
     "checkver": {
-        "url": "https://api.github.com/repos/makecindy/cindy/releases/latest",
-        "jsonpath": "$.tag_name",
-        "regex": "^v([\\d.]+)$"
+        "github": "https://github.com/makecindy/cindy"
     },
     "autoupdate": {
         "architecture": {

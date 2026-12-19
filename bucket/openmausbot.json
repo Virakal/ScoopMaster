@@ -1,44 +1,36 @@
 {
+    "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
     "version": "0.1.211",
-    "description": "Open-source Grok Bot alternative — local-first AI bots with a computer they can use",
-    "homepage": "https://mausbot.com",
+    "description": "A desktop chat app for running AI agents with access to a virtual machine.",
+    "homepage": "https://github.com/milind-soni/OpenMausBot",
     "license": "Apache-2.0",
+    "notes": "Use 'scoop update openmausbot' to update this installation.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.211/OpenMausBot-0.1.211-setup.exe#/dl.7z",
-            "hash": "sha512:a99d1e635df6a86149f1d5a1b7e25dc8bdb02e1420d13073600bdc7159df4e4d3188bfc306681ca7939c131933d464915cacb2408499d9afdfa99cda0fd50fb8"
+            "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.211/OpenMausBot-0.1.211-setup.exe",
+            "hash": "bbbbdd4116eb318a450eea2943d4735f190517e01579a25995acf0fa21381adb"
         }
     },
-    "installer": {
-        "script": [
-            "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
-            "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*\", \"$dir\\`$R0\" -Force -Recurse -ErrorAction SilentlyContinue"
-        ]
-    },
-    "bin": [
-        [
-            "OpenMausBot.exe",
-            "openmausbot"
-        ]
+    "depends": "7zip",
+    "pre_install": [
+        "$payload = Join-Path $dir '$PLUGINSDIR\\app-64.7z'",
+        "Expand-7zipArchive -Path \"$dir\\$fname\" -DestinationPath $dir -Switches '-i!$PLUGINSDIR\\app-64.7z -ir!resources\\*' -Removal -ErrorAction Stop",
+        "Expand-7zipArchive -Path $payload -DestinationPath $dir -Removal -ErrorAction Stop",
+        "Remove-Item -LiteralPath (Split-Path $payload) -Force -ErrorAction Stop"
     ],
+    "bin": "OpenMausBot.exe",
     "shortcuts": [
         [
             "OpenMausBot.exe",
             "OpenMausBot"
         ]
     ],
-    "checkver": {
-        "github": "https://github.com/milind-soni/OpenMausBot"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v$version/OpenMausBot-$version-setup.exe#/dl.7z"
+                "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v$version/OpenMausBot-$version-setup.exe"
             }
-        },
-        "hash": {
-            "url": "$baseurl/latest.yml",
-            "regex": "(?sm)$basename.*?sha512:\\s+$base64"
         }
     }
 }
