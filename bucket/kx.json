@@ -1,14 +1,14 @@
 {
     "architecture": {
         "64bit": {
-            "url": "https://github.com/christiankakesa/kx/releases/download/v0.3.13/kx-v0.3.13-windows-amd64.zip",
-            "hash": "b16347c2bf9da32300c31d5baeb42a76304866bfefe5b42bda9ec59c74bf332b",
-            "extract_dir": "kx-v0.3.13-windows-amd64"
+            "url": "https://github.com/christiankakesa/kx/releases/download/v0.3.16/kx-v0.3.16-windows-amd64.zip",
+            "hash": "a378da21c89fbd9b394554da6942432ceca47d8a01ddef28f597c6dccdbcce77",
+            "extract_dir": "kx-v0.3.16-windows-amd64"
         },
         "arm64": {
-            "url": "https://github.com/christiankakesa/kx/releases/download/v0.3.13/kx-v0.3.13-windows-arm64.zip",
-            "hash": "3fe3b2059965ab77d8eabb6a8a456143dabef30da7acb217e062aa2a98b506a9",
-            "extract_dir": "kx-v0.3.13-windows-arm64"
+            "url": "https://github.com/christiankakesa/kx/releases/download/v0.3.16/kx-v0.3.16-windows-arm64.zip",
+            "hash": "63e92d91b41623af3d82746f299335c5d95ce8dfe70c22fc706a8a8722caac73",
+            "extract_dir": "kx-v0.3.16-windows-arm64"
         }
     },
     "autoupdate": {
@@ -33,5 +33,5 @@
     "description": "Local tools for AI coding agents, with bounded output and stable exit codes",
     "homepage": "https://github.com/christiankakesa/kx",
     "license": "Apache-2.0",
-    "version": "0.3.13"
+    "version": "0.3.16"
 }

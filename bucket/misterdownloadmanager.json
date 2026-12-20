@@ -1,57 +1,55 @@
 {
-    "version": "0.6.0",
-    "description": "The ultimate open-source download manager",
-    "homepage": "https://misterdownloadmanager.com/",
-    "license": "GPL-3.0-or-later",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.0/MisterDownloadManager-0.6.0-portable.zip",
-            "hash": "dc854808602f54776d2e479b3093751d79c81e573283c25b8fe61a342fad854c",
-            "extract_dir": "MisterDownloadManager-0.6.0-portable"
-        },
-        "32bit": {
-            "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.0/MisterDownloadManager-0.6.0-portable-x86.zip",
-            "hash": "62b82323e69efa01750d9dfc42f6fa8cebcfeeff6fd9e8437a27c763cf27dfe3",
-            "extract_dir": "MisterDownloadManager-0.6.0-portable-x86"
-        },
-        "arm64": {
-            "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.0/MisterDownloadManager-0.6.0-portable-arm64.zip",
-            "hash": "fd727f299ee0d7d197f69cd0c32fce3bbc3c5239e45b863a1a1dbbdbcdb82cc9",
-            "extract_dir": "MisterDownloadManager-0.6.0-portable-arm64"
-        }
-    },
-    "bin": [
-        "misterdownloadmanager.exe",
-        "misterdownloadmanager-cli.exe",
-        "misterdownloadmanager-mcp.exe"
-    ],
-    "shortcuts": [
-        [
-            "misterdownloadmanager.exe",
-            "Mister Download Manager"
-        ]
-    ],
-    "persist": "data",
-    "checkver": {
-        "github": "https://github.com/anefzaoui/misterdownloadmanager"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v$version/MisterDownloadManager-$version-portable.zip",
-                "extract_dir": "MisterDownloadManager-$version-portable"
-            },
-            "32bit": {
-                "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v$version/MisterDownloadManager-$version-portable-x86.zip",
-                "extract_dir": "MisterDownloadManager-$version-portable-x86"
-            },
-            "arm64": {
-                "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v$version/MisterDownloadManager-$version-portable-arm64.zip",
-                "extract_dir": "MisterDownloadManager-$version-portable-arm64"
-            }
-        },
-        "hash": {
-            "url": "$baseurl/SHA256SUMS.txt"
-        }
+  "version": "0.6.1",
+  "description": "Mister Download Manager with a desktop app, CLI, MCP server and optional browser integration",
+  "homepage": "https://github.com/anefzaoui/misterdownloadmanager",
+  "license": "GPL-3.0-or-later",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.1/MisterDownloadManager-0.6.1-x64.zip",
+      "hash": "c9e0355962ec1cce19c3f9cb16e202f67f5c6806c0ef8baa6ab377a2d7c677d1"
     }
+  },
+  "extract_dir": "MisterDownloadManager-0.6.1-x64",
+  "bin": [
+    [
+      "misterdownloadmanager.exe",
+      "mdm"
+    ],
+    [
+      "misterdownloadmanager-cli.exe",
+      "mdm-cli"
+    ],
+    [
+      "misterdownloadmanager-mcp.exe",
+      "mdm-mcp"
+    ],
+    [
+      "misterdownloadmanager-nmhost.exe",
+      "mdm-nmhost"
+    ]
+  ],
+  "shortcuts": [
+    [
+      "misterdownloadmanager.exe",
+      "Mister Download Manager"
+    ]
+  ],
+  "notes": [
+    "Settings and tasks stay in %APPDATA%\\misterdownloadmanager. Exit MDM before updating with Scoop.",
+    "Optional browser integration: run mdm-nmhost --register and install the browser extension. Register again after upgrading if needed.",
+    "If enabled, run mdm-nmhost --unregister and turn off startup and file associations before uninstalling.",
+    "See https://github.com/anefzaoui/misterdownloadmanager/blob/main/docs/browser-integration.md"
+  ],
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v$version/MisterDownloadManager-$version-x64.zip",
+        "hash": {
+          "url": "$baseurl/SHA256SUMS.txt"
+        }
+      }
+    },
+    "extract_dir": "MisterDownloadManager-$version-x64"
+  }
 }
