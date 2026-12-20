@@ -20,10 +20,7 @@
             "extract_dir": "designcraft-0.23.0-windows-arm64-portable"
         }
     },
-    "bin": [
-        "designcraft.exe",
-        "designcraft-cli.exe"
-    ],
+    "bin": "designcraft-cli.exe",
     "shortcuts": [
         [
             "designcraft.exe",
