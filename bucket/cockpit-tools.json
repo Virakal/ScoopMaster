@@ -1,32 +1,30 @@
 {
     "version": "1.6.4",
-    "description": "一款通用的 AI IDE 账号管理工具，目前支持 Antigravity、Codex、GitHub Copilot、Windsurf、Kiro、Cursor、Gemini Cli、CodeBuddy、CodeBuddy CN、Qoder、Trae 和 Zed，并支持多账号多实例并行运行。",
+    "description": "A universal AI IDE account management tool.",
     "homepage": "https://github.com/jlcodes99/cockpit-tools",
-    "license": {
-        "identifier": "CC-BY-NC-SA-4.0",
-        "url": "https://github.com/jlcodes99/cockpit-tools/blob/v0.24.8/README.en.md#license"
-    },
+    "license": "CC-BY-NC-SA-4.0",
     "architecture": {
         "64bit": {
             "url": "https://github.com/jlcodes99/cockpit-tools/releases/download/v1.6.4/Cockpit.Tools_1.6.4_x64_en-US.msi",
             "hash": "853c41e090168e989d08f73169f0cab27fd19f504d45bce9893f77d282b697c5"
         }
     },
+    "extract_dir": "PFiles\\Cockpit Tools",
     "shortcuts": [
         [
             "cockpit-tools.exe",
             "Cockpit Tools"
         ]
     ],
-    "extract_dir": "PFiles\\Cockpit Tools",
-    "checkver": {
-        "github": "https://github.com/jlcodes99/cockpit-tools"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
                 "url": "https://github.com/jlcodes99/cockpit-tools/releases/download/v$version/Cockpit.Tools_$version_x64_en-US.msi"
             }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
         }
     }
 }

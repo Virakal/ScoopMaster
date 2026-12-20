@@ -1,44 +1,41 @@
 {
-    "version": "0.1.18-nightly.20261220.6517",
-    "description": "Desktop app for orchestrating AI coding agents (nightly builds)",
+    "version": "0.1.18-nightly.20261220.6533",
+    "description": "Nightly builds of a minimal web GUI for coding agents",
     "homepage": "https://t3.codes",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.18-nightly.20261220.6517/T3-Code-0.1.18-nightly.20261220.6517-x64.exe#/dl.7z",
-            "hash": "sha512:85a4b6a22d831ba3ea20b48af17ebdea26c67965d5745df4dba60f2b19d131a18b62284e3546f3c5d96a71d24ee50225a677a89af784b4601494f7b0d7de5854"
-        },
-        "arm64": {
-            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.18-nightly.20261220.6517/T3-Code-0.1.18-nightly.20261220.6517-arm64.exe#/dl.7z",
-            "hash": "sha512:d4f515c62da89d696f15eca6bbbed2e4d88ff265c94814c85c0cc1d68ffbd168f29ebb3df42f289e1d7c9b17f946e48d277d0d8292c32378527066c275b06df3"
+            "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.18-nightly.20261220.6533/T3-Code-0.1.18-nightly.20261220.6533-x64.exe#/dl.7z",
+            "hash": "sha512:02e50f51e0354b6dabb6781f0edc732687c0c73070842f4a61d1acf8425671b202c0c5d994a1b9ddb138ea5600776b09cef81ce274bf48f9a52c571067865569"
         }
     },
-    "pre_install": [
-        "Get-Item \"$dir\\`$PLUGINSDIR\\app*.7z\" | Select-Object -First 1 | Expand-7zipArchive -DestinationPath $dir",
-        "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Force -Recurse -ErrorAction Ignore"
-    ],
+    "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\" -Removal",
     "shortcuts": [
         [
             "T3 Code (Nightly).exe",
-            "T3 Code (Nightly)"
+            "T3 Code Nightly"
+        ]
+    ],
+    "bin": [
+        [
+            "T3 Code (Nightly).exe",
+            "t3code-nightly"
         ]
     ],
     "checkver": {
         "url": "https://api.github.com/repos/pingdotgg/t3code/releases",
-        "regex": "\"tag_name\":\\s*\"v([\\d.]+-nightly\\.\\d{8}\\.\\d+)\""
+        "jsonpath": "$[?(@.tag_name =~ /nightly/)].tag_name",
+        "regex": "v([\\d.]+-nightly\\.[\\d.]+)"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/pingdotgg/t3code/releases/download/v$version/T3-Code-$version-x64.exe#/dl.7z"
-            },
-            "arm64": {
-                "url": "https://github.com/pingdotgg/t3code/releases/download/v$version/T3-Code-$version-arm64.exe#/dl.7z"
+                "url": "https://github.com/pingdotgg/t3code/releases/download/v$version/T3-Code-$version-x64.exe#/dl.7z",
+                "hash": {
+                    "url": "https://github.com/pingdotgg/t3code/releases/download/v$version/nightly.yml",
+                    "regex": "url:\\s+T3-Code-$version-x64\\.exe\\s+sha512:\\s+$base64"
+                }
             }
-        },
-        "hash": {
-            "url": "$baseurl/nightly.yml",
-            "regex": "(?sm)$basename.*?$base64"
         }
     }
 }
