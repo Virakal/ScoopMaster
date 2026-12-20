@@ -1,29 +1,46 @@
 {
     "version": "2.6.5",
-    "description": "AI coding agent, built for the terminal.",
-    "homepage": "https://opencode.ai/",
+    "description": "The open source AI coding agent",
+    "homepage": "https://opencode.ai",
     "license": "MIT",
+    "notes": [
+        "For OpenCode v1, please install 'versions/opencode1'",
+        "The v2 configuration is incompatible with v1.",
+        "See https://opencode.ai/docs/migrate-v1/ for migration steps."
+    ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/anomalyco/opencode/releases/download/v2.6.5/opencode-windows-x64.zip",
+            "url": "https://opencode.ai/files/bin/2.6.5/opencode-windows-x64.zip",
             "hash": "46482c73ad38c40263a14532ede8e0c79d9b34015db9b4c9d80a10d5577e030a"
+        },
+        "arm64": {
+            "url": "https://opencode.ai/files/bin/2.6.5/opencode-windows-arm64.zip",
+            "hash": "f72af2930294641ccf542c5a27a12ef11fbe71a53e328d9ba4aaf9670fb67630"
         }
     },
-    "bin": "opencode.exe",
-    "shortcuts": [
+    "bin": [
+        "opencode.exe",
         [
             "opencode.exe",
-            "OpenCode"
+            "opencode2"
         ]
     ],
     "checkver": {
-        "github": "https://github.com/anomalyco/opencode"
+        "url": "https://opencode.ai/update/api/latest/cli/opencode",
+        "jsonpath": "$.version"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/anomalyco/opencode/releases/download/v$version/opencode-windows-x64.zip"
+                "url": "https://opencode.ai/files/bin/$version/opencode-windows-x64.zip"
+            },
+            "arm64": {
+                "url": "https://opencode.ai/files/bin/$version/opencode-windows-arm64.zip"
             }
+        },
+        "hash": {
+            "url": "https://opencode.ai/update/api/latest/cli/opencode",
+            "jsonpath": "$.metadata.files['$basename'].sha256"
         }
     }
 }
