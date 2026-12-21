@@ -1,13 +1,13 @@
 {
-    "version": "3.5.8",
+    "version": "3.6.0",
     "description": "Native AirDrop on Windows using the built-in Wi-Fi card, plus Android/Xiaomi/Quick Share/Huawei Share/LocalSend file sharing",
     "homepage": "https://github.com/zheznanohana/nekodrop",
     "license": "GPL-2.0",
     "notes": "Disable the in-app update check in Settings > About & Updates; use `scoop update nekodrop` instead. Install needs admin rights and takes over the Wi-Fi adapter (service, driver, TAP adapter), so create a Windows restore point first. Only supported Wi-Fi cards work: newer models such as Intel AX211 GF (8086:E440) need a preview build from the upstream Releases page.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/zheznanohana/nekodrop/releases/download/v3.5.8/nekodrop-3.5.8-setup.exe",
-            "hash": "30ff51c5fc54ce98946dda398ab32ef5ac7384a2eeb38d797ff934e071cf17f5"
+            "url": "https://github.com/zheznanohana/nekodrop/releases/download/v3.6.0/nekodrop-3.6.0-setup.exe",
+            "hash": "c39508fd94f5729cd441404588de46e0bf08ba5798bc847396500d843a97a717"
         }
     },
     "bin": "nekodrop.exe",

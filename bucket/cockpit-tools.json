@@ -1,31 +1,30 @@
 {
     "version": "1.6.5",
-    "description": "Universal AI IDE account manager with multi-account switching and quota monitoring.",
+    "description": "A universal AI IDE account management tool.",
     "homepage": "https://github.com/jlcodes99/cockpit-tools",
-    "license": {
-        "identifier": "CC-BY-NC-SA-4.0"
-    },
+    "license": "CC-BY-NC-SA-4.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/jlcodes99/cockpit-tools/releases/download/v1.6.5/Cockpit.Tools_1.6.5_x64-setup.exe#/dl.7z",
-            "hash": "b56f5cad3322f5196a748dbf3adb2a81ed4643ca08ca99e33f431917d829cae1"
+            "url": "https://github.com/jlcodes99/cockpit-tools/releases/download/v1.6.5/Cockpit.Tools_1.6.5_x64_en-US.msi",
+            "hash": "ff59bfcbdef237cbdd30dc5f1522827521554dd91c3df199fb2d12ae4cf720b5"
         }
     },
-    "bin": "cockpit-tools.exe",
+    "extract_dir": "PFiles\\Cockpit Tools",
     "shortcuts": [
         [
             "cockpit-tools.exe",
             "Cockpit Tools"
         ]
     ],
-    "checkver": {
-        "github": "https://github.com/jlcodes99/cockpit-tools"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/jlcodes99/cockpit-tools/releases/download/v$version/Cockpit.Tools_$version_x64-setup.exe#/dl.7z"
+                "url": "https://github.com/jlcodes99/cockpit-tools/releases/download/v$version/Cockpit.Tools_$version_x64_en-US.msi"
             }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
         }
     }
 }
