@@ -1,0 +1,32 @@
+{
+    "version": "0.5.0",
+    "description": "Click-through Windows 11 desktop widget showing CPU, GPU, memory and disk usage",
+    "homepage": "https://github.com/sg004baa/glance-monitor",
+    "license": "Unknown",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/sg004baa/glance-monitor/releases/download/v0.5.0/GlanceMonitor.exe",
+            "hash": "caaa330ff3b029345c85e691de0e5f28df93d9538de5c0b9d9cfa9211b63ff8a"
+        }
+    },
+    "bin": "GlanceMonitor.exe",
+    "shortcuts": [
+        [
+            "GlanceMonitor.exe",
+            "Glance Monitor"
+        ]
+    ],
+    "notes": [
+        "Right-click the tray icon to move, resize or customize the widget.",
+        "Disable 'Start at sign-in' in the tray menu before uninstalling.",
+        "Settings in %LOCALAPPDATA%\\GlanceMonitor survive updates and uninstall."
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/sg004baa/glance-monitor/releases/download/v$version/GlanceMonitor.exe"
+            }
+        }
+    }
+}
