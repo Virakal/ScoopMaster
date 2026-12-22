@@ -1,34 +1,44 @@
 {
     "version": "9.7.1",
-    "description": "自动封禁不受欢迎、吸血和异常的 BT 客户端，并支持自定义规则。",
-    "homepage": "https://github.com/PBH-BTN/PeerBanHelper",
+    "description": "Automatically block unwanted, leeches and abnormal BT peers with support for customized and cloud rules.",
+    "homepage": "https://docs.pbh-btn.com/en/",
     "license": "GPL-3.0-only",
-    "url": "https://github.com/PBH-BTN/PeerBanHelper/releases/download/v9.7.1/PeerBanHelper_Windows_9.7.1_Portable.zip",
-    "hash": "b5af22f88843faf52a59330365a04dde3104456a7e623f3a42f4cfa96ca7f352",
-    "persist": "data",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/PBH-BTN/PeerBanHelper/releases/download/v9.7.1/PeerBanHelper_Windows_9.7.1_Portable.zip",
+            "hash": "b5af22f88843faf52a59330365a04dde3104456a7e623f3a42f4cfa96ca7f352"
+        }
+    },
     "extract_dir": "PeerBanHelper",
     "shortcuts": [
         [
             "1. GUI Mode.bat",
-            "PBH/PeerBanHelper GUI"
+            "PeerBanHelper\\PeerBanHelper (GUI)",
+            "",
+            "icon.ico"
         ],
         [
             "2. GUI mode (silent).bat",
-            "PBH/PeerBanHelper GUI Silent"
+            "PeerBanHelper\\PeerBanHelper (GUI Silent)",
+            "",
+            "icon.ico"
         ],
         [
             "3. Console.bat",
-            "PBH/PeerBanHelper Console"
-        ],
-        [
-            "4. Low-memory Mode (May cost more CPU and disk) .bat",
-            "PBH/PeerBanHelper Lite"
+            "PeerBanHelper\\PeerBanHelper (Console)",
+            "",
+            "icon.ico"
         ]
     ],
+    "persist": "data",
     "checkver": {
         "github": "https://github.com/PBH-BTN/PeerBanHelper"
     },
     "autoupdate": {
-        "url": "https://github.com/PBH-BTN/PeerBanHelper/releases/download/v$version/PeerBanHelper_Windows_$version_Portable.zip"
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/PBH-BTN/PeerBanHelper/releases/download/v$version/PeerBanHelper_Windows_$version_Portable.zip"
+            }
+        }
     }
 }
