@@ -14,7 +14,10 @@
         }
     },
     "innosetup": true,
-    "bin": "RHI.exe",
+    "bin": [
+        "RHI.exe",
+        "RHI.Cli.exe"
+    ],
     "shortcuts": [
         [
             "RHI.exe",

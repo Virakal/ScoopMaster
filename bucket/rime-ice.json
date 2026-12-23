@@ -1,11 +1,11 @@
 {
     "##": "基于https://github.com/xrgzs/sdoog/blob/master/bucket/rime-ice.json",
-    "version": "2026.12.14.052935",
+    "version": "2026.12.23.095044",
     "homepage": "https://github.com/iDvel/rime-ice",
     "description": "Rime 配置：雾凇拼音 | 长期维护的简体词库",
     "license": "GPL-3.0-only",
     "url": "https://github.com/iDvel/rime-ice/releases/download/nightly/full.zip",
-    "hash": "736d7ebf56d38c49c4a0a6b030aacf0358a4193178fb87896c3a18b884eb6484",
+    "hash": "5cb7595f1e047b5ed7cd1d346b05656ec9df06df4755c53bd1d06e0d4adea209",
     "extract_to": "rime-ice",
     "post_install": [
         "$weaselRegPath = \"HKLM:\\SOFTWARE\\WOW6432Node\\Rime\\Weasel\"",

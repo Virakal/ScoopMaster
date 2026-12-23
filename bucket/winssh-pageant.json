@@ -1,22 +1,24 @@
 {
-    "version": "2.3.1",
+    "version": "2.4.1",
     "description": "Bridge to Windows OpenSSH agent from Pageant. This means the openssh agent has the keys and this proxies pageant requests to it.",
     "homepage": "https://github.com/ndbeals/winssh-pageant",
     "license": "BSD-3-Clause",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ndbeals/winssh-pageant/releases/download/v2.3.1/winssh-pageant-v2.3.1_amd64.zip",
-            "hash": "d6e32877b309f350a1430295932ccd3ac2c05cde7b0e6088212debee420ec6b2"
+            "url": "https://github.com/ndbeals/winssh-pageant/releases/download/v2.4.1/winssh-pageant-v2.4.1_amd64.zip",
+            "hash": "054cd0fababfcd87b5a28ae3ea259061847f1f66fcd45fd1b33781f3ed09e736"
         }
     },
     "bin": "winssh-pageant.exe",
     "shortcuts": [
         [
             "winssh-pageant.exe",
-            "winssh-pageant"
+            "WinSSH Pageant"
         ]
     ],
-    "checkver": "github",
+    "checkver": {
+        "github": "https://github.com/ndbeals/winssh-pageant"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
