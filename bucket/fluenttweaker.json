@@ -14,8 +14,7 @@
         ]
     ],
     "checkver": {
-        "github": "https://github.com/builtbybel/FluentTweaker",
-        "regex": "releases/tag/([\\d.]+)"
+        "github": "https://github.com/builtbybel/FluentTweaker"
     },
     "autoupdate": {
         "url": "https://github.com/builtbybel/FluentTweaker/releases/download/$version/FluentTweaker-win-x64.zip"
