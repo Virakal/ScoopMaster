@@ -1,44 +1,31 @@
 {
-    "architecture": {
-        "64bit": {
-            "hash": "4b23d9d81935a44085631cf04f942bac64ed2d611a302cfdc02b0e96a6edfdc7",
-            "url": "https://github.com/anomalyco/darkline/releases/download/v1.5.4/darkline-1.5.4-windows-x64-portable.exe#/darkline.exe"
-        },
-        "arm64": {
-            "hash": "5530a979b90e519f2fbcb5fffa95776963ce9e552bf74b48cb30176e19b63f63",
-            "url": "https://github.com/anomalyco/darkline/releases/download/v1.5.4/darkline-1.5.4-windows-arm64-portable.exe#/darkline.exe"
-        }
+    "version": "1.5.5",
+    "description": "Darkline: a free, native PDF reader and editor",
+    "homepage": "https://anoma.ly/darkline",
+    "license": {
+        "identifier": "Freeware"
     },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/anomalyco/darkline/releases/download/v$version/darkline-$version-windows-x64-portable.exe#/darkline.exe"
-            },
-            "arm64": {
-                "url": "https://github.com/anomalyco/darkline/releases/download/v$version/darkline-$version-windows-arm64-portable.exe#/darkline.exe"
-            }
-        },
-        "hash": {
-            "url": "$baseurl/SHA256SUMS"
-        }
-    },
-    "checkver": {
-        "regex": "/releases/tag/v([\\d.]+)\"",
-        "url": "https://github.com/anomalyco/darkline/releases"
-    },
-    "description": "Darkline: a free, native PDF reader and editor built in Rust on Rune (tabs, OCR, markup, forms, signatures)",
-    "homepage": "https://github.com/anomalyco/darkline",
-    "license": "Apache-2.0|MIT",
-    "notes": "Portable desktop build. The darkline CLI is a separate upstream download and is not included.",
-    "pre_install": "Get-Process -Name 'darkline' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue",
+    "url": "https://github.com/anomalyco/darkline/releases/download/v1.5.5/darkline-1.5.5-windows-x64-portable.exe#/darkline.exe",
+    "hash": "27bd1f7250680cfad11e886388da2e46feea146c59236cf2c2c6ff3f357f95a3",
     "shortcuts": [
         [
             "darkline.exe",
-            "Darkline"
+            "Darkline",
+            "",
+            "darkline.exe"
         ]
     ],
-    "uninstaller": {
-        "script": "Get-Process -Name 'darkline' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue"
+    "post_install": "New-Item -ItemType File -Path (Join-Path $dir 'portable.txt') -Force | Out-Null",
+    "notes": "Desktop app only; the separate darkline CLI is not included in the portable artifact.",
+    "checkver": {
+        "github": "https://github.com/anomalyco/darkline"
     },
-    "version": "1.5.4"
+    "autoupdate": {
+        "url": "https://github.com/anomalyco/darkline/releases/download/v$version/darkline-$version-windows-x64-portable.exe#/darkline.exe",
+        "hash": {
+            "mode": "json",
+            "url": "https://api.github.com/repos/anomalyco/darkline/releases/latest",
+            "jp": "$..assets[?(@.name=='darkline-$version-windows-x64-portable.exe')].digest"
+        }
+    }
 }

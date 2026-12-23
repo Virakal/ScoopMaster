@@ -1,5 +1,5 @@
 {
-    "version": "2.0.1",
+    "version": "2.0.2",
     "description": "Fast native Windows command runner, smart web distiller and MCP server in a single executable.",
     "homepage": "https://github.com/QwinkleTee/fastsh",
     "license": "MIT",
@@ -13,12 +13,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/QwinkleTee/fastsh/releases/download/v2.0.1/fastsh-windows-x86_64.exe#/fastsh.exe",
-            "hash": "9c999288634e7be3c777fcc7f0b6395313a9c66f9a26bd262e6305b94f4ac3ec"
+            "url": "https://github.com/QwinkleTee/fastsh/releases/download/v2.0.2/fastsh-windows-x86_64.exe#/fastsh.exe",
+            "hash": "998e34ff0df6514a23fd249551b1ff287a334664f8227b824468652f2bb52eef"
         },
         "arm64": {
-            "url": "https://github.com/QwinkleTee/fastsh/releases/download/v2.0.1/fastsh-windows-arm64.exe#/fastsh.exe",
-            "hash": "3ccdb250159e4077f9ea507cefac55312cb731e887f166ef1eaa2738c0260c36"
+            "url": "https://github.com/QwinkleTee/fastsh/releases/download/v2.0.2/fastsh-windows-arm64.exe#/fastsh.exe",
+            "hash": "7f97de46199b4b020b73507edbf385f8354a8a5461a120f49d345abb5305d68d"
         }
     },
     "bin": "fastsh.exe",
