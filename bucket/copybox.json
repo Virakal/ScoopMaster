@@ -1,13 +1,13 @@
 {
-    "version": "5.0.0",
+    "version": "5.1.1",
     "description": "Pure Rust native offline clipboard manager and productivity drawer for Windows",
     "homepage": "https://github.com/1Than499/CopyBox",
     "license": "MIT",
     "notes": "Clipboard history and images are persisted in '$persist_dir\\data', and 'settings.json' is preserved across Scoop updates. Press Alt+V or hover the screen edge to toggle CopyBox.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/1Than499/CopyBox/releases/download/v5.0.0/CopyBox-v5.0.0-Windows-x64-Portable.zip",
-            "hash": "9cd84f6fe50faf147ff85eb94a69bd60e53f15e034503098bbde2732a8d3dcc8"
+            "url": "https://github.com/1Than499/CopyBox/releases/download/v5.1.1/CopyBox-v5.1.1-Windows-x64-Portable.zip",
+            "hash": "5d53b2391a2c090c416b65fd3f3eb36e1d19f5956fca5c7d783247f5f4d19680"
         }
     },
     "post_install": [
