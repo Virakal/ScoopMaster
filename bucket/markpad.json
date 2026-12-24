@@ -1,28 +1,33 @@
 {
     "version": "2.9.4",
-    "description": "The Notepad equivalent for Markdown",
-    "homepage": "https://markpad.dev/",
-    "license": "BSD-3-Clause",
+    "description": "A Markdown editor with live preview, tables, diagrams, and math support",
+    "homepage": "https://github.com/sftwrdotdev/Markpad",
+    "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alecdotdev/Markpad/releases/download/v2.9.4/Markpad_2.9.4_x64.exe#/Markpad.exe",
-            "hash": "7d442a1cc17ca58ce9e5d6656117843624ccea9713c3f030ca9a7c37174f4ab6"
+            "url": "https://github.com/sftwrdotdev/Markpad/releases/download/v2.9.4/Markpad_2.9.4_x64.exe",
+            "hash": "7d442a1cc17ca58ce9e5d6656117843624ccea9713c3f030ca9a7c37174f4ab6",
+            "shortcuts": [
+                [
+                    "Markpad_2.9.4_x64.exe",
+                    "Markpad"
+                ]
+            ]
         }
     },
-    "bin": "markpad.exe",
-    "shortcuts": [
-        [
-            "markpad.exe",
-            "MarkPad"
-        ]
-    ],
     "checkver": {
-        "github": "https://github.com/alecdotdev/Markpad"
+        "github": "https://github.com/sftwrdotdev/Markpad"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/alecdotdev/Markpad/releases/download/v$version/Markpad_$version_x64.exe#/Markpad.exe"
+                "url": "https://github.com/sftwrdotdev/Markpad/releases/download/v$version/Markpad_$version_x64.exe",
+                "shortcuts": [
+                    [
+                        "Markpad_$version_x64.exe",
+                        "Markpad"
+                    ]
+                ]
             }
         }
     }
