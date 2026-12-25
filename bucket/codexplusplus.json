@@ -1,34 +1,29 @@
 {
-    "version": "2.9.19",
-    "description": "Codex++ - OpenAI Codex / ChatGPT 桌面应用的外部启动器与管理工具，支持供应商切换、协议转换、会话管理与界面增强 | An external launcher and management tool for the OpenAI Codex / ChatGPT desktop app",
+    "version": "2.9.20",
+    "description": "Codex App 的外部增强启动器和管理工具，通过 CDP 注入增强功能，不修改 Codex 原始安装文件",
     "homepage": "https://github.com/BigPizzaV3/CodexPlusPlus",
-    "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/BigPizzaV3/CodexPlusPlus/releases/download/v2.9.19/CodexPlusPlus-2.9.19-windows-x64.zip",
-            "hash": "1af3d0d84f4ebfd9a4122d095734fb40c25d47439ce27fde8f3e5e1727c1399a"
+            "url": "https://github.com/BigPizzaV3/CodexPlusPlus/releases/download/v2.9.20/CodexPlusPlus-2.9.20-windows-x64-setup.exe",
+            "hash": "c610971349be8dbca77bcf555e929ddecbe1eb3c4f8000e01ba8bf5e4008ce83"
         }
     },
-    "uninstaller": {
+    "installer": {
         "script": [
-            "Stop-Process -Name 'codex-plus-plus', 'codex-plus-plus-manager' -Force -ErrorAction SilentlyContinue",
-            "Start-Sleep -Milliseconds 1500",
-            "$appDir = Split-Path $dir -Parent",
-            "$shell = New-Object -ComObject WScript.Shell",
-            "@(\"$env:APPDATA\", \"$env:ProgramData\") | ForEach-Object {",
-            "    @('Codex++.lnk', 'Codex++ 管理工具.lnk') | ForEach-Object {",
-            "        $lnk = \"$_\\Microsoft\\Windows\\Start Menu\\Programs\\$_\"",
-            "        if ((Test-Path $lnk) -and ($shell.CreateShortcut($lnk).TargetPath -like \"$appDir\\*\")) {",
-            "            Remove-Item $lnk -Force -ErrorAction SilentlyContinue",
-            "        }",
-            "    }",
-            "}"
+            "$exe = Get-ChildItem \"$dir\\CodexPlusPlus-*-windows-x64-setup.exe\" -ErrorAction SilentlyContinue | Select-Object -First 1",
+            "if ($exe) { Start-Process -FilePath $exe.FullName -ArgumentList '/S', \"/D=$dir\" -Wait -NoNewWindow }"
         ]
     },
+    "post_install": "Remove-Item \"$dir\\CodexPlusPlus-*-windows-x64-setup.exe\", \"$dir\\uninstall.exe\" -Force -ErrorAction SilentlyContinue",
+    "bin": "codex-plus-plus.exe",
     "shortcuts": [
         [
             "codex-plus-plus.exe",
-            "..\\Codex++"
+            "Codex++"
+        ],
+        [
+            "codex-plus-plus-manager.exe",
+            "Codex++ Manager"
         ]
     ],
     "checkver": {
@@ -37,7 +32,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/BigPizzaV3/CodexPlusPlus/releases/download/v$version/CodexPlusPlus-$version-windows-x64.zip"
+                "url": "https://github.com/BigPizzaV3/CodexPlusPlus/releases/download/v$version/CodexPlusPlus-$version-windows-x64-setup.exe"
             }
         }
     }
