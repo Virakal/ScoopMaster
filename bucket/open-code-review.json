@@ -1,34 +1,40 @@
 {
-    "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
     "version": "1.15.1",
-    "description": "Open-source & free — Battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in fine-tuned ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible",
-    "homepage": "https://github.com/alibaba/open-code-review",
+    "description": "Open Code Review brings Alibaba's battle-tested code review Agent into your workflow.",
+    "homepage": "https://open-codereview.ai",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alibaba/open-code-review/releases/download/v1.15.1/opencodereview-windows-amd64.exe#/opencodereview.exe",
-            "hash": "169ed9c3d427cdf9a322a98eb0956f548d51c6aef9e4cee99a0af958e2fc247f"
+            "url": "https://github.com/alibaba/open-code-review/releases/download/v1.15.1/opencodereview-windows-amd64.exe",
+            "hash": "169ed9c3d427cdf9a322a98eb0956f548d51c6aef9e4cee99a0af958e2fc247f",
+            "bin": [
+                [
+                    "opencodereview-windows-amd64.exe",
+                    "ocr"
+                ]
+            ]
         },
         "arm64": {
-            "url": "https://github.com/alibaba/open-code-review/releases/download/v1.15.1/opencodereview-windows-arm64.exe#/opencodereview.exe",
-            "hash": "6005c51a2ae1f8b61584a52032090414d8e6d521332f63344042ee35547114c9"
+            "url": "https://github.com/alibaba/open-code-review/releases/download/v1.15.1/opencodereview-windows-arm64.exe",
+            "hash": "6005c51a2ae1f8b61584a52032090414d8e6d521332f63344042ee35547114c9",
+            "bin": [
+                [
+                    "opencodereview-windows-arm64.exe",
+                    "ocr"
+                ]
+            ]
         }
     },
-    "bin": [
-        "opencodereview.exe",
-        [
-            "opencodereview.exe",
-            "ocr"
-        ]
-    ],
-    "checkver": "github",
+    "checkver": {
+        "github": "https://github.com/alibaba/open-code-review"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/alibaba/open-code-review/releases/download/v$version/opencodereview-windows-amd64.exe#/opencodereview.exe"
+                "url": "https://github.com/alibaba/open-code-review/releases/download/v$version/opencodereview-windows-amd64.exe"
             },
             "arm64": {
-                "url": "https://github.com/alibaba/open-code-review/releases/download/v$version/opencodereview-windows-arm64.exe#/opencodereview.exe"
+                "url": "https://github.com/alibaba/open-code-review/releases/download/v$version/opencodereview-windows-arm64.exe"
             }
         }
     }

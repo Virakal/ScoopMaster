@@ -1,32 +1,44 @@
 {
     "version": "0.1.216",
-    "description": "Open-source Grok Bot alternative with a virtual machine that bots can use.",
-    "homepage": "https://github.com/milind-soni/OpenMausBot",
+    "description": "Open-source Grok Bot alternative — local-first AI bots with a computer they can use",
+    "homepage": "https://mausbot.com",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
             "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.216/OpenMausBot-0.1.216-setup.exe#/dl.7z",
-            "hash": "ac596ab26bf1c54e0f35a5b8d92daaf5ed201bd00bce0b8ab75e46df172f2318"
+            "hash": "sha512:6b62cf6081828ce6647a98fc63400987fe42394eb7d2b3c3867f0e0df2bb883a899087bc09156ecc636fc5af66e7fffe9ab776c51f2f4961d4a6493002124a50"
         }
     },
-    "pre_install": [
-        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
-        "& \"$env:SystemRoot\\System32\\icacls.exe\" \"$dir\" /grant '*S-1-15-2-2:(OI)(CI)(RX)'",
-        "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Force -Recurse -ErrorAction Ignore"
+    "installer": {
+        "script": [
+            "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
+            "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*\", \"$dir\\`$R0\" -Force -Recurse -ErrorAction SilentlyContinue"
+        ]
+    },
+    "bin": [
+        [
+            "OpenMausBot.exe",
+            "openmausbot"
+        ]
     ],
-    "bin": "OpenMausBot.exe",
     "shortcuts": [
         [
             "OpenMausBot.exe",
             "OpenMausBot"
         ]
     ],
-    "checkver": "github",
+    "checkver": {
+        "github": "https://github.com/milind-soni/OpenMausBot"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
                 "url": "https://github.com/milind-soni/OpenMausBot/releases/download/v$version/OpenMausBot-$version-setup.exe#/dl.7z"
             }
+        },
+        "hash": {
+            "url": "$baseurl/latest.yml",
+            "regex": "(?sm)$basename.*?sha512:\\s+$base64"
         }
     }
 }

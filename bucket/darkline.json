@@ -1,57 +1,44 @@
 {
-    "version": "1.5.14",
-    "description": "Native PDF reader and editor with OCR, annotation tools and a command-line interface.",
-    "homepage": "https://anoma.ly/darkline/",
-    "license": "Apache-2.0 OR MIT",
     "architecture": {
         "64bit": {
-            "url": [
-                "https://github.com/anomalyco/darkline/releases/download/v1.5.14/darkline-1.5.14-windows-x64-portable.exe#/Darkline-Portable.exe",
-                "https://github.com/anomalyco/darkline/releases/download/v1.5.14/darkline-1.5.14-windows-x64.exe#/darkline.exe"
-            ],
-            "hash": [
-                "93baecd3502932eaa45a38cce97e7727e11e6c8b26c0faa855a4dab60935b26e",
-                "fff42292f9cfd0ca61938617bc1305e37f5457c50422dd90de369f9c6787edab"
-            ]
+            "hash": "49da74a4114e1af9f413c536e73fc879c5d571ed680d8fe33feb2acfd54a0432",
+            "url": "https://github.com/anomalyco/darkline/releases/download/v1.5.15/darkline-1.5.15-windows-x64-portable.exe#/darkline.exe"
         },
         "arm64": {
-            "url": [
-                "https://github.com/anomalyco/darkline/releases/download/v1.5.14/darkline-1.5.14-windows-arm64-portable.exe#/Darkline-Portable.exe",
-                "https://github.com/anomalyco/darkline/releases/download/v1.5.14/darkline-1.5.14-windows-arm64.exe#/darkline.exe"
-            ],
-            "hash": [
-                "d1ff9340e2a0a689be53dad64e5ed64791a4f2ecf79c3cefb3e45324ced6098c",
-                "926f6dfac9b6897cb0e78fd360a9f975fc15c13f0406a6a332e6d8b361a5b0c2"
-            ]
+            "hash": "cc063b9e19663762e64e725933e2f8325e5a781fdaac53b344b604898a873cbe",
+            "url": "https://github.com/anomalyco/darkline/releases/download/v1.5.15/darkline-1.5.15-windows-arm64-portable.exe#/darkline.exe"
         }
-    },
-    "bin": "darkline.exe",
-    "shortcuts": [
-        [
-            "Darkline-Portable.exe",
-            "Darkline"
-        ]
-    ],
-    "checkver": {
-        "github": "https://github.com/anomalyco/darkline"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": [
-                    "https://github.com/anomalyco/darkline/releases/download/v$version/darkline-$version-windows-x64-portable.exe#/Darkline-Portable.exe",
-                    "https://github.com/anomalyco/darkline/releases/download/v$version/darkline-$version-windows-x64.exe#/darkline.exe"
-                ]
+                "url": "https://github.com/anomalyco/darkline/releases/download/v$version/darkline-$version-windows-x64-portable.exe#/darkline.exe"
             },
             "arm64": {
-                "url": [
-                    "https://github.com/anomalyco/darkline/releases/download/v$version/darkline-$version-windows-arm64-portable.exe#/Darkline-Portable.exe",
-                    "https://github.com/anomalyco/darkline/releases/download/v$version/darkline-$version-windows-arm64.exe#/darkline.exe"
-                ]
+                "url": "https://github.com/anomalyco/darkline/releases/download/v$version/darkline-$version-windows-arm64-portable.exe#/darkline.exe"
             }
         },
         "hash": {
             "url": "$baseurl/SHA256SUMS"
         }
-    }
+    },
+    "checkver": {
+        "regex": "/releases/tag/v([\\d.]+)\"",
+        "url": "https://github.com/anomalyco/darkline/releases"
+    },
+    "description": "Darkline: a free, native PDF reader and editor built in Rust on Rune (tabs, OCR, markup, forms, signatures)",
+    "homepage": "https://github.com/anomalyco/darkline",
+    "license": "Apache-2.0|MIT",
+    "notes": "Portable desktop build. The darkline CLI is a separate upstream download and is not included.",
+    "pre_install": "Get-Process -Name 'darkline' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue",
+    "shortcuts": [
+        [
+            "darkline.exe",
+            "Darkline"
+        ]
+    ],
+    "uninstaller": {
+        "script": "Get-Process -Name 'darkline' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue"
+    },
+    "version": "1.5.15"
 }

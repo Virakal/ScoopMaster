@@ -1,25 +1,35 @@
 {
     "version": "1.11.0",
-    "description": "Coding agent CLI with read, bash, edit, write tools and session management",
+    "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
     "homepage": "https://github.com/earendil-works/pi",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://registry.npmjs.org/@earendil-works%2Fpi-coding-agent/latest#/metadata.json",
-            "hash": "7903a8108d658d5c42b0b17bc52c6eab24ee1ababb8cc5632527461f59b8ed93"
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-windows-x64.zip",
+            "hash": "551ef784e8cb1e9ad72fe0ba266302072517794e695db2463c1b6f5a39115811"
+        },
+        "arm64": {
+            "url": "https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-windows-arm64.zip",
+            "hash": "83f550a7f79a390394ece85068c71aae527a70c9282040db0af3253eac846464"
         }
     },
-    "installer": {
-        "script": "npm install -g --ignore-scripts @earendil-works/pi-coding-agent@$version"
-    },
-    "uninstaller": {
-        "script": "npm uninstall -g @earendil-works/pi-coding-agent"
-    },
-    "checkver": {
-        "url": "https://registry.npmjs.org/@earendil-works%2Fpi-coding-agent/latest",
-        "jsonpath": "$.version"
-    },
+    "pre_install": "Set-Content \"$dir\\pi.cmd\" -Value '@\"%~dp0pi.exe\" %*' -Encoding ASCII",
+    "post_install": [
+        "$shimCmd = Join-Path (shimdir $global) 'pi.cmd'",
+        "Set-Content $shimCmd -Value @('@rem pi shim for cmd', '@\"%~dp0pi.exe\" %*') -Encoding ASCII",
+        "$legacy = Join-Path (shimdir $global) 'pi'",
+        "if (Test-Path $legacy) { Remove-Item $legacy -Force -ErrorAction SilentlyContinue }"
+    ],
+    "bin": "pi.exe",
+    "checkver": "github",
     "autoupdate": {
-        "url": "https://registry.npmjs.org/@earendil-works%2Fpi-coding-agent/latest#/metadata.json"
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/earendil-works/pi/releases/download/v$version/pi-windows-x64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/earendil-works/pi/releases/download/v$version/pi-windows-arm64.zip"
+            }
+        }
     }
 }
