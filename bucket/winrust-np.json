@@ -1,15 +1,13 @@
 {
-    "version": "0.8.8",
+    "version": "0.8.9",
     "description": "Replace parts of Windows with small Rust programs: taskbar, search, file manager, Task Manager and more",
     "homepage": "https://github.com/HuhDept/WinRust",
     "license": "MIT|Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/HuhDept/WinRust/releases/download/v0.8.8/WinRust.exe#/WinRust.exe",
-            "hash": "45120ae438ce2d620e1a6bbf9eaa1e5a56ac0c5d5a9952b6f7ede60fe8a7194c",
-            "pre_install": [
-                "if (!(is_admin)) { error \"$app requires admin rights to $cmd\"; break }"
-            ]
+            "url": "https://github.com/HuhDept/WinRust/releases/download/v0.8.9/WinRust.exe",
+            "hash": "483504e50015d844014096cc09907e15eb9687acd47664d4c0257cebf44cdc19",
+            "pre_install": "if (!(is_admin)) { error \"$app requires admin rights to $cmd\"; break }"
         }
     },
     "installer": {
