@@ -1,41 +1,21 @@
 {
-    "version": "1.1.5",
-    "description": "Windows system-tray utility showing battery levels for wireless mice, headsets, keyboards, and controllers.",
-    "homepage": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor",
+    "homepage": "https://github.com/BigTiger12688/BatteryHub",
+    "description": "Windows system tray battery monitor for Bluetooth and 2.4 GHz wireless devices.",
+    "version": "1.2.0",
     "license": "GPL-3.0-or-later",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/releases/download/v1.1.5/BatteryHub-1.1.5-portable.zip",
-            "hash": "91e13f4748e7a8c2daece8ebd939fbecfe3c0b7d81e00a6213a8a2309d4e6b49"
-        }
-    },
+    "url": "https://github.com/BigTiger12688/BatteryHub/releases/download/V1.2.0/BatteryHub-1.2.0-windows-x64.zip",
+    "hash": "d4e5bf5a49279aabe58bcaa6a6cc6a3570325d65bb858bb32905cc45d8004a5d",
     "shortcuts": [
         [
             "BatteryHub.exe",
             "BatteryHub"
         ]
     ],
-    "bin": "BatteryHub.exe",
-    "checkver": {
-        "github": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor"
-    },
+    "persist": [
+        "device-library"
+    ],
+    "checkver": "github",
     "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/releases/download/v$version/BatteryHub-$version-portable.zip",
-                "hash": {
-                    "mode": "json",
-                    "url": "https://api.github.com/repos/krisgfx9/Wireless-Device-Battery-Monitor/releases/tags/v$version",
-                    "jsonpath": "$.assets[?(@.name == 'BatteryHub-$version-portable.zip')].digest",
-                    "regex": "^sha256:([a-fA-F0-9]{64})$"
-                }
-            }
-        }
-    },
-    "notes": [
-        "Uses the official portable ZIP, containing BatteryHub.exe and the bundled headsetcontrol.exe helper. The installer is not run.",
-        "This is the current upstream application name starting with v1.1.0; wireless-battery is retained as a pinned legacy manifest for v1.0.8.",
-        "Battery history and update files are stored under %LOCALAPPDATA%\\WirelessBattery; optional language files are stored under %APPDATA%\\WirelessBattery\\lang. These user-data directories are outside the Scoop application directory and remain after Scoop uninstall.",
-        "The portable application supports --demo for synthetic sample devices and --quit to close an already running instance."
-    ]
+        "url": "https://github.com/BigTiger12688/BatteryHub/releases/download/V$version/BatteryHub-$version-windows-x64.zip"
+    }
 }
