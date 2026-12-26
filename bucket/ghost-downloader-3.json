@@ -1,38 +1,29 @@
 {
+    "##": "Upstream also ships an NSIS setup; the zip is used so nothing touches the registry. The app is portable by design and keeps everything in a GhostDownloader folder beside the exe, which persist links into Scoop's persist dir. Use scoop update instead of the bundled updater.exe, which rewrites the version dir. Load the browser extension from persist\\GhostDownloader\\browser_extension, not from the version dir.",
     "version": "4.7.1",
-    "description": "A multi-threaded downloader supporting HTTP, BitTorrent, FTP, ED2K, and media sites.",
+    "description": "Ghost Downloader - 跨平台 AI 文件下载器（PySide6），支持多线程下载、浏览器扩展与视频抓取",
     "homepage": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
-    "license": "GPL-3.0-or-later",
-    "notes": "Use Scoop to update this app instead of its built-in updater.",
+    "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
             "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.7.1/Ghost-Downloader-v4.7.1-Windows-x86_64.zip",
             "hash": "a7c863126dce741d92a2c826af27b114d328c16c27fc93cfbe333d56fd9a076b"
-        },
-        "arm64": {
-            "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.7.1/Ghost-Downloader-v4.7.1-Windows-arm64.zip",
-            "hash": "4a69ba91cb1efb739ecd9524455a6e3ed94ddd52ae913879a6ea3e05be1572ab"
         }
     },
+    "persist": "GhostDownloader",
     "shortcuts": [
         [
             "Ghost-Downloader-3.exe",
             "Ghost Downloader 3"
         ]
     ],
-    "persist": "GhostDownloader",
     "checkver": {
-        "url": "https://api.github.com/repos/XiaoYouChR/Ghost-Downloader-3/releases/latest",
-        "jsonpath": "$.tag_name",
-        "regex": "^v?([\\d.]+)$"
+        "github": "https://github.com/XiaoYouChR/Ghost-Downloader-3"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
                 "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v$version/Ghost-Downloader-v$version-Windows-x86_64.zip"
-            },
-            "arm64": {
-                "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v$version/Ghost-Downloader-v$version-Windows-arm64.zip"
             }
         }
     }
