@@ -1,28 +1,28 @@
 {
-    "version": "0.249.1",
+    "version": "0.250.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/dspv/caprock/releases/download/v0.249.1/caprock_0.249.1_windows_amd64.zip",
+            "url": "https://github.com/dspv/caprock/releases/download/v0.250.0/caprock_0.250.0_windows_amd64.zip",
             "bin": [
                 "caprock-hook.exe",
                 "caprock-pty-host.exe",
                 "caprock.exe"
             ],
-            "hash": "f18b5400224ac5d7d98c4dec516766f4a4327c2bcdea5d9373872cdf27e35fae"
+            "hash": "58129900a1ee753993fa18838cb2fdddb5690d02ffa2b96847e3a310d2423beb"
         },
         "arm64": {
-            "url": "https://github.com/dspv/caprock/releases/download/v0.249.1/caprock_0.249.1_windows_arm64.zip",
+            "url": "https://github.com/dspv/caprock/releases/download/v0.250.0/caprock_0.250.0_windows_arm64.zip",
             "bin": [
                 "caprock-pty-host.exe",
                 "caprock-hook.exe",
                 "caprock.exe"
             ],
-            "hash": "d7677bdbb28b09e0669d4ccb6c4648e4fd16c0c86535176c5d0b2b310a1f28cb"
+            "hash": "da5c4f6e32628b8c3821a483f341a41e9374b12c1ed41354446e6fc29a77d324"
         }
     },
     "homepage": "https://caprock.dev",
     "license": "Apache-2.0",
-    "description": "Mission control for Claude Code — watch, control and orchestrate your sessions",
+    "description": "All your coding agents in one window: Claude Code, Codex, OpenCode and more",
     "post_install": [
         "Write-Host \"Running coding agents in a team? Tell us what it would need: https://caprock.dev/scoop/\""
     ]

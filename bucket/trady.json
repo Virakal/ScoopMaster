@@ -1,17 +1,17 @@
 {
-    "##": "Written by the release workflow of sgnd/trady (scripts/scoop-manifest.sh) from the checksums.txt of v1.1.0. Do not edit by hand.",
-    "version": "1.1.0",
+    "##": "Written by the release workflow of sgnd/trady (scripts/scoop-manifest.sh) from the checksums.txt of v1.4.0. Do not edit by hand.",
+    "version": "1.4.0",
     "description": "Turn long recordings into short captioned clips on your own machine",
     "homepage": "https://github.com/sgnd/trady",
     "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/sgnd/trady/releases/download/v1.1.0/trady_windows_amd64.zip",
-            "hash": "e04c9a52209b9c933416cb578f5df0d60bedfca5ff481e44f74a60636590e044"
+            "url": "https://github.com/sgnd/trady/releases/download/v1.4.0/trady_windows_amd64.zip",
+            "hash": "67c7a87230ba8b8c0184cd672650b0598b9ff00c5be248f7f967c998ace571b9"
         },
         "arm64": {
-            "url": "https://github.com/sgnd/trady/releases/download/v1.1.0/trady_windows_arm64.zip",
-            "hash": "b71d44dbd447c631b4d53d6301513372961fdad1389db35237ddb6df56bb1db8"
+            "url": "https://github.com/sgnd/trady/releases/download/v1.4.0/trady_windows_arm64.zip",
+            "hash": "f38af6b5f59b05cb7e46f8a04efbfe7e534a3271fef48cc6467b0ca75b643ad4"
         }
     },
     "bin": "trady.exe"
