@@ -1,23 +1,24 @@
 {
-    "version": "0.45.25",
-    "description": "Desktop app that shares your computers with your team and their agents",
+    "version": "0.45.27",
+    "description": "Desktop app for computer-use agents: local sandboxes, remote computers and agent skills",
     "homepage": "https://cua.ai",
-    "license": "MIT",
+    "license": "FSL-1.1-MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/trycua/cua/releases/download/cua-spaces-v0.45.25/cua-spaces-0.45.25-windows-x64-setup.exe#/dl.7z",
-            "hash": "90c18f27168d89371c868176c4bfadc27d095721b7a5da75c6c5f69bcea90ec3"
+            "url": "https://github.com/trycua/cua/releases/download/cua-spaces-v0.45.27/Cua-Spaces-Setup-0.45.27-x64.exe#/dl.7z",
+            "hash": "50013193a37bb0bb9e72a4df2daf92702658d5ff6b43662840c7b5f3545323bb"
         },
         "arm64": {
-            "url": "https://github.com/trycua/cua/releases/download/cua-spaces-v0.45.25/cua-spaces-0.45.25-windows-arm64-setup.exe#/dl.7z",
-            "hash": "a49661d4ec7fe9614f913e078f28631f9be9f691baa2e2fc054700279f2b6fa8"
+            "url": "https://github.com/trycua/cua/releases/download/cua-spaces-v0.45.27/Cua-Spaces-Setup-0.45.27-arm64.exe#/dl.7z",
+            "hash": "4088e427a17009405b2cb0147cebcdbf878eff7925f447f0f2371c96221a6a96"
         }
     },
-    "pre_install": [
-        "$inner = Get-ChildItem \"$dir\\`$PLUGINSDIR\" -Filter 'app-*.7z' | Select-Object -First 1",
-        "Expand-7zipArchive \"$($inner.FullName)\" \"$dir\"",
-        "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\" -Recurse -Force"
-    ],
+    "installer": {
+        "script": [
+            "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-*.7z\" \"$dir\"",
+            "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\" -Force -Recurse -ErrorAction SilentlyContinue"
+        ]
+    },
     "shortcuts": [
         [
             "Cua Spaces.exe",
@@ -25,17 +26,20 @@
         ]
     ],
     "checkver": {
-        "url": "https://github.com/trycua/cua/releases/download/cua-install-latest/release-artifacts.json",
-        "jsonpath": "$.versions.app"
+        "url": "https://github.com/trycua/cua/releases/download/cua-spaces-latest/latest.yml",
+        "regex": "version:\\s+([\\d.]+)"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/trycua/cua/releases/download/cua-spaces-v$version/cua-spaces-$version-windows-x64-setup.exe#/dl.7z"
+                "url": "https://github.com/trycua/cua/releases/download/cua-spaces-v$version/Cua-Spaces-Setup-$version-x64.exe#/dl.7z"
             },
             "arm64": {
-                "url": "https://github.com/trycua/cua/releases/download/cua-spaces-v$version/cua-spaces-$version-windows-arm64-setup.exe#/dl.7z"
+                "url": "https://github.com/trycua/cua/releases/download/cua-spaces-v$version/Cua-Spaces-Setup-$version-arm64.exe#/dl.7z"
             }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt"
         }
     }
 }

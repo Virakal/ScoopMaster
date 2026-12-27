@@ -1,13 +1,13 @@
 {
-    "version": "1.20.0",
+    "version": "1.20.2",
     "description": "Redmine ticket update notifier daemon with Windows Toast notifications",
     "homepage": "https://github.com/aviscaerulea/redntfy",
     "license": "Freeware",
     "notes": "Set your Redmine url, api_key and query_ids in persist\\redntfy\\redntfy.local.toml before use.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/aviscaerulea/redntfy/releases/download/v1.20.0/redntfy-1.20.0-x64.zip",
-            "hash": "6575af8e930179f7628b8efd89408a11c3692a2ab97645466f91e04a9e3f3c18"
+            "url": "https://github.com/aviscaerulea/redntfy/releases/download/v1.20.2/redntfy-1.20.2-x64.zip",
+            "hash": "31eb1680c5ad773c6ad32ec1eb7df5f6d712d1c9beef737c79b832ac8dd87a42"
         }
     },
     "bin": "redntfy.exe",
