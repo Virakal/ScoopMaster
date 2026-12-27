@@ -1,24 +1,20 @@
 {
-    "version": "2.12.0",
+    "version": "2.12.1",
     "description": "Agentic Development Environment based on OpenCode AI agent",
-    "homepage": "https://openchamber.dev",
-    "license": "MIT",
+    "homepage": "https://openchamber.dev/",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/openchamber/openchamber/blob/main/LICENSE"
+    },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/openchamber/openchamber/releases/download/v2.12.0/OpenChamber-2.12.0-win-x64.exe#/dl.7z",
-            "hash": "sha512:fd9f9ec0356c6a54277a152b2ce3f0d56acd8f4c15d56ddd456e6ba23338cb9fb688552ec7bb017c92129e62713c68550a2bea93658b7e12cc43cc46dc0ce4e6"
-        },
-        "arm64": {
-            "url": "https://github.com/openchamber/openchamber/releases/download/v2.12.0/OpenChamber-2.12.0-win-arm64.exe#/dl.7z",
-            "hash": "sha512:9b3af02dbaf1be9ba88061ec3e363e8b11859299af641ef003965fb9a6ff20be11bd172742e06809b36f58110483bece95d2dbd16df77ffdaa618a490d06dc71"
+            "url": "https://github.com/openchamber/openchamber/releases/download/v2.12.1/OpenChamber-2.12.1-win-x64.exe#/dl.7z",
+            "hash": "681b6fb9229e38db0b5e42e38cf123e9a706377926cb2e69fc7f89ec171ec200"
         }
     },
-    "installer": {
-        "script": [
-            "Get-Item \"$dir\\`$PLUGINSDIR\\app-*.7z\" | Expand-7zipArchive -DestinationPath \"$dir\" -Removal",
-            "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Recurse -Force -ErrorAction SilentlyContinue"
-        ]
-    },
+    "pre_install": "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
+    "post_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\" -Force -Recurse -ErrorAction SilentlyContinue",
+    "bin": "OpenChamber.exe",
     "shortcuts": [
         [
             "OpenChamber.exe",
@@ -31,18 +27,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/openchamber/openchamber/releases/download/v$version/OpenChamber-$version-win-x64.exe#/dl.7z",
-                "hash": {
-                    "url": "$baseurl/latest.yml",
-                    "regex": "sha512:\\s+$base64"
-                }
-            },
-            "arm64": {
-                "url": "https://github.com/openchamber/openchamber/releases/download/v$version/OpenChamber-$version-win-arm64.exe#/dl.7z",
-                "hash": {
-                    "url": "$baseurl/latest-arm64.yml",
-                    "regex": "sha512:\\s+$base64"
-                }
+                "url": "https://github.com/openchamber/openchamber/releases/download/v$version/OpenChamber-$version-win-x64.exe#/dl.7z"
             }
         }
     }
