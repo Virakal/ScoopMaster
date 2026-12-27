@@ -1,22 +1,22 @@
 {
-    "version": "0.17.1",
+    "version": "0.19.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/go-fast-docs/go-fast/releases/download/v0.17.1/gofast_0.17.1_windows_amd64.zip",
+            "url": "https://github.com/go-fast-docs/go-fast/releases/download/v0.19.0/gofast_0.19.0_windows_amd64.zip",
             "bin": [
                 "gofast.exe"
             ],
-            "hash": "c2075b7af369a7d1179eed2b0ee87f2a6f687bd28da4ba9b943a7e668040ff16"
+            "hash": "f6d95a82803b5be1eeb7b30a597e185bc3b4a388b430feb8b0bebda752fe04c2"
         },
         "arm64": {
-            "url": "https://github.com/go-fast-docs/go-fast/releases/download/v0.17.1/gofast_0.17.1_windows_arm64.zip",
+            "url": "https://github.com/go-fast-docs/go-fast/releases/download/v0.19.0/gofast_0.19.0_windows_arm64.zip",
             "bin": [
                 "gofast.exe"
             ],
-            "hash": "c771ea8811e915934c99e2aeb6a3f085343a704a35633bc33fe116bb55739e4f"
+            "hash": "99bacc14349c158e1bdbae6c0c3696129d2b154d0adbd1b965b146958f14006f"
         }
     },
     "homepage": "https://github.com/go-fast-docs/go-fast",
-    "license": "MIT",
+    "license": "Apache-2.0",
     "description": "Extract text and tables from PDF, Office, OpenDocument, email, HTML, XML and more, each block traced to its source"
 }

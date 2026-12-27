@@ -1,39 +1,28 @@
 {
     "version": "3.0.3",
-    "description": "A safety-first disk cleaner and disk space analyzer.",
+    "description": "Safety-first disk cleaner and space analyzer, with duplicate cleanup, app uninstall, startup management, and system maintenance",
     "homepage": "https://mangodisk.app/",
     "license": "GPL-3.0-only",
+    "notes": "Requires 64-bit Windows 10 or later with Microsoft Edge WebView2 Runtime.",
     "architecture": {
         "64bit": {
-            "url": [
-                "https://github.com/harry0703/MangoDisk/releases/download/v3.0.3/MangoDisk-3.0.3-windows.exe#/dl.7z",
-                "https://github.com/harry0703/MangoDisk/releases/download/v3.0.3/MangoDisk-3.0.3-windows-cli.exe#/mangodisk-cli.exe"
-            ],
-            "hash": [
-                "2f16df913ffab09e5ba326d1f95fe3b5bd3f80932d284cf88a35718078a94f06",
-                "b9ea982c5cd4982b823bba525b443799c3408a649159849797d706ca33127ddf"
-            ]
+            "url": "https://github.com/harry0703/MangoDisk/releases/download/v3.0.3/MangoDisk-3.0.3-windows-portable.exe#/MangoDisk.exe",
+            "hash": "4d1d15352213961424e4cde0109c351afec301312e15140cee7cf3b8bcd8c429"
         }
     },
-    "bin": "mangodisk-cli.exe",
     "shortcuts": [
         [
             "MangoDisk.exe",
             "MangoDisk"
         ]
     ],
-    "post_install": "Remove-Item \"$dir\\uninstall*\", \"$dir\\`$*\" -Force -Recurse -ErrorAction SilentlyContinue",
-    "post_uninstall": "if ($purge) { Remove-Item \"$env:LOCALAPPDATA\\app.mangodisk.desktop\" -Force -Recurse -ErrorAction SilentlyContinue }",
     "checkver": {
         "github": "https://github.com/harry0703/MangoDisk"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": [
-                    "https://github.com/harry0703/MangoDisk/releases/download/v$version/MangoDisk-$version-windows.exe#/dl.7z",
-                    "https://github.com/harry0703/MangoDisk/releases/download/v$version/MangoDisk-$version-windows-cli.exe#/mangodisk-cli.exe"
-                ]
+                "url": "https://github.com/harry0703/MangoDisk/releases/download/v$version/MangoDisk-$version-windows-portable.exe#/MangoDisk.exe"
             }
         }
     }
