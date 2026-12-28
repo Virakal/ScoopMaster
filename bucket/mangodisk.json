@@ -1,29 +1,39 @@
 {
     "version": "3.0.3",
-    "description": "Safety-first disk cleaner and space analyzer, with duplicate cleanup, app uninstall, startup management, and system maintenance",
-    "homepage": "https://mangodisk.app/",
+    "description": "Disk cleanup, storage analysis, and system optimization for Windows.",
+    "homepage": "https://github.com/harry0703/MangoDisk",
     "license": "GPL-3.0-only",
-    "notes": "Requires 64-bit Windows 10 or later with Microsoft Edge WebView2 Runtime.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/harry0703/MangoDisk/releases/download/v3.0.3/MangoDisk-3.0.3-windows-portable.exe#/MangoDisk.exe",
+            "url": "https://github.com/harry0703/MangoDisk/releases/download/v3.0.3/MangoDisk-3.0.3-windows-portable.exe",
             "hash": "4d1d15352213961424e4cde0109c351afec301312e15140cee7cf3b8bcd8c429"
         }
     },
+    "bin": "MangoDisk-3.0.3-windows-portable.exe",
     "shortcuts": [
         [
-            "MangoDisk.exe",
+            "MangoDisk-3.0.3-windows-portable.exe",
             "MangoDisk"
         ]
     ],
-    "checkver": {
-        "github": "https://github.com/harry0703/MangoDisk"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/harry0703/MangoDisk/releases/download/v$version/MangoDisk-$version-windows-portable.exe#/MangoDisk.exe"
+                "url": "https://github.com/harry0703/MangoDisk/releases/download/v$version/MangoDisk-$version-windows-portable.exe",
+                "hash": {
+                    "mode": "json",
+                    "url": "https://api.github.com/repos/harry0703/MangoDisk/releases/tags/v$version",
+                    "jp": "$.assets[?(@.name == '$basename')].digest"
+                }
             }
-        }
+        },
+        "bin": "MangoDisk-$version-windows-portable.exe",
+        "shortcuts": [
+            [
+                "MangoDisk-$version-windows-portable.exe",
+                "MangoDisk"
+            ]
+        ]
     }
 }

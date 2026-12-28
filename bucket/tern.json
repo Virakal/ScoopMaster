@@ -1,16 +1,16 @@
 {
-    "version": "1.0.5",
+    "version": "1.0.6",
     "description": "A Rust-native neoterminal with persistent sessions, blocks and command lenses",
     "homepage": "https://stencil.so/tern",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://build.stencil.so/d/tern/20261227-063741-84aa050/Tern-1.0.5-windows-x86_64.zip",
-            "hash": "7caf359e31d61893b27051f839594c92298652fded9c21c1abedccfb5883e5c7"
+            "url": "https://build.stencil.so/d/tern/20261228-030442-d6485d8/Tern-1.0.6-windows-x86_64.zip",
+            "hash": "1c509f1a3b5020e001b197c7581ad988faa2a2964a81a362480b200dd21d43ea"
         },
         "arm64": {
-            "url": "https://build.stencil.so/d/tern/20261227-063741-84aa050/Tern-1.0.5-windows-arm64.zip",
-            "hash": "8e620fe99a3d618d859eeb83c90a24b35ee44435eea7e4a47a31df80f0c15c39"
+            "url": "https://build.stencil.so/d/tern/20261228-030442-d6485d8/Tern-1.0.6-windows-arm64.zip",
+            "hash": "6c4088f4fdfbcea82faeffdf2060d95c108db7e61baa8aac056c207da763bbf2"
         }
     },
     "extract_dir": "tern",

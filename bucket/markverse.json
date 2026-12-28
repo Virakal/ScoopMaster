@@ -1,31 +1,35 @@
 {
-    "version": "0.2.3",
-    "description": "A native, local-first WYSIWYG Markdown editor. | 原生的轻量本地 Markdown 读写器",
+    "version": "0.2.4",
+    "description": "Local-first Markdown editor built natively with Rust and GPUI.",
     "homepage": "https://github.com/markverse-app/markverse",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/markverse-app/markverse/releases/download/v0.2.3/MarkVerse-v0.2.3-windows-x64.zip",
-            "hash": "fc6d1684615e05a183476573f37875fc93881224455477022fa8a096bd81414f"
+            "url": "https://github.com/markverse-app/markverse/releases/download/v0.2.4/MarkVerse-v0.2.4-windows-x64.zip",
+            "hash": "c68d2c0e3968057e01de554183d7fe43639b6aaf87ea6f15cfb44d4a3dfc7156"
         }
     },
     "extract_dir": "MarkVerse-windows",
+    "bin": "markverse.exe",
     "shortcuts": [
         [
             "markverse.exe",
             "MarkVerse"
         ]
     ],
-    "notes": "MarkVerse is NOT portable.",
-    "checkver": "github",
+    "notes": [
+        "MarkVerse stores settings and themes under %APPDATA%\\MarkVerse and update downloads under %LOCALAPPDATA%\\MarkVerse\\updates, outside the Scoop directory.",
+        "The built-in updater prefers the Windows setup installer, which can install a separate copy under %LOCALAPPDATA%\\MarkVerse; use 'scoop update markverse' to keep Scoop in control.",
+        "Markdown file associations are not registered automatically. The bundled register-markdown.ps1 can add per-user Open With and Default Apps entries; pass -Unregister to remove them."
+    ],
+    "checkver": {
+        "github": "https://github.com/markverse-app/markverse"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
                 "url": "https://github.com/markverse-app/markverse/releases/download/v$version/MarkVerse-v$version-windows-x64.zip"
             }
-        },
-        "hash": {
-            "url": "$baseurl/SHA256SUMS.txt"
         }
     }
 }

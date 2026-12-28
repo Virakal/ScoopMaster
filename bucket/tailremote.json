@@ -1,11 +1,19 @@
 {
     "version": "2.5.1",
-    "description": "Low-latency Windows remote desktop host for Tailscale and LAN",
+    "description": "Native remote desktop host built on Tailscale with a browser-based viewer",
     "homepage": "https://tailremote.com",
-    "license": "AGPL-3.0-only",
-    "url": "https://github.com/LewisOrton/tailremote/releases/download/v2.5.1/TailRemote-2.5.1-windows-x64.zip",
-    "hash": "a7ba23e4ae1d801e89138222b230451d15a4d8d79633210f8ff35c3d780b800d",
+    "license": "AGPL-3.0-or-later",
+    "suggest": {
+        "Tailscale": "extras/tailscale"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/LewisOrton/tailremote/releases/download/v2.5.1/TailRemote-2.5.1-windows-x64.zip",
+            "hash": "a7ba23e4ae1d801e89138222b230451d15a4d8d79633210f8ff35c3d780b800d"
+        }
+    },
     "extract_dir": "TailRemote",
+    "bin": "tailremote.com",
     "shortcuts": [
         [
             "TailRemote.exe",
@@ -16,12 +24,13 @@
         "github": "https://github.com/LewisOrton/tailremote"
     },
     "autoupdate": {
-        "url": "https://github.com/LewisOrton/tailremote/releases/download/v$version/TailRemote-$version-windows-x64.zip",
-        "extract_dir": "TailRemote",
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/LewisOrton/tailremote/releases/download/v$version/TailRemote-$version-windows-x64.zip"
+            }
+        },
         "hash": {
-            "mode": "json",
-            "url": "https://api.github.com/repos/LewisOrton/tailremote/releases/tags/v$version",
-            "jp": "$.assets[?(@.name == 'TailRemote-$version-windows-x64.zip')].digest"
+            "url": "$baseurl/SHA256SUMS.txt"
         }
     }
 }

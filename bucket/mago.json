@@ -1,17 +1,26 @@
 {
-    "version": "1.72.2",
-    "description": "Mago is a toolchain for PHP that aims to provide a set of tools to help developers write better code",
-    "homepage": "http://mago.carthage.software",
-    "license": "MIT",
-    "url": "https://github.com/carthage-software/mago/releases/download/1.72.2/mago-1.72.2-x86_64-pc-windows-msvc.zip",
-    "hash": "fdee87822677991b37a61f7d6fb1ade9a8f096162d08142fec482fddaf9172cd",
-    "extract_dir": "mago-1.72.2-x86_64-pc-windows-msvc",
+    "version": "1.73.0",
+    "description": "An extremely fast PHP linter, formatter, and static analyzer, written in Rust.",
+    "homepage": "https://mago.carthage.software/",
+    "license": "Apache-2.0|MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/carthage-software/mago/releases/download/1.73.0/mago-1.73.0-x86_64-pc-windows-gnu.tar.gz",
+            "extract_dir": "mago-1.73.0-x86_64-pc-windows-gnu",
+            "hash": "cde6ee6fd8fe942a11d9282151890d6edfd0c4232228fc679d0745b4a2a4d14a"
+        }
+    },
     "bin": "mago.exe",
     "checkver": {
-        "github": "https://github.com/carthage-software/mago"
+        "url": "https://github.com/carthage-software/mago/releases.atom",
+        "regex": "Repository/\\d+/(.+?)<"
     },
     "autoupdate": {
-        "url": "https://github.com/carthage-software/mago/releases/download/$version/mago-$version-x86_64-pc-windows-msvc.zip",
-        "extract_dir": "mago-$version-x86_64-pc-windows-msvc"
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/carthage-software/mago/releases/download/$version/mago-$version-x86_64-pc-windows-gnu.tar.gz",
+                "extract_dir": "mago-$version-x86_64-pc-windows-gnu"
+            }
+        }
     }
 }

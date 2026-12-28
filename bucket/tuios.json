@@ -1,8 +1,7 @@
-
 {
     "version": "0.13.3",
-    "description": "A terminal window manager that knows what your agents are doing",
-    "homepage": "https://tuios.dev",
+    "description": "A terminal-based window manager that provides a modern, efficient interface for managing multiple terminal sessions.",
+    "homepage": "https://github.com/Gaurav-Gosain/tuios",
     "license": "MIT",
     "architecture": {
         "64bit": {
@@ -15,9 +14,7 @@
         }
     },
     "bin": "tuios.exe",
-    "checkver": {
-        "github": "https://github.com/Gaurav-Gosain/tuios"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
@@ -26,6 +23,9 @@
             "32bit": {
                 "url": "https://github.com/Gaurav-Gosain/tuios/releases/download/v$version/tuios_$version_Windows_i386.tar.gz"
             }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt"
         }
     }
 }
