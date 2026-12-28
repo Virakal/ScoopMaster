@@ -1,13 +1,13 @@
 {
-    "version": "0.2.0",
-    "description": "Atlas Disk shows what takes up space. It never changes or deletes what it scans, and it does not use the network.",
+    "version": "0.4.0",
+    "description": "Atlas Disk shows what takes up space and helps you to clean up. Nothing goes without your confirmation.",
     "homepage": "https://atlas-disk.nafru.com/en/",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/0furkancolak/atlas-disk/releases/download/v0.2.0/atlas-disk-0.2.0-x86_64-pc-windows-msvc.zip",
-            "hash": "7700e323735d2509ce3d658efb74e5182ceb14f6694e666424242f58eec5db0a",
-            "extract_dir": "atlas-disk-0.2.0-x86_64-pc-windows-msvc"
+            "url": "https://github.com/0furkancolak/atlas-disk/releases/download/v0.4.0/atlas-disk-0.4.0-x86_64-pc-windows-msvc.zip",
+            "hash": "9f2dd57ffa9ad27dc5beabbb4238b67dbaddcc5537cd0035a0458d6578acbf0d",
+            "extract_dir": "atlas-disk-0.4.0-x86_64-pc-windows-msvc"
         }
     },
     "bin": "atlas-disk.exe",

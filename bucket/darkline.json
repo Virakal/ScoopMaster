@@ -1,44 +1,31 @@
 {
-    "version": "1.7.9",
-    "description": "A free, native PDF reader and editor with markup, forms, signing, page editing and offline OCR",
-    "homepage": "https://anoma.ly/darkline/",
-    "license": "Apache-2.0",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/anomalyco/darkline/releases/download/v1.7.9/darkline-1.7.9-windows-x64-portable.exe#/Darkline.exe",
-            "hash": "1b467eaead1375e412eab11929f4edc442d6bfac3de187841ca5d089d6649cc6"
-        },
-        "arm64": {
-            "url": "https://github.com/anomalyco/darkline/releases/download/v1.7.9/darkline-1.7.9-windows-arm64-portable.exe#/Darkline.exe",
-            "hash": "1b9917334cf273e291707bd19670a9607b1d3ac4a2f8e5c9916ff48f10c30eb3"
-        }
+    "version": "1.8.1",
+    "description": "Darkline: a free, native PDF reader and editor",
+    "homepage": "https://anoma.ly/darkline",
+    "license": {
+        "identifier": "Freeware"
     },
-    "bin": "Darkline.exe",
+    "url": "https://github.com/anomalyco/darkline/releases/download/v1.8.1/darkline-1.8.1-windows-x64-portable.exe#/darkline.exe",
+    "hash": "2b888a27ac6bef376e4fd27664bb09de747301f7c12c30adec99f89e7afd0790",
     "shortcuts": [
         [
-            "Darkline.exe",
-            "Darkline"
+            "darkline.exe",
+            "Darkline",
+            "",
+            "darkline.exe"
         ]
     ],
+    "post_install": "New-Item -ItemType File -Path (Join-Path $dir 'portable.txt') -Force | Out-Null",
+    "notes": "Desktop app only; the separate darkline CLI is not included in the portable artifact.",
     "checkver": {
         "github": "https://github.com/anomalyco/darkline"
     },
     "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/anomalyco/darkline/releases/download/v$version/darkline-$version-windows-x64-portable.exe#/Darkline.exe",
-                "hash": {
-                    "url": "https://github.com/anomalyco/darkline/releases/download/v$version/manifest-desktop.json",
-                    "jsonpath": "$.release.targets['windows-x64-portable'].sha256"
-                }
-            },
-            "arm64": {
-                "url": "https://github.com/anomalyco/darkline/releases/download/v$version/darkline-$version-windows-arm64-portable.exe#/Darkline.exe",
-                "hash": {
-                    "url": "https://github.com/anomalyco/darkline/releases/download/v$version/manifest-desktop.json",
-                    "jsonpath": "$.release.targets['windows-arm64-portable'].sha256"
-                }
-            }
+        "url": "https://github.com/anomalyco/darkline/releases/download/v$version/darkline-$version-windows-x64-portable.exe#/darkline.exe",
+        "hash": {
+            "mode": "json",
+            "url": "https://api.github.com/repos/anomalyco/darkline/releases/latest",
+            "jp": "$..assets[?(@.name=='darkline-$version-windows-x64-portable.exe')].digest"
         }
     }
 }

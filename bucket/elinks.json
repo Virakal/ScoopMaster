@@ -5,11 +5,11 @@
     "license": "GPL-2.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://gh-proxy.org/https://github.com/rkd77/elinks/releases/download/v0.20.1/elinks-0.20.1b-win64.tar.xz",
+            "url": "https://github.com/rkd77/elinks/releases/download/v0.20.1/elinks-0.20.1b-win64.tar.xz",
             "hash": "cb8a10e1f3726d6f1ff88e824522c2d10a1ee0a36d8479cd430c505ec64187a9"
         },
         "32bit": {
-            "url": "https://gh-proxy.org/https://github.com/rkd77/elinks/releases/download/v0.20.1/elinks-0.20.1-win32.tar.xz",
+            "url": "https://github.com/rkd77/elinks/releases/download/v0.20.1/elinks-0.20.1-win32.tar.xz",
             "hash": "04b8df3d97d68a050f8c2bf2f2369e6e3428787753197d0209eb8fbb09f65ceb"
         }
     },
@@ -19,10 +19,10 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://gh-proxy.org/https://github.com/rkd77/elinks/releases/download/v$version/elinks-$version-win64.tar.xz"
+                "url": "https://github.com/rkd77/elinks/releases/download/v$version/elinks-$version-win64.tar.xz"
             },
             "32bit": {
-                "url": "https://gh-proxy.org/https://github.com/rkd77/elinks/releases/download/v$version/elinks-$version-win32.tar.xz"
+                "url": "https://github.com/rkd77/elinks/releases/download/v$version/elinks-$version-win32.tar.xz"
             }
         }
     }
