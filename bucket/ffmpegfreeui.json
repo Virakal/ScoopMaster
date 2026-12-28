@@ -1,31 +1,16 @@
 {
-    "version": "6.6.16",
-    "description": "3FUI 是 ffmpeg 在 Windows 上的轻度专业交互外壳，收录大量参数，界面美观，交互友好。此项目面向国内使用环境，让普通人也能够轻松压制视频和转换格式。",
-    "homepage": "https://ffmpegfreeui.top/",
-    "license": {
-        "identifier": "MIT license",
-        "url": "https://github.com/Lake1059/FFmpegFreeUI#MIT-1-ov-file"
-    },
+    "version": "6.6.17",
+    "description": "FFmpegFreeUI（简称 3FUI）是在 Windows 上的 FFmpeg 的专业交互外壳，收录大量参数，界面美观，交互友好",
+    "homepage": "https://github.com/Lake1059/FFmpegFreeUI",
+    "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": [
-                "https://github.com/Lake1059/FFmpegFreeUI/releases/download/6.6.16/FFmpegFreeUI.x64.exe#/FFmpegFreeUI.exe",
-                "https://github.com/Lake1059/FFmpegFreeUI/releases/download/6.6.16/Updater.exe"
-            ],
-            "hash": [
-                "e595b33d71726cad521d0a9c939e3999d71314d7905ea8c4f3ea70db40f014e7",
-                "5b55b3ba164ccbcbcdf5757c7c4b3b79e694210d30412a22f8b407b6db73bc41"
-            ]
+            "url": "https://github.com/Lake1059/FFmpegFreeUI/releases/download/6.6.17/FFmpegFreeUI.x64.exe#/FFmpegFreeUI.exe",
+            "hash": "a57212da2599d7cd8c3cb6f44d50a757e7acf67da570cc1ca8fd97bc81559c13"
         },
         "arm64": {
-            "url": [
-                "https://github.com/Lake1059/FFmpegFreeUI/releases/download/6.6.16/FFmpegFreeUI.arm64.exe#/FFmpegFreeUI.exe",
-                "https://github.com/Lake1059/FFmpegFreeUI/releases/download/6.6.16/Updater.exe"
-            ],
-            "hash": [
-                "6c70ddf8322bc80a9020b0d01cc1097d377959276c0d69c92f605a062c2c96e7",
-                "5b55b3ba164ccbcbcdf5757c7c4b3b79e694210d30412a22f8b407b6db73bc41"
-            ]
+            "url": "https://github.com/Lake1059/FFmpegFreeUI/releases/download/6.6.17/FFmpegFreeUI.arm64.exe#/FFmpegFreeUI.exe",
+            "hash": "9316f8b2cee27cc9cb10218b1c58b606a5b82aae5d8b1c7441df16f56b51e9d8"
         }
     },
     "bin": "FFmpegFreeUI.exe",
@@ -35,24 +20,20 @@
             "FFmpegFreeUI"
         ]
     ],
-    "checkver": {
-        "github": "https://api.github.com/repos/Lake1059/FFmpegFreeUI/releases",
-        "jp": "$[0].tag_name",
-        "regex": "([\\d.]+)"
+    "suggest": {
+        "ffmpeg": "ffmpeg"
     },
+    "post_install": "Get-ChildItem \"$persist_dir\\backup\\*\" -Include 'Settings.json' | Move-Item -Force -Destination \"$dir\"",
+    "pre_uninstall": "Get-ChildItem \"$dir\\*\" -Include 'Settings.json' | Copy-Item -Force -Recurse -Destination \"$persist_dir\\backup\"",
+    "persist": "backup",
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": [
-                    "https://github.com/Lake1059/FFmpegFreeUI/releases/download/$version/FFmpegFreeUI.x64.exe#/FFmpegFreeUI.exe",
-                    "https://github.com/Lake1059/FFmpegFreeUI/releases/download/$version/Updater.exe"
-                ]
+                "url": "https://github.com/Lake1059/FFmpegFreeUI/releases/download/$version/FFmpegFreeUI.x64.exe#/FFmpegFreeUI.exe"
             },
             "arm64": {
-                "url": [
-                    "https://github.com/Lake1059/FFmpegFreeUI/releases/download/$version/FFmpegFreeUI.arm64.exe#/FFmpegFreeUI.exe",
-                    "https://github.com/Lake1059/FFmpegFreeUI/releases/download/$version/Updater.exe"
-                ]
+                "url": "https://github.com/Lake1059/FFmpegFreeUI/releases/download/$version/FFmpegFreeUI.arm64.exe#/FFmpegFreeUI.exe"
             }
         }
     }
