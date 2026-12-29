@@ -1,6 +1,6 @@
 {
     "version": "2.9.25",
-    "description": "Enhanced launcher and management tool for the Codex desktop app",
+    "description": "An enhanced tool for CodexApp, striving to make Codex better to use and more comfortable.",
     "homepage": "https://github.com/BigPizzaV3/CodexPlusPlus",
     "license": "AGPL-3.0-only",
     "architecture": {
@@ -9,24 +9,10 @@
             "hash": "bb2939412797ae7d96e2c3d6554aef32c978465cb8ec12badccff0fde844b89b"
         }
     },
-    "bin": [
-        [
-            "codex-plus-plus.exe",
-            "codexplusplus"
-        ],
-        [
-            "codex-plus-plus-manager.exe",
-            "codexplusplus-manager"
-        ]
-    ],
     "shortcuts": [
         [
             "codex-plus-plus.exe",
             "Codex++"
-        ],
-        [
-            "codex-plus-plus-manager.exe",
-            "Codex++ Manager"
         ]
     ],
     "checkver": "github",
