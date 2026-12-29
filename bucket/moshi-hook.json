@@ -1,0 +1,44 @@
+{
+    "version": "0.4.93",
+    "description": "Daemon and CLI connecting coding agents to the Moshi app (unsigned Windows preview).",
+    "homepage": "https://getmoshi.app/docs/install-moshi-hook",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://getmoshi.app/terms"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://cdn.getmoshi.app/hook/v0.4.93/moshi-hook_Windows_x86_64.zip",
+            "hash": "36c2bd28adc33fa13ed4654b2be2b7f2bc3a7047891ae4d548efed774838c539"
+        },
+        "arm64": {
+            "url": "https://cdn.getmoshi.app/hook/v0.4.93/moshi-hook_Windows_arm64.zip",
+            "hash": "87903062fb153c752744e61357f082a205e51ceb26924044ad195ecd8a2876f9"
+        }
+    },
+    "bin": [
+        "moshi-hook.exe",
+        [
+            "moshi-hook.exe",
+            "moshi"
+        ]
+    ],
+    "checkver": {
+        "url": "https://cdn.getmoshi.app/hook/latest/version.txt",
+        "regex": "^v(\\d+\\.\\d+\\.\\d+)\\s*$"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://cdn.getmoshi.app/hook/v$version/moshi-hook_Windows_x86_64.zip"
+            },
+            "arm64": {
+                "url": "https://cdn.getmoshi.app/hook/v$version/moshi-hook_Windows_arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt",
+            "find": "$sha256\\s+$basename"
+        }
+    }
+}
