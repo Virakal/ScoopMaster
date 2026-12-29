@@ -1,13 +1,13 @@
 {
-    "version": "0.3.0",
+    "version": "0.4.1",
     "description": "Nafru Swale Database Management is a desktop app that opens PostgreSQL as well as Redis. You can browse tables, write queries and edit rows in the grid.",
     "homepage": "https://swale.nafru.com/en/",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/0furkancolak/swale/releases/download/v0.3.0/swale-0.3.0-x86_64-pc-windows-msvc.zip",
-            "hash": "b3eb096c9251eb2814bbebbb1d09d362b55f7d00d437f3d0c596e1fa36832c5e",
-            "extract_dir": "swale-0.3.0-x86_64-pc-windows-msvc"
+            "url": "https://github.com/0furkancolak/swale/releases/download/v0.4.1/swale-0.4.1-x86_64-pc-windows-msvc.zip",
+            "hash": "2b6bd08864d87130b6cea0f2a245cdb3af6f144aaedb2a7b6787993554067c3a",
+            "extract_dir": "swale-0.4.1-x86_64-pc-windows-msvc"
         }
     },
     "bin": "swale.exe",

@@ -1,24 +1,19 @@
 {
-    "version": "0.1.7984",
+    "version": "0.1.8017",
     "description": "Unified model, provider, and gateway manager for AI coding agents (latest version).",
     "homepage": "https://usemagpie.ai",
     "license": "MIT",
+    "notes": "This manifest tracks the latest releases of Magpie. For the stable channel, use 'magpie-ai'",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.7984/magpie-windows-amd64.exe#/magpie.exe",
-            "hash": "feaa444595910fbf8e48b76dcd7ea5d9ad1ab865d72cb9b113c33c74ca262b9f"
+            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.8017/magpie-windows-amd64.exe#/magpie.exe",
+            "hash": "2175a31ad0175465ae48411647f30353996672b2c369c7e58dfb6416cab4858a"
         },
         "arm64": {
-            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.7984/magpie-windows-arm64.exe#/magpie.exe",
-            "hash": "10dd24023b1de9428a75709f5a4ad57460308ebd81eaa98ee9942c39eceb8eb3"
+            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.8017/magpie-windows-arm64.exe#/magpie.exe",
+            "hash": "10b58e74ea36c8b9aaea9fc525bc841c0c5230beb243d646891d57fc733db60b"
         }
     },
-    "pre_install": [
-        "if (-not (Test-Path -LiteralPath \"$persist_dir\\data\\settings.json\" -PathType Leaf)) {",
-        "    ensure \"$dir\\data\" | Out-Null",
-        "    @{ noAutoUpdate = $true; noUpdatePill = $true; noAutoDownload = $true } | ConvertTo-Json | Set-Content -LiteralPath \"$dir\\data\\settings.json\" -Force -Encoding ASCII",
-        "}"
-    ],
     "bin": "magpie.exe",
     "shortcuts": [
         [
@@ -26,7 +21,6 @@
             "Magpie (Latest)"
         ]
     ],
-    "persist": "data",
     "checkver": {
         "url": "https://usemagpie.ai/api/latest?channel=latest",
         "jsonpath": "$.version"
@@ -41,7 +35,8 @@
             }
         },
         "hash": {
-            "url": "$baseurl/SHA256SUMS"
+            "url": "$baseurl/SHA256SUMS",
+            "regex": "([a-fA-F0-9]{64})\\s+$basename"
         }
     }
 }
