@@ -1,51 +1,51 @@
 {
-    "version": "0.4.3188",
-    "description": "A powerful harness of its own, and the best herdr GUI.",
-    "homepage": "https://alma.now",
-    "license": "Proprietary",
-    "notes": "Please manually disable Alma's auto-update feature in the settings to prevent the updater from installing the program in unintended locations.",
-    "suggest": {
-        "herdr": "herdr"
-    },
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/yetone/alma-releases/releases/download/v0.4.3188/alma-0.4.3188-win-x64.exe#/dl.7z",
-            "hash": "sha512:66fc1f17e378d5eb3dfc4e8d67faeac69c44d5e72aeef4bc1e7002d2c16b2cb419c417b92472d4b5afb2041fd302a2fbdf11a77bfc173b74f9bd6246c13ee5db"
-        }
-    },
-    "pre_install": [
-        "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*\" -Force -Recurse",
-        "if (!(Test-Path \"$persist_dir\\ui-prefs.json\")) { New-Item \"$dir\\ui-prefs.json\" | Out-Null }"
-    ],
-    "bin": "Alma.exe",
-    "shortcuts": [
-        [
-            "Alma.exe",
-            "Alma"
-        ]
-    ],
-    "env_set": {
-        "ALMA_DATA_DIR": "$dir\\data",
-        "ALMA_PLUGINS_DIR": "$dir\\plugins",
-        "ALMA_NATIVE_PREFS": "$dir\\ui-prefs.json"
-    },
-    "persist": [
-        "data",
-        "plugins",
-        "ui-prefs.json"
-    ],
-    "checkver": {
-        "github": "https://github.com/yetone/alma-releases"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/yetone/alma-releases/releases/download/v$version/alma-$version-win-x64.exe#/dl.7z"
-            }
-        },
-        "hash": {
-            "url": "$baseurl/latest.yml",
-            "regex": "(?s)$basename.*?sha512: $base64"
-        }
+  "version": "0.4.3188",
+  "description": "A powerful harness of its own, and the best herdr GUI.",
+  "homepage": "https://alma.now",
+  "license": "Proprietary",
+  "notes": "Please manually disable Alma's auto-update feature in the settings to prevent the updater from installing the program in unintended locations.",
+  "suggest": {
+    "herdr": "herdr"
+  },
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/yetone/alma-releases/releases/download/v0.4.3188/alma-0.4.3188-win-x64.exe#/dl.7z",
+      "hash": "sha512:66fc1f17e378d5eb3dfc4e8d67faeac69c44d5e72aeef4bc1e7002d2c16b2cb419c417b92472d4b5afb2041fd302a2fbdf11a77bfc173b74f9bd6246c13ee5db"
     }
+  },
+  "pre_install": [
+    "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*\" -Force -Recurse",
+    "if (!(Test-Path \"$persist_dir\\ui-prefs.json\")) { New-Item \"$dir\\ui-prefs.json\" | Out-Null }"
+  ],
+  "bin": "Alma.exe",
+  "shortcuts": [
+    [
+      "Alma.exe",
+      "Alma"
+    ]
+  ],
+  "env_set": {
+    "ALMA_DATA_DIR": "$dir\\data",
+    "ALMA_PLUGINS_DIR": "$dir\\plugins",
+    "ALMA_NATIVE_PREFS": "$dir\\ui-prefs.json"
+  },
+  "persist": [
+    "data",
+    "plugins",
+    "ui-prefs.json"
+  ],
+  "checkver": {
+    "github": "https://github.com/yetone/alma-releases"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/yetone/alma-releases/releases/download/v$version/alma-$version-win-x64.exe#/dl.7z"
+      }
+    },
+    "hash": {
+      "url": "$baseurl/latest.yml",
+      "regex": "(?s)$basename.*?sha512: $base64"
+    }
+  }
 }
