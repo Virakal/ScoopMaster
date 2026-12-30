@@ -1,17 +1,16 @@
 {
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "Extract huge archives in place, without needing room for both the archive and its contents.",
     "homepage": "https://hatchzip.dev",
     "license": "MIT|Apache-2.0",
     "notes": [
         "For tab completion in PowerShell, add this line to your $PROFILE:",
-        "hatchzip completions powershell | Out-String | Invoke-Expression",
-        "CLI-only package (same choice as upstream's official bucket). The HatchZip desktop GUI is not included."
+        "hatchzip completions powershell | Out-String | Invoke-Expression"
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/xevrion/hatchzip/releases/download/v0.2.0/hatchzip-x86_64-windows.zip",
-            "hash": "ee494b3464aa1123de98100ea39e915c0681e8d4501a868daaac2eed7468d310"
+            "url": "https://github.com/xevrion/hatchzip/releases/download/v0.2.1/hatchzip-x86_64-windows.zip",
+            "hash": "ec52fbe506f227efac93100c75ae98510805962028ad1d5bbd93a292d4fb1055"
         }
     },
     "bin": [

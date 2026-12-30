@@ -1,5 +1,5 @@
 {
-    "version": "4.1.2",
+    "version": "4.1.5",
     "description": "极简 Windows dock 栏与顶部状态栏，单文件纯 C 实现，窗口预览、应用组、任务栏通知红点",
     "homepage": "https://wang01116.github.io/MiniDock",
     "license": "MIT",
@@ -8,8 +8,8 @@
         "首次启动后 Dock 出现在屏幕底部，可在设置里改到底 / 顶 / 左 / 右，或启用『专注模式』存多套布局",
         "状态栏『通知』组件会接管微信 / QQ / Telegram / 邮件的任务栏闪烁与未读数，在图标上打红点"
     ],
-    "url": "https://github.com/wang01116/MiniDock/releases/download/v4.1.2/MiniDock-4.1.2.exe",
-    "hash": "08cd13ea1bcc7816e538ca3bdf706ed0d00276c934d34068c2cfdd6d7ab7b48d",
+    "url": "https://github.com/wang01116/MiniDock/releases/download/v4.1.5/MiniDock-4.1.5.exe",
+    "hash": "7b8cc4314da88b29e9ff3fd983301a09da4d5c5a9e83f85d0c3a42d8c476924a",
     "pre_install": [
         "$exe = Get-ChildItem \"$dir\\MiniDock-*.exe\" | Select-Object -First 1",
         "if ($exe) { Rename-Item -LiteralPath $exe.FullName -NewName 'MiniDock.exe' }"

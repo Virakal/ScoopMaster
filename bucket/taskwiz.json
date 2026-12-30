@@ -1,16 +1,16 @@
 {
-    "version": "0.3.2",
+    "version": "0.3.3",
     "description": "Inspect running processes, CPU use, memory and disk activity.",
     "homepage": "https://batchrouter.github.io/TaskWiz/",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.2/taskwiz-0.3.2-x86_64-pc-windows-msvc.zip",
-            "hash": "13d654d78345e26e66aac82532a9d759b3ee590f26917ace7035dc3a1a8546e8"
+            "url": "https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.3/taskwiz-0.3.3-x86_64-pc-windows-msvc.zip",
+            "hash": "a7fbf462ec54fb4f2a056404d3ea87e5389b0295c1b34fef52575a286351fb4d"
         },
         "arm64": {
-            "url": "https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.2/taskwiz-0.3.2-aarch64-pc-windows-msvc.zip",
-            "hash": "37103ae0ee6bbe34a26844e7c40a2c9d590c2d13788fcfb6ecc1a110ade47b3b"
+            "url": "https://github.com/BatchRouter/TaskWiz/releases/download/v0.3.3/taskwiz-0.3.3-aarch64-pc-windows-msvc.zip",
+            "hash": "5bfb64fcf030f491c68df7e954b01b3e2e29c620c5652637b8b0fac8399aa5e5"
         }
     },
     "bin": [

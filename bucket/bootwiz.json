@@ -1,16 +1,16 @@
 {
-    "version": "0.1.2",
+    "version": "0.1.3",
     "description": "Write and verify disk images on USB drives and memory cards.",
     "homepage": "https://batchrouter.github.io/BootWiz/",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/BatchRouter/BootWiz/releases/download/v0.1.2/bootwiz-windows-x64.zip",
-            "hash": "447e3918bc1b37b6980caf811657546c94a2979396e2b0da36298b32446bdd3e"
+            "url": "https://github.com/BatchRouter/BootWiz/releases/download/v0.1.3/bootwiz-windows-x64.zip",
+            "hash": "43cff0110ea4fa7213e31dd2c667da4a512f067f60225c4354fa362600ce78e2"
         },
         "arm64": {
-            "url": "https://github.com/BatchRouter/BootWiz/releases/download/v0.1.2/bootwiz-windows-arm64.zip",
-            "hash": "c8a08d0df100083bc92a02cbe1531ce1317f639ec3e594776ef9b3330f31ff9b"
+            "url": "https://github.com/BatchRouter/BootWiz/releases/download/v0.1.3/bootwiz-windows-arm64.zip",
+            "hash": "463fdc60a8a7f1a4d67cfe2b356111c372ae4c43098af369b115b0a075355fde"
         }
     },
     "shortcuts": [

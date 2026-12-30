@@ -1,16 +1,16 @@
 {
-    "version": "0.5.2",
+    "version": "0.5.3",
     "description": "Connect an MCP client to the Wiz suite for local search, file checks, archives and project guides.",
     "homepage": "https://batchrouter.github.io/McpWiz/",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/BatchRouter/McpWiz/releases/download/v0.5.2/mcpwiz-0.5.2-x86_64-pc-windows-msvc.zip",
-            "hash": "c2587de7078d9886bad2cdf7ff09f3251645e94a0a6ffad36db35a6c8431bf93"
+            "url": "https://github.com/BatchRouter/McpWiz/releases/download/v0.5.3/mcpwiz-0.5.3-x86_64-pc-windows-msvc.zip",
+            "hash": "6b571f72985832d639e2ce5d1200a6f080b5661a962047cc0c30be27fb3b6bdc"
         },
         "arm64": {
-            "url": "https://github.com/BatchRouter/McpWiz/releases/download/v0.5.2/mcpwiz-0.5.2-aarch64-pc-windows-msvc.zip",
-            "hash": "875f144db18871e5c56d7405840387139928b3205829617176f31dbb4836eb80"
+            "url": "https://github.com/BatchRouter/McpWiz/releases/download/v0.5.3/mcpwiz-0.5.3-aarch64-pc-windows-msvc.zip",
+            "hash": "7243daa72cd8582cdbda120128d2eda653614d569fd1f79276d22c36653ed381"
         }
     },
     "bin": [

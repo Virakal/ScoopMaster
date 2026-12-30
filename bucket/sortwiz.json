@@ -1,16 +1,16 @@
 {
-    "version": "0.1.2",
+    "version": "0.1.3",
     "description": "Sort a folder full of files into folders by what is in them.",
     "homepage": "https://batchrouter.github.io/SortWiz/",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/BatchRouter/SortWiz/releases/download/v0.1.2/sortwiz-windows-x64.zip",
-            "hash": "cf0cac15e5eb93fda209dbf42994cce0e16dcda551786fccfbddc922f2423431"
+            "url": "https://github.com/BatchRouter/SortWiz/releases/download/v0.1.3/sortwiz-windows-x64.zip",
+            "hash": "a348531590a498b56716046f34bb6e04a0ff71402b08996684fcbe1436ab7a68"
         },
         "arm64": {
-            "url": "https://github.com/BatchRouter/SortWiz/releases/download/v0.1.2/sortwiz-windows-arm64.zip",
-            "hash": "47ef5bd8fe185b418aa35295b30164e901f67d7745998a3571020d2207642c2d"
+            "url": "https://github.com/BatchRouter/SortWiz/releases/download/v0.1.3/sortwiz-windows-arm64.zip",
+            "hash": "314b0b7912da13a28c6790ddba8a0ac756a317d03008c32fdee97a480a64dabf"
         }
     },
     "bin": [
