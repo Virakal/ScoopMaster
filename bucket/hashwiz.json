@@ -1,16 +1,16 @@
 {
-    "version": "0.3.3",
+    "version": "0.3.4",
     "description": "Compute and verify checksums and find identical files.",
     "homepage": "https://batchrouter.github.io/HashWiz/",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/BatchRouter/HashWiz/releases/download/v0.3.3/hashwiz-0.3.3-x86_64-pc-windows-msvc.zip",
-            "hash": "446244a9a629fd2d067eab9152f981a10f8691bf7dc3f360fd27a9a574035bbe"
+            "url": "https://github.com/BatchRouter/HashWiz/releases/download/v0.3.4/hashwiz-0.3.4-x86_64-pc-windows-msvc.zip",
+            "hash": "2203fe61674321189b181d8ae285845c31bdd4c11cd779e7bdc6f5d2a9d3d580"
         },
         "arm64": {
-            "url": "https://github.com/BatchRouter/HashWiz/releases/download/v0.3.3/hashwiz-0.3.3-aarch64-pc-windows-msvc.zip",
-            "hash": "cbac54ecb640c147669c72ffe4e7403665b2cecc9cac86c286e0dc89b48fdb53"
+            "url": "https://github.com/BatchRouter/HashWiz/releases/download/v0.3.4/hashwiz-0.3.4-aarch64-pc-windows-msvc.zip",
+            "hash": "9e9f964fa9588a0c82ea9d874a3e28b01418f3138ab602a88c8f2de5f245d12a"
         }
     },
     "bin": [

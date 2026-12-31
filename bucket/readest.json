@@ -1,46 +1,35 @@
 {
-    "version": "0.12.26",
-    "description": "An open-source ebook reader designed for immersive and deep reading experiences",
-    "homepage": "https://readest.com/",
-    "license": {
-        "identifier": "AGPL-3.0-or-later",
-        "url": "https://github.com/readest/readest/blob/main/LICENSE"
-    },
+    "version": "0.12.36",
+    "description": "An open-source ebook reader designed for immersive and deep reading experiences.",
+    "homepage": "https://github.com/chrox/readest",
+    "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_x64-portable.exe#/Readest.exe",
-            "hash": "b8027d0f5bad087478f6839c4bf3fc82639b7ad5b101eaf219d396201f02c359"
+            "url": "https://github.com/chrox/readest/releases/download/v0.12.36/Readest_0.12.36_x64-setup.exe#/dl.7z",
+            "hash": "5358fb7fe1d50de9c44ae4f1a3eacf4e60745abf2de1915bf02890608ed22de2"
         },
         "arm64": {
-            "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_arm64-portable.exe#/Readest.exe",
-            "hash": "4c4bbfef8fe5c98a8e1844ff1383ac73fb0b092861ecd2ad7b4e3c516fcf9ddf"
+            "url": "https://github.com/chrox/readest/releases/download/v0.12.36/Readest_0.12.36_arm64-setup.exe#/dl.7z",
+            "hash": "6efd26ddb85ed15bded3255f9878eacd3278e739e3ca5b03efe85547ab1b3860"
         }
     },
-    "pre_install": [
-        "if (-not (Test-Path \"$persist_dir\\settings.json\")) {",
-        "    Set-Content -Path \"$dir\\settings.json\" -Value '{\"autoCheckUpdates\":false}' -Encoding ASCII",
-        "}"
-    ],
+    "post_install": "Remove-Item \"$dir\\uninst*\", \"$dir\\`$*\" -Force -Recurse -ErrorAction SilentlyContinue",
     "shortcuts": [
         [
             "Readest.exe",
             "Readest"
         ]
     ],
-    "persist": [
-        "Readest",
-        "settings.json"
-    ],
     "checkver": {
-        "github": "https://github.com/readest/readest"
+        "github": "https://github.com/chrox/readest"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/readest/readest/releases/download/v$version/Readest_$version_x64-portable.exe#/Readest.exe"
+                "url": "https://github.com/chrox/readest/releases/download/v$version/Readest_$version_x64-setup.exe#/dl.7z"
             },
             "arm64": {
-                "url": "https://github.com/readest/readest/releases/download/v$version/Readest_$version_arm64-portable.exe#/Readest.exe"
+                "url": "https://github.com/chrox/readest/releases/download/v$version/Readest_$version_arm64-setup.exe#/dl.7z"
             }
         }
     }

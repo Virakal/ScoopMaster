@@ -1,16 +1,19 @@
 {
     "version": "0.15.2",
-    "description": "A fast, GPU-rendered file explorer for Windows built with Rust and GPUI.",
+    "description": "Arke —— Rust + GPUI 显卡直出文件管理器（永不卡顿，单 EXE 便携，AGPL-3.0）",
     "homepage": "https://github.com/Koimsurai/Arke",
-    "license": "AGPL-3.0-only",
+    "license": {
+        "identifier": "AGPL-3.0-only",
+        "url": "https://github.com/Koimsurai/Arke/blob/main/LICENSE"
+    },
+    "notes": [
+        "仅从 GitHub Releases / 官方 Scoop Bucket / SourceForge 镜像获取；严防 arke-explorer.com、github.com/arke-file-explorer 等仿冒木马站",
+        "每次发版官方附 arke.exe.sha256 与 .minisig 签名"
+    ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.2/arke-0.15.2.exe#/arke.exe",
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.2/arke.exe",
             "hash": "76e37c4e9deba407470cc51fe8dad23609e622340f9c1f2379cfb150fdb2aa03"
-        },
-        "arm64": {
-            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.2/arke-0.15.2-arm64.exe#/arke.exe",
-            "hash": "577bd34571bd21c3ddc859735e8c3a189f9e92cfbe694412ec66d9d012580a91"
         }
     },
     "bin": "arke.exe",
@@ -20,32 +23,19 @@
             "Arke"
         ]
     ],
-    "persist": "data",
-    "pre_uninstall": [
-        "if ($cmd -eq 'uninstall') {",
-        "    $service = Get-Service -Name 'ArkeIndex' -ErrorAction SilentlyContinue",
-        "    if ($service -and !(is_admin)) {",
-        "        abort \"The Arke search service requires administrator rights. Please run 'sudo scoop uninstall arke'.\"",
-        "    }",
-        "    if ($service -or (Test-Path -LiteralPath 'HKCU:\\Software\\Classes\\CLSID\\{8F3B6C21-4E7A-4D2B-9C5E-A1D04F7E3340}\\LocalServer32')) {",
-        "        if (!(Invoke-ExternalCommand \"$dir\\arke.exe\" -ArgumentList @('--uninstall', '--keep-settings'))) {",
-        "            abort 'Failed to clean up Arke. Uninstallation has been stopped.'",
-        "        }",
-        "    }",
-        "}"
-    ],
-    "checkver": "github",
+    "checkver": {
+        "url": "https://github.com/Koimsurai/Arke/releases.atom",
+        "regex": "releases/tag/v([\\d.]+)"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe#/arke.exe"
-            },
-            "arm64": {
-                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe#/arke.exe"
+                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke.exe"
             }
         },
         "hash": {
-            "url": "$url.sha256"
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe.sha256",
+            "regex": "([0-9a-f]{64})\\s+arke-[\\d.]+\\.exe"
         }
     }
 }

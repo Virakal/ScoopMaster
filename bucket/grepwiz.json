@@ -1,16 +1,16 @@
 {
-    "version": "0.3.3",
+    "version": "0.3.4",
     "description": "Search files and streams and preview text replacements.",
     "homepage": "https://batchrouter.github.io/GrepWiz/",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/BatchRouter/GrepWiz/releases/download/v0.3.3/grepwiz-0.3.3-x86_64-pc-windows-msvc.zip",
-            "hash": "b49e71436720045910367f5d0b6a3e14bb3fde1860c949a9c2dcbbbff3b70bef"
+            "url": "https://github.com/BatchRouter/GrepWiz/releases/download/v0.3.4/grepwiz-0.3.4-x86_64-pc-windows-msvc.zip",
+            "hash": "0dc77ea82f2bb9aa7a6359ee4379b363b38614477364a31e4f4453b2a3aba3f0"
         },
         "arm64": {
-            "url": "https://github.com/BatchRouter/GrepWiz/releases/download/v0.3.3/grepwiz-0.3.3-aarch64-pc-windows-msvc.zip",
-            "hash": "fc9bb58f2c275b8c4ee3f2ecaa11353e894478cfff60d9097fcb6fd6b78bc098"
+            "url": "https://github.com/BatchRouter/GrepWiz/releases/download/v0.3.4/grepwiz-0.3.4-aarch64-pc-windows-msvc.zip",
+            "hash": "531495e9060c5cc5183dbd0138049549397efa1380fe6eb043695ba46ce494b7"
         }
     },
     "bin": [
