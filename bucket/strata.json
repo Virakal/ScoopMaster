@@ -1,34 +1,70 @@
 {
-    "version": "0.2.47",
-    "description": "Desktop app for chat, code and image input with OpenAI- and Anthropic-compatible localhost APIs.",
+    "version": "0.2.48",
+    "description": "Strata local AI control CLI with signed GPU engine and model management",
     "homepage": "https://github.com/Niko1221/Strata",
     "license": "MIT",
-    "suggest": {
-        "Microsoft Edge WebView2": "extras/webview2"
-    },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Niko1221/Strata/releases/download/v0.2.47/Strata-0.2.47-windows-x64-setup.exe#/dl.7z",
-            "hash": "891f45936b9385da8c0d18b0ad8a7a1d9bdfe874ebc64cc385fd736949e22d26"
+            "url": "https://github.com/Niko1221/Strata/releases/download/v0.2.48/strata-control-0.1.100-windows-x86_64.zip",
+            "hash": "88fe52816d5f88399b0f6284516d57ca2cbd69f98b9beac4f87d1d81e05424e2"
         }
     },
-    "pre_install": "Remove-Item \"$dir\\`$*\", \"$dir\\Uninst*\" -Recurse -Force -ErrorAction Ignore",
-    "bin": "control\\bin\\strata.cmd",
-    "shortcuts": [
+    "pre_install": [
+        "$wrapper = @'",
+        "@echo off",
+        "setlocal",
+        "set \"STRATA_NO_HANDOVER=1\"",
+        "if /i \"%~1\"==\"update\" goto :check_update_args",
+        "if /i \"%~1\"==\"components\" if /i \"%~2\"==\"update\" goto :check_update_args",
+        "call \"%~dp0strata.cmd\" %*",
+        "exit /b %errorlevel%",
+        ":check_update_args",
+        "set \"_skip_nocontrol=\"",
+        "call :scan_args %*",
+        "if defined _skip_nocontrol (",
+        "    call \"%~dp0strata.cmd\" %*",
+        "    exit /b %errorlevel%",
+        ")",
+        "call \"%~dp0strata.cmd\" %* --no-control",
+        "exit /b %errorlevel%",
+        ":scan_args",
+        "if \"%~1\"==\"\" exit /b 0",
+        "if \"%~1\"==\"-h\" set \"_skip_nocontrol=1\"",
+        "if \"%~1\"==\"--help\" set \"_skip_nocontrol=1\"",
+        "if \"%~1\"==\"--no-control\" set \"_skip_nocontrol=1\"",
+        "shift",
+        "goto :scan_args",
+        "'@",
+        "$targetPath = Join-Path $dir 'bin\\strata-scoop.cmd'",
+        "if (-not (Test-Path -LiteralPath (Join-Path $dir 'bin\\strata.cmd') -PathType Leaf)) {",
+        "    throw 'Missing upstream bin\\strata.cmd in extracted Strata Control archive'",
+        "}",
+        "Set-Content -LiteralPath $targetPath -Value $wrapper -Encoding Ascii"
+    ],
+    "bin": [
         [
-            "strata-desktop.exe",
-            "Strata"
+            "bin\\strata-scoop.cmd",
+            "strata"
         ]
     ],
-    "checkver": "github",
+    "checkver": {
+        "url": "https://api.github.com/repos/Niko1221/Strata/releases/latest",
+        "jsonpath": "$.assets[?(@.name =~ /^strata-control-[0-9]+\\.[0-9]+\\.[0-9]+(?:-.+)?-windows-x86_64\\.zip$/)].browser_download_url",
+        "regex": "download/v(?<version>[0-9]+\\.[0-9]+\\.[0-9]+)/strata-control-(?<control>[0-9]+(?:\\.[0-9]+){1,3})-windows-x86_64\\.zip"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Niko1221/Strata/releases/download/v$version/Strata-$version-windows-x64-setup.exe#/dl.7z"
+                "url": "https://github.com/Niko1221/Strata/releases/download/v$version/strata-control-$matchControl-windows-x86_64.zip",
+                "hash": {
+                    "url": "https://github.com/Niko1221/Strata/releases/download/v$version/SHA256SUMS.txt"
+                }
             }
-        },
-        "hash": {
-            "url": "$baseurl/SHA256SUMS.txt"
         }
-    }
+    },
+    "notes": [
+        "Scoop manages the Strata Control CLI lifecycle; Control self-handover and Control updates in `strata update` are disabled under Scoop.",
+        "Run `strata update --check` or `strata update` to inspect or install signed hardware-specific inference engines into %LOCALAPPDATA%\\Strata\\components.",
+        "Models, run configs, and user settings remain persistent in %LOCALAPPDATA%\\Strata and %APPDATA%\\Strata across Scoop upgrades, resets, and uninstalls."
+    ]
 }

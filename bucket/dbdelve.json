@@ -1,8 +1,8 @@
 {
     "version": "0.10.0",
-    "description": "Fast and lightweight DB Client made in Rust and GPUI.",
-    "homepage": "https://dbdelve.github.io",
-    "license": "GPL-3.0",
+    "description": "Fast, native, multi-engine database client",
+    "homepage": "https://github.com/ShayanAbbas1/dbdelve",
+    "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
             "url": "https://github.com/ShayanAbbas1/dbdelve/releases/download/v0.10.0/dbdelve-0.10.0-windows-x86_64.zip",
@@ -17,9 +17,7 @@
             "DBDelve"
         ]
     ],
-    "checkver": {
-        "github": "https://github.com/ShayanAbbas1/dbdelve"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
