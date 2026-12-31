@@ -1,10 +1,10 @@
 {
-    "version": "2.84.2",
+    "version": "2.84.3",
     "description": "AI-native knowledge base & Evernote/Obsidian alternative with instant sync & native MCP",
     "homepage": "https://github.com/tianma-if/edgeever",
     "license": "AGPL-3.0",
-    "url": "https://github.com/tianma-if/edgeever/releases/download/v2.84.2/EdgeEver-2.84.2-windows-x64.exe",
-    "hash": "5da4ce6ccb4f4af535575218efce345b89c88fd883b22d8c171e06b7d4f99226",
+    "url": "https://github.com/tianma-if/edgeever/releases/download/v2.84.3/EdgeEver-2.84.3-windows-x64.exe",
+    "hash": "855ae3d92a62d1156b360776d09ac7d310ae6f813f62ef358a3686e36f467f9e",
     "pre_install": [
         "$setup = (Get-Item \"$dir\\EdgeEver-*.exe\").FullName",
         "Expand-7zipArchive -Path $setup -DestinationPath \"$dir\" -Removal",

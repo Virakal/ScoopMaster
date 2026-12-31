@@ -1,41 +1,42 @@
 {
-    "version": "0.15.2",
-    "description": "A file explorer for Windows that never freezes",
-    "homepage": "https://github.com/Koimsurai/Arke",
-    "license": "AGPL-3.0-only",
+  "version": "0.15.2",
+  "description": "A fast, beautiful file explorer for Windows that never makes you wait. Built with Rust and GPUI.",
+  "homepage": "https://github.com/Koimsurai/Arke",
+  "license": "AGPL-3.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.2/arke-0.15.2.exe#/arke.exe",
+      "hash": "76e37c4e9deba407470cc51fe8dad23609e622340f9c1f2379cfb150fdb2aa03"
+    },
+    "arm64": {
+      "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.2/arke-0.15.2-arm64.exe#/arke.exe",
+      "hash": "577bd34571bd21c3ddc859735e8c3a189f9e92cfbe694412ec66d9d012580a91"
+    }
+  },
+  "bin": "arke.exe",
+  "shortcuts": [
+    [
+      "arke.exe",
+      "Arke"
+    ]
+  ],
+  "checkver": {
+    "github": "https://github.com/Koimsurai/Arke"
+  },
+  "autoupdate": {
     "architecture": {
-        "64bit": {
-            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.2/arke-0.15.2.exe#/arke.exe",
-            "hash": "76e37c4e9deba407470cc51fe8dad23609e622340f9c1f2379cfb150fdb2aa03"
-        },
-        "arm64": {
-            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.2/arke-0.15.2-arm64.exe#/arke.exe",
-            "hash": "577bd34571bd21c3ddc859735e8c3a189f9e92cfbe694412ec66d9d012580a91"
+      "64bit": {
+        "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe#/arke.exe",
+        "hash": {
+          "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe.sha256"
         }
-    },
-    "bin": "arke.exe",
-    "shortcuts": [
-        [
-            "arke.exe",
-            "Arke"
-        ]
-    ],
-    "checkver": "github",
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe#/arke.exe",
-                "hash": {
-                    "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe.sha256"
-                }
-            },
-            "arm64": {
-                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe#/arke.exe",
-                "hash": {
-                    "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe.sha256"
-                }
-            }
+      },
+      "arm64": {
+        "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe#/arke.exe",
+        "hash": {
+          "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe.sha256"
         }
-    },
-    "notes": "Installing the optional live-search service (Settings > Search) asks for administrator approval."
+      }
+    }
+  }
 }
