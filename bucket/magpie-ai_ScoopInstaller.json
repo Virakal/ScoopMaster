@@ -1,48 +1,48 @@
 {
-    "version": "0.1.8045",
-    "description": "Unified model, provider, and gateway manager for AI coding agents.",
-    "homepage": "https://usemagpie.ai",
-    "license": "MIT",
-    "notes": "This manifest tracks the stable releases of Magpie. For the latest releases, use 'versions/magpie-ai-latest'",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.8045/magpie-windows-amd64.exe#/magpie.exe",
-            "hash": "dc5c60cc9d527579ff07bedf7f0ae5c22e0f8e93325996e8e1c0b84e8dacd9a0"
-        },
-        "arm64": {
-            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.8045/magpie-windows-arm64.exe#/magpie.exe",
-            "hash": "ff2f7cd365fa8f365f99b4ce7fa02adadc24e691a0c2ae91c1d7736a66856af2"
-        }
+  "version": "0.1.8045",
+  "description": "Unified model, provider, and gateway manager for AI coding agents.",
+  "homepage": "https://usemagpie.ai",
+  "license": "MIT",
+  "notes": "This manifest tracks the stable releases of Magpie. For the latest releases, use 'versions/magpie-ai-latest'",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.8045/magpie-windows-amd64.exe#/magpie.exe",
+      "hash": "dc5c60cc9d527579ff07bedf7f0ae5c22e0f8e93325996e8e1c0b84e8dacd9a0"
     },
-    "pre_install": [
-        "if (-not (Test-Path -LiteralPath \"$persist_dir\\data\\settings.json\" -PathType Leaf)) {",
-        "    ensure \"$dir\\data\" | Out-Null",
-        "    @{ noAutoUpdate = $true; noUpdatePill = $true; noAutoDownload = $true; updateChannel = 'stable' } | ConvertTo-Json | Set-Content -LiteralPath \"$dir\\data\\settings.json\" -Force -Encoding ASCII",
-        "}"
-    ],
-    "bin": "magpie.exe",
-    "shortcuts": [
-        [
-            "magpie.exe",
-            "Magpie AI"
-        ]
-    ],
-    "persist": "data",
-    "checkver": {
-        "url": "https://usemagpie.ai/api/latest?channel=stable",
-        "jsonpath": "$.version"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/yetone/magpie-releases/releases/download/v$version/magpie-windows-amd64.exe#/magpie.exe"
-            },
-            "arm64": {
-                "url": "https://github.com/yetone/magpie-releases/releases/download/v$version/magpie-windows-arm64.exe#/magpie.exe"
-            }
-        },
-        "hash": {
-            "url": "$baseurl/SHA256SUMS"
-        }
+    "arm64": {
+      "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.8045/magpie-windows-arm64.exe#/magpie.exe",
+      "hash": "ff2f7cd365fa8f365f99b4ce7fa02adadc24e691a0c2ae91c1d7736a66856af2"
     }
+  },
+  "pre_install": [
+    "if (-not (Test-Path -LiteralPath \"$persist_dir\\data\\settings.json\" -PathType Leaf)) {",
+    "    ensure \"$dir\\data\" | Out-Null",
+    "    @{ noAutoUpdate = $true; noUpdatePill = $true; noAutoDownload = $true; updateChannel = 'stable' } | ConvertTo-Json | Set-Content -LiteralPath \"$dir\\data\\settings.json\" -Force -Encoding ASCII",
+    "}"
+  ],
+  "bin": "magpie.exe",
+  "shortcuts": [
+    [
+      "magpie.exe",
+      "Magpie AI"
+    ]
+  ],
+  "persist": "data",
+  "checkver": {
+    "url": "https://usemagpie.ai/api/latest?channel=stable",
+    "jsonpath": "$.version"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/yetone/magpie-releases/releases/download/v$version/magpie-windows-amd64.exe#/magpie.exe"
+      },
+      "arm64": {
+        "url": "https://github.com/yetone/magpie-releases/releases/download/v$version/magpie-windows-arm64.exe#/magpie.exe"
+      }
+    },
+    "hash": {
+      "url": "$baseurl/SHA256SUMS"
+    }
+  }
 }

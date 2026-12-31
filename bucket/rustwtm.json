@@ -1,39 +1,39 @@
 {
-    "version": "0.47.0",
-    "description": "Windows task manager and resource governor written in Rust. Monitor processes, manage resource usage, and keep your PC responsive.",
-    "homepage": "https://rustwtm.com",
-    "license": "MIT",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/RustWTM/RustWTM/releases/download/v0.47.0/rustwtm-x86_64-pc-windows-msvc.zip",
-            "hash": "ec83d686d5c63152b3aa81510f6a1aae16399b27abee177f6291c540d60d5d01"
-        },
-        "arm64": {
-            "url": "https://github.com/RustWTM/RustWTM/releases/download/v0.47.0/rustwtm-aarch64-pc-windows-msvc.zip",
-            "hash": "25854d2bf2e026c6533c88c8cf58c3c3cf3a706a5d563184ca64d4ee9652fbc5"
-        }
+  "version": "0.47.0",
+  "description": "Windows task manager and resource governor written in Rust. Monitor processes, manage resource usage, and keep your PC responsive.",
+  "homepage": "https://rustwtm.com",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/RustWTM/RustWTM/releases/download/v0.47.0/rustwtm-x86_64-pc-windows-msvc.zip",
+      "hash": "ec83d686d5c63152b3aa81510f6a1aae16399b27abee177f6291c540d60d5d01"
     },
-    "bin": "wtm.exe",
-    "shortcuts": [
-        [
-            "rustwtm.exe",
-            "RustWTM"
-        ]
-    ],
-    "checkver": {
-        "github": "https://github.com/RustWTM/RustWTM"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/RustWTM/RustWTM/releases/download/v$version/rustwtm-x86_64-pc-windows-msvc.zip"
-            },
-            "arm64": {
-                "url": "https://github.com/RustWTM/RustWTM/releases/download/v$version/rustwtm-aarch64-pc-windows-msvc.zip"
-            }
-        },
-        "hash": {
-            "url": "$url.sha256"
-        }
+    "arm64": {
+      "url": "https://github.com/RustWTM/RustWTM/releases/download/v0.47.0/rustwtm-aarch64-pc-windows-msvc.zip",
+      "hash": "25854d2bf2e026c6533c88c8cf58c3c3cf3a706a5d563184ca64d4ee9652fbc5"
     }
+  },
+  "bin": "wtm.exe",
+  "shortcuts": [
+    [
+      "rustwtm.exe",
+      "RustWTM"
+    ]
+  ],
+  "checkver": {
+    "github": "https://github.com/RustWTM/RustWTM"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/RustWTM/RustWTM/releases/download/v$version/rustwtm-x86_64-pc-windows-msvc.zip"
+      },
+      "arm64": {
+        "url": "https://github.com/RustWTM/RustWTM/releases/download/v$version/rustwtm-aarch64-pc-windows-msvc.zip"
+      }
+    },
+    "hash": {
+      "url": "$url.sha256"
+    }
+  }
 }
