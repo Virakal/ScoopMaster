@@ -1,12 +1,10 @@
 {
-    "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
     "version": "2026.1202.61647",
-    "description": "Sunshine, a self-hosted game-stream host for Moonlight, now features an HDR-friendly fork that integrates virtual displays and control panels",
+    "description": "A Sunshine fork for low-latency game and desktop streaming to Moonlight clients.",
     "homepage": "https://github.com/AlkaidLab/foundation-sunshine",
-    "license": "GPL-3.0-or-later",
+    "license": "GPL-3.0-only",
     "notes": [
-        "Run '$dir\\install_portable.bat' as administrator once after installing to set up the VDD driver, firewall rules and ViGEmBus.",
-        "Run '$dir\\uninstall_portable.bat' as administrator before 'scoop uninstall' to remove them.",
+        "Check the '$dir\\scripts' folder to set up optional drivers, the service and firewall rules as administrator.",
         "Sunshine can be configured at https://localhost:47990/ by default."
     ],
     "architecture": {
@@ -16,17 +14,13 @@
         }
     },
     "extract_dir": "Sunshine",
-    "persist": "config",
     "shortcuts": [
         [
             "sunshine.exe",
             "Foundation Sunshine"
-        ],
-        [
-            "assets/gui/sunshine-gui.exe",
-            "Foundation Sunshine GUI"
         ]
     ],
+    "persist": "config",
     "checkver": {
         "url": "https://api.github.com/repos/AlkaidLab/foundation-sunshine/releases/latest",
         "jsonpath": "$.assets[?(@.name =~ /Portable-x64[.]zip$/)].browser_download_url",

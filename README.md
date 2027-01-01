@@ -22,9 +22,9 @@ ____
 
 To help users to maintain all the apps updated, this repo provides two services, a bucket with all the apps, and a database for fast app search. The platform surveys internet for known buckets and creates Bucket and database snapshots every 30 minutes. At this time the metrics for the **ScoopMaster** platform in its current snapshot are:
 
-- The database indexes **280664** manifests.
-- The harvester gathers data from **3565** buckets.
-- The Bucket provides last versions for all the **66105** apps.
+- The database indexes **280939** manifests.
+- The harvester gathers data from **3578** buckets.
+- The Bucket provides last versions for all the **66191** apps.
 
 The system uses the platform in two ways:
 </br>

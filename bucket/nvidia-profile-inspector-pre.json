@@ -1,20 +1,34 @@
 {
     "version": "3.0.2.3",
-    "description": "A tool for editing NVIDIA driver profiles and hidden settings.",
+    "description": "A tool for editing NVIDIA driver profiles and hidden settings. Tracks the latest GitHub release, including pre-releases.",
     "homepage": "https://github.com/Orbmu2k/nvidiaProfileInspector",
     "license": {
         "identifier": "MIT",
         "url": "https://github.com/Orbmu2k/nvidiaProfileInspector/blob/master/LICENSE"
     },
+    "notes": "Settings live in Scoop's persist folder when it's opened from the Start menu. Update with 'scoop update nvidia-profile-inspector-pre', as its own update check is turned off.",
     "url": "https://github.com/Orbmu2k/nvidiaProfileInspector/releases/download/v3.0.2.3/nvidiaProfileInspector.zip",
     "hash": "e2d12f0956377efd0021bf5b1f63e5b05ecd6732a311274db679dbe598ad4e61",
+    "pre_install": [
+        "# A settings.xml next to the program replaces the one in %LOCALAPPDATA%, so start from that one if it exists",
+        "if (!(Test-Path \"$persist_dir\\settings.xml\")) {",
+        "    $settings = \"$env:LOCALAPPDATA\\nvidiaProfileInspector\\settings.xml\"",
+        "    if (Test-Path $settings) {",
+        "        Copy-Item $settings \"$dir\\settings.xml\"",
+        "    } else {",
+        "        Set-Content \"$dir\\settings.xml\" '<UserSettings />' -Encoding Unicode",
+        "    }",
+        "}",
+        "New-Item \"$dir\\DisableUpdateCheck.txt\" -ItemType File -Force | Out-Null"
+    ],
     "bin": "nvidiaProfileInspector.exe",
     "shortcuts": [
         [
             "nvidiaProfileInspector.exe",
-            "nVidia Profile Inspector"
+            "NVIDIA Profile Inspector"
         ]
     ],
+    "persist": "settings.xml",
     "checkver": {
         "url": "https://api.github.com/repos/Orbmu2k/nvidiaProfileInspector/releases",
         "jsonpath": "$[0].tag_name",

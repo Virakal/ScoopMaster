@@ -1,25 +1,23 @@
 {
     "version": "5.54.46",
-    "description": "iCUE unites all of your compatible CORSAIR components and devices, making your PC greater than the sum of its parts",
+    "description": "Control and monitoring software for CORSAIR devices and components.",
     "homepage": "https://www.corsair.com/us/en/icue",
     "license": {
         "identifier": "Proprietary",
         "url": "https://www.corsair.com/us/en/terms-of-use"
     },
-    "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/installer/Install%20iCUE.exe",
-    "hash": "7ecefe7badd2b80d33dce7a82d8abc4caf2404793f17c472b6d06a7cef8145b4",
+    "architecture": {
+        "64bit": {
+            "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/installer/Install%20iCUE.exe",
+            "hash": "7ecefe7badd2b80d33dce7a82d8abc4caf2404793f17c472b6d06a7cef8145b4"
+        }
+    },
     "installer": {
         "script": [
-            "$args = @('--quiet')",
-            "Start-Process \"$dir\\$fname\" -ArgumentList $args -Wait -Verb RunAs | Out-Null",
+            "Start-Process \"$dir\\$fname\" -ArgumentList '--quiet' -Wait -Verb RunAs | Out-Null",
             "Remove-Item \"$dir\\$fname\""
         ]
     },
-    "pre_uninstall": [
-        "# iCUE installs to Program Files, not $dir, so close it from there",
-        "Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -like \"$env:ProgramFiles\\Corsair\\*\" } | Stop-Process -Force -ErrorAction SilentlyContinue",
-        "Stop-Process -Name CueLLAccessService -Force -ErrorAction SilentlyContinue"
-    ],
     "uninstaller": {
         "script": [
             "# Scoop update: the new installer upgrades iCUE in place, so only remove it on scoop uninstall",
@@ -36,11 +34,20 @@
             "}"
         ]
     },
+    "pre_uninstall": [
+        "# iCUE installs to Program Files, not $dir, so close it from there",
+        "Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -like \"$env:ProgramFiles\\Corsair\\*\" } | Stop-Process -Force -ErrorAction SilentlyContinue",
+        "Stop-Process -Name CueLLAccessService -Force -ErrorAction SilentlyContinue"
+    ],
     "checkver": {
         "url": "https://www.corsair.com/us/en/explorer/release-notes/icue/",
-        "re": "iCUE (?<version>[\\d\\.]+)"
+        "regex": "iCUE (?<version>[\\d\\.]+)"
     },
     "autoupdate": {
-        "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/installer/Install%20iCUE.exe"
+        "architecture": {
+            "64bit": {
+                "url": "https://www3.corsair.com/software/CUE_V5/public/modules/windows/installer/Install%20iCUE.exe"
+            }
+        }
     }
 }

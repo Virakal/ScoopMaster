@@ -1,5 +1,5 @@
 {
-    "version": "2026.12.31.193234",
+    "version": "2027.01.01.120913",
     "notes": "comfyui manager第一次启动时会自动安装所需的python依赖",
     "description": "ComfyUI-Manager is an extension designed to enhance the usability of ComfyUI. It offers management functions to install, remove, disable, and enable various custom nodes of ComfyUI. Furthermore, this extension provides a hub feature and convenience functions to access a wide range of information within ComfyUI.",
     "homepage": "https://github.com/Comfy-Org/ComfyUI-Manager/",
@@ -7,7 +7,7 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/Comfy-Org/ComfyUI-Manager/archive/refs/heads/main.zip",
-            "hash": "02d1f83391ed348a30032d0451c63bc7296f84b441b8b8427129d2c856def65a"
+            "hash": "7aaece2c21c11d49777cb090cec74686fca48ab5d95040d0d94c046b288ba9db"
         }
     },
     "depends": "ChuckieChen945_Tangyuan/comfyui",

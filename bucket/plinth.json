@@ -1,15 +1,29 @@
 {
     "version": "0.1.6",
-    "description": "Local-first Markdown writing app",
-    "homepage": "https://plinthwrite.vercel.app",
-    "license": "Apache-2.0",
+    "description": "本地优先的 Markdown 写作应用 — 纯 Rust 构建、无 WebView，实时所见即所得与源码模式",
+    "homepage": "https://plinthwrite.com",
+    "license": "GPL-3.0-or-later",
+    "notes": [
+        "便携版把配置、状态与缓存保存在安装目录的 data 文件夹中（Scoop 通过 persist 保留），升级不会丢失",
+        "应用内置更新会下载并运行安装程序，请用 scoop update plinth 升级"
+    ],
     "architecture": {
         "64bit": {
             "url": "https://github.com/DEEIX-AI/plinth/releases/download/v0.1.6/Plinth-0.1.6-windows-x64-portable.zip",
             "hash": "56ec581b71e7c21c079705bd98ce5c78c9956578d77e1dc8283ec07af3740b95"
+        },
+        "arm64": {
+            "url": "https://github.com/DEEIX-AI/plinth/releases/download/v0.1.6/Plinth-0.1.6-windows-arm64-portable.zip",
+            "hash": "10abccb655616f9b0bdb375ffdedf559820ffc79cbe48090d3bb5b5acc71ca94"
         }
     },
-    "bin": "plinth.exe",
+    "bin": [
+        [
+            "plinth.exe",
+            "plinth",
+            "--launcher"
+        ]
+    ],
     "shortcuts": [
         [
             "plinth.exe",
@@ -17,7 +31,6 @@
         ]
     ],
     "persist": "data",
-    "pre_install": "if (!(Test-Path \"$dir\\data\")) { New-Item -ItemType Directory -Path \"$dir\\data\" | Out-Null }",
     "checkver": {
         "github": "https://github.com/DEEIX-AI/plinth"
     },
@@ -25,11 +38,13 @@
         "architecture": {
             "64bit": {
                 "url": "https://github.com/DEEIX-AI/plinth/releases/download/v$version/Plinth-$version-windows-x64-portable.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/DEEIX-AI/plinth/releases/download/v$version/Plinth-$version-windows-arm64-portable.zip"
             }
         },
         "hash": {
-            "url": "$baseurl/SHA256SUMS",
-            "find": "$basename"
+            "url": "$baseurl/SHA256SUMS"
         }
     }
 }

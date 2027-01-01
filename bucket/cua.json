@@ -1,38 +1,33 @@
 {
-    "version": "0.36.33",
-    "description": "Computer-use SDK and CLI for local sandboxes and VMs",
-    "homepage": "https://cua.ai",
+    "version": "0.36.35",
+    "description": "Scale computer-use 2.0 with open-source drivers, cross-OS fleets, and benchmarks for training, evaluation, and data generation.",
+    "homepage": "https://github.com/trycua/cua",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/trycua/cua/releases/download/cua-sdk-v0.36.33/cua-cli-0.36.33-windows-x64.zip",
-            "hash": "0c9d415d7f3b79098ce673f2c1266b5ca26244ccce8dcccddda24aef378e357e"
+            "url": "https://github.com/trycua/cua/releases/download/cua-sdk-v0.36.35/cua-cli-0.36.35-windows-x64.zip",
+            "hash": "bb91d9679838c1ec8c2661c392a7c27c8d45c7b4b9e389e3049d7a1603130d8b",
+            "bin": "cua.exe"
         },
         "arm64": {
-            "url": "https://github.com/trycua/cua/releases/download/cua-sdk-v0.36.33/cua-cli-0.36.33-windows-arm64.zip",
-            "hash": "01085fe72063709b6d576f0f7bad619189737223e417bc9db1c9850f2490fb9d"
+            "url": "https://github.com/trycua/cua/releases/download/cua-sdk-v0.36.35/cua-cli-0.36.35-windows-arm64.zip",
+            "hash": "763030742ebd7b07fb4078b59e6a82461e5f2c04f3daccc8618da2135bcfaf1b",
+            "bin": "cua.exe"
         }
     },
-    "bin": "cua.exe",
+    "notes": "Official irm|iex installer copies cua.exe/cua-netgw.exe to %LOCALAPPDATA%\\Programs\\cua\\bin and adds it to user PATH; config/telemetry live under ~/.cua. Scoop uses the same cua-cli zip with a shim instead of editing PATH.",
     "checkver": {
-        "url": "https://github.com/trycua/cua/releases/download/cua-install-latest/release-artifacts.json",
-        "jsonpath": "$.versions.cli"
+        "github": "https://api.github.com/repos/trycua/cua/releases?per_page=100",
+        "jsonpath": "$[?(@.prerelease == false)].tag_name",
+        "regex": "\"cua-sdk-v([\\d.]+)\""
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/trycua/cua/releases/download/cua-sdk-v$version/cua-cli-$version-windows-x64.zip",
-                "hash": {
-                    "url": "https://github.com/trycua/cua/releases/download/cua-sdk-v$version/checksums.txt",
-                    "regex": "$sha256\\s+$basename"
-                }
+                "url": "https://github.com/trycua/cua/releases/download/cua-sdk-v$version/cua-cli-$version-windows-x64.zip"
             },
             "arm64": {
-                "url": "https://github.com/trycua/cua/releases/download/cua-sdk-v$version/cua-cli-$version-windows-arm64.zip",
-                "hash": {
-                    "url": "https://github.com/trycua/cua/releases/download/cua-sdk-v$version/checksums.txt",
-                    "regex": "$sha256\\s+$basename"
-                }
+                "url": "https://github.com/trycua/cua/releases/download/cua-sdk-v$version/cua-cli-$version-windows-arm64.zip"
             }
         }
     }
