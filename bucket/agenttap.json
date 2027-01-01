@@ -1,28 +1,28 @@
 {
-    "version": "0.14.0",
-    "description": "Offline MCP config scanner and inline runtime security proxy",
-    "homepage": "https://github.com/h4-labs/agenttap",
-    "license": "Apache-2.0",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/h4-labs/agenttap/releases/download/v0.14.0/agenttap_v0.14.0_windows_amd64.exe#/agenttap.exe",
-            "hash": "675ed0a0d9537089945ca97a1d99def2ec7e0653db7c6af53096dd955f46141a"
-        },
-        "arm64": {
-            "url": "https://github.com/h4-labs/agenttap/releases/download/v0.14.0/agenttap_v0.14.0_windows_arm64.exe#/agenttap.exe",
-            "hash": "87c89c53ff8d65c44efcadf72b5638e9364185d48672501b12f1a33fd0fa48ec"
-        }
+  "version": "0.17.0",
+  "description": "Offline MCP config scanner and inline runtime security proxy",
+  "homepage": "https://github.com/h4-labs/agenttap",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/h4-labs/agenttap/releases/download/v0.17.0/agenttap_v0.17.0_windows_amd64.exe#/agenttap.exe",
+      "hash": "98ec5d1202b94d19bfa383d53be7b55c3a7b5da18d22313e597298b3b6b5fdbb"
     },
-    "bin": "agenttap.exe",
-    "checkver": "github",
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/h4-labs/agenttap/releases/download/v$version/agenttap_v$version_windows_amd64.exe#/agenttap.exe"
-            },
-            "arm64": {
-                "url": "https://github.com/h4-labs/agenttap/releases/download/v$version/agenttap_v$version_windows_arm64.exe#/agenttap.exe"
-            }
-        }
+    "arm64": {
+      "url": "https://github.com/h4-labs/agenttap/releases/download/v0.17.0/agenttap_v0.17.0_windows_arm64.exe#/agenttap.exe",
+      "hash": "7d75c7e5de46af578703e41e872fdd0429dfddf941d04819cbb5bc572c273cc4"
     }
+  },
+  "bin": "agenttap.exe",
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/h4-labs/agenttap/releases/download/v$version/agenttap_v$version_windows_amd64.exe#/agenttap.exe"
+      },
+      "arm64": {
+        "url": "https://github.com/h4-labs/agenttap/releases/download/v$version/agenttap_v$version_windows_arm64.exe#/agenttap.exe"
+      }
+    }
+  }
 }

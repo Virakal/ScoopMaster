@@ -1,30 +1,30 @@
 {
-    "version": "0.2.35",
-    "description": "Native desktop workbench for the pi coding agent",
-    "homepage": "https://github.com/imrj05/orbit",
-    "license": "Apache-2.0",
+  "version": "0.2.35",
+  "description": "Native desktop workbench for the pi coding agent",
+  "homepage": "https://github.com/imrj05/orbit",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/imrj05/orbit/releases/download/v0.2.35/orbit-pi-0.2.35-x86_64-pc-windows-msvc.zip",
+      "hash": "33bb94f2ae220352f779bcea4522ab22fcaeb8dd1536f46743d1ae4105963afd"
+    }
+  },
+  "bin": "orbit-pi.exe",
+  "shortcuts": [
+    [
+      "orbit-pi.exe",
+      "Orbit Pi"
+    ]
+  ],
+  "checkver": {
+    "github": "https://github.com/imrj05/orbit"
+  },
+  "autoupdate": {
     "architecture": {
-        "64bit": {
-            "url": "https://github.com/imrj05/orbit/releases/download/v0.2.35/orbit-pi-0.2.35-x86_64-pc-windows-msvc.zip",
-            "hash": "33bb94f2ae220352f779bcea4522ab22fcaeb8dd1536f46743d1ae4105963afd"
-        }
-    },
-    "bin": "orbit-pi.exe",
-    "shortcuts": [
-        [
-            "orbit-pi.exe",
-            "Orbit Pi"
-        ]
-    ],
-    "checkver": {
-        "github": "https://github.com/imrj05/orbit"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/imrj05/orbit/releases/download/v$version/orbit-pi-$version-x86_64-pc-windows-msvc.zip"
-            }
-        }
-    },
-    "notes": "App stores user data at ~/.pi/agent/ (outside Scoop scope); sessions persist there automatically."
+      "64bit": {
+        "url": "https://github.com/imrj05/orbit/releases/download/v$version/orbit-pi-$version-x86_64-pc-windows-msvc.zip"
+      }
+    }
+  },
+  "notes": "App stores user data at ~/.pi/agent/ (outside Scoop scope); sessions persist there automatically."
 }

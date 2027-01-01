@@ -1,24 +1,29 @@
 {
     "version": "1.3.6",
-    "description": "轻量可定制的 Windows 桌面与任务栏硬件监控：CPU/GPU/内存/网络监测、FPS 计数、插件支持与内存优化",
-    "homepage": "https://github.com/Diorser/LiteMonitor",
-    "license": "Freeware",
+    "description": "Lightweight, customizable hardware monitor for Windows desktop and taskbar (CPU, GPU, RAM, disk, network, FPS and plugins)",
+    "homepage": "https://litemonitor.cn",
+    "license": "MIT",
     "notes": [
-        "LiteMonitor 是一款轻量级、高度可定制的 Windows 桌面和任务栏硬件性能监控工具",
-        "用户数据存储在安装目录内：",
-        "  - settings.json : 应用配置（监控项、主题、语言等）",
-        "  - TrafficHistory.json : 网络流量历史记录",
-        "  - resources/plugins/ : 用户插件",
-        "  - resources/themes/ : 用户主题",
-        "这些文件和目录会被 Scoop persist 自动管理"
+        "Requires .NET Desktop Runtime 8.0 (x64).",
+        "Run as Administrator to read hardware sensors; LiteMonitor will prompt to install the PawnIO driver if needed."
     ],
+    "suggest": {
+        ".NET 8 Desktop Runtime": "extras/windowsdesktop-runtime-lts"
+    },
     "architecture": {
         "64bit": {
             "url": "https://github.com/Diorser/LiteMonitor/releases/download/v1.3.6/LiteMonitor_v1.3.6-win-x64.zip",
-            "hash": "966c60e0e327d995f8f6edf59c630331a24fdc7aeb4c5765ab539cbf6a6471d7",
-            "extract_dir": "LiteMonitor_v1.3.6-win-x64"
+            "hash": "966c60e0e327d995f8f6edf59c630331a24fdc7aeb4c5765ab539cbf6a6471d7"
         }
     },
+    "extract_dir": "LiteMonitor_v1.3.6-win-x64",
+    "pre_install": [
+        "foreach ($f in @('settings.json', 'TrafficHistory.json', 'HardwareHistory.json')) {",
+        "    if (!(Test-Path \"$persist_dir\\$f\") -and !(Test-Path \"$dir\\$f\")) {",
+        "        Set-Content -Path \"$dir\\$f\" -Value '{}' -Encoding UTF8",
+        "    }",
+        "}"
+    ],
     "bin": "LiteMonitor.exe",
     "shortcuts": [
         [
@@ -29,8 +34,16 @@
     "persist": [
         "settings.json",
         "TrafficHistory.json",
-        "resources\\plugins",
-        "resources\\themes"
+        "HardwareHistory.json"
+    ],
+    "pre_uninstall": [
+        "foreach ($f in @('settings.json', 'TrafficHistory.json', 'HardwareHistory.json')) {",
+        "    $src = \"$dir\\$f\"; $dst = \"$persist_dir\\$f\"",
+        "    if ((Test-Path $src) -and ((Get-Item $src).LinkType -ne 'HardLink')) {",
+        "        New-Item -ItemType Directory -Force -Path $persist_dir | Out-Null",
+        "        Copy-Item $src $dst -Force",
+        "    }",
+        "}"
     ],
     "checkver": {
         "github": "https://github.com/Diorser/LiteMonitor"
@@ -38,9 +51,9 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Diorser/LiteMonitor/releases/download/v$version/LiteMonitor_v$version-win-x64.zip",
-                "extract_dir": "LiteMonitor_v$version-win-x64"
+                "url": "https://github.com/Diorser/LiteMonitor/releases/download/v$version/LiteMonitor_v$version-win-x64.zip"
             }
-        }
+        },
+        "extract_dir": "LiteMonitor_v$version-win-x64"
     }
 }

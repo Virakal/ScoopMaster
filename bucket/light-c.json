@@ -1,14 +1,17 @@
 {
     "version": "2.20.3",
-    "description": "A free, minimalist, lightweight and high-performance C-drive cleanup tool.",
+    "description": "轻量、高性能的 Windows 磁盘清理工具，支持残留与缓存扫描、大文件分析、系统瘦身和 AI 模型空间管理",
     "homepage": "https://github.com/Chunyu33/light-c",
     "license": {
         "identifier": "LicenseRef-LightC-Source-Available-1.0",
         "url": "https://github.com/Chunyu33/light-c/blob/main/LICENSE"
     },
     "notes": [
-        "Portable mode stores settings, data and the WebView2 profile next to the executable; they are kept in '$persist_dir'.",
-        "The portable build does not install updates itself; use 'scoop update light-c' to update."
+        "主程序为 LightC.exe，已注册为命令 light-c 并创建开始菜单快捷方式",
+        "便携版的配置、本地数据和 WebView 数据分别写入程序旁的 config、data、webview，本包将这三个目录持久化到 Scoop persist",
+        "便携版不会在应用内自动安装更新，请使用 scoop update light-c，不要手动覆盖 Scoop 管理的主程序",
+        "桌面界面需要 Microsoft Edge WebView2 Runtime；本便携包不包含离线的 WebView2 安装器",
+        "源码可用但非开源，LightC Source Available License v1.0 限制再分发与商业使用，详见上游 LICENSE"
     ],
     "architecture": {
         "64bit": {
@@ -16,6 +19,12 @@
             "hash": "fdb3556c801147fa7b75cc38cf3a3a5079db7a7d3f594afb92cdb218ad52fe87"
         }
     },
+    "bin": [
+        [
+            "LightC.exe",
+            "light-c"
+        ]
+    ],
     "shortcuts": [
         [
             "LightC.exe",
@@ -31,12 +40,12 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Chunyu33/light-c/releases/download/v$version/LightC_portable_x64_v$version.zip",
-                "hash": {
-                    "url": "https://github.com/Chunyu33/light-c/releases/download/v$version/SHA256SUMS.txt",
-                    "regex": "(?m)^([a-fA-F0-9]{64})\\s+LightC_portable_x64_v$version\\.zip\\s*$"
-                }
+                "url": "https://github.com/Chunyu33/light-c/releases/download/v$version/LightC_portable_x64_v$version.zip"
             }
+        },
+        "hash": {
+            "url": "https://github.com/Chunyu33/light-c/releases/download/v$version/SHA256SUMS.txt",
+            "regex": "([a-fA-F0-9]{64})\\s+LightC_portable_x64_v$version\\.zip"
         }
     }
 }

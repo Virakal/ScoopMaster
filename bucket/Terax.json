@@ -1,30 +1,30 @@
 {
-  "version": "1.0.2",
-  "description": "Lightweight AI terminal emulator (ADE) built in Rust & Tauri & React",
-  "homepage": "https://terax.app/",
-  "license": "Apache-2.0",
-  "architecture": {
-    "64bit": {
-      "url": "https://github.com/crynta/terax-ai/releases/download/v1.0.2/Terax_1.0.2_x64-setup.exe#/dl.7z",
-      "hash": "c04ca7760a3bd6396fce437b15d13171fb870e4d25a956a27033d3ab02b25246"
-    }
-  },
-  "post_install": "Remove-Item \"$dir\\`$PLUGINSDIR\" -Force -Recurse",
-  "bin": "terax.exe",
-  "shortcuts": [
-    [
-      "terax.exe",
-      "Terax"
-    ]
-  ],
-  "checkver": {
-    "github": "https://github.com/crynta/terax-ai"
-  },
-  "autoupdate": {
+    "version": "1.0.2",
+    "description": "Lightweight AI terminal emulator (ADE) built in Rust & Tauri & React",
+    "homepage": "https://terax.app/",
+    "license": "Apache-2.0",
     "architecture": {
-      "64bit": {
-        "url": "https://github.com/crynta/terax-ai/releases/download/v$version/Terax_$version_x64-setup.exe#/dl.7z"
-      }
+        "64bit": {
+            "url": "https://github.com/crynta/terax-ai/releases/download/v1.0.2/Terax_1.0.2_x64-setup.exe#/dl.7z",
+            "hash": "c04ca7760a3bd6396fce437b15d13171fb870e4d25a956a27033d3ab02b25246"
+        }
+    },
+    "post_install": "Remove-Item \"$dir\\`$PLUGINSDIR\" -Force -Recurse",
+    "bin": "terax.exe",
+    "shortcuts": [
+        [
+            "terax.exe",
+            "Terax"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/crynta/terax-ai"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/crynta/terax-ai/releases/download/v$version/Terax_$version_x64-setup.exe#/dl.7z"
+            }
+        }
     }
-  }
 }

@@ -1,15 +1,15 @@
 {
-    "version": "3.47.0",
+    "version": "3.48.0-nightly202701010948",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/kdeps/kdeps/releases/download/v3.47.0/kdeps_Windows_x86_64.zip",
+            "url": "https://github.com/kdeps/kdeps/releases/download/v3.48.0-nightly202701010948/kdeps_Windows_x86_64.zip",
             "bin": [
                 "kdeps.exe"
             ],
-            "hash": "0bab12cbdc1f65d5632e8c754a0ab48cf438bb9a281ebea538d064c84b6277c0"
+            "hash": "6ca4cddac1889f66cdc1ec3d34bdf60d400aa9a1f08c5969680f17b17f0f5b1e"
         }
     },
     "homepage": "https://kdeps.com",
     "license": "Apache-2.0",
-    "description": "Kdeps is a framework for creating dockerized AI Agent APIs"
+    "description": "Open-source runtime for AI workflows and agents in YAML, on your own hardware"
 }
