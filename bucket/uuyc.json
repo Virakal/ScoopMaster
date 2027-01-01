@@ -1,13 +1,13 @@
 {
-    "version": "4.53.0.8416",
+    "version": "4.54.0.8918",
     "description": "网易UU远程，提供低延迟远程连接与云游戏体验。",
     "homepage": "https://uuyc.163.com/",
     "license": {
         "identifier": "Proprietary",
         "url": "https://uuyc.163.com/"
     },
-    "url": "https://api.nrd.nie.163.com/api/v1/release/dl/1?channel=gwqd#/uuyc.exe",
-    "hash": "b0b793768a512d1c4f0dcf5179099834903129494e2553b52ade8350ac69a81d",
+    "url": "https://a56.gdl.netease.com/UURemote_Setup_4.54.0.8918_1231104533_gwqd.exe?key1=1f5866d3fa6ab5063c7d63dd3da5d6a6&key2=6b37a9b7&n=uuyc_4.54.0.exe",
+    "hash": "e8b2248073898f12efe62f8195b5f3c32c02b346cd4e7101e6638dfd3b492db7",
     "installer": {
         "script": [
             "$src = \"$env:LOCALAPPDATA\\GameViewer\"",
@@ -96,12 +96,13 @@
             "$response.Close()",
             "return $location"
         ],
-        "regex": "https://a56\\.gdl\\.netease\\.com/UURemote_Setup_(?<version>[\\d.]+)_(?<build>[^?]+)\\.exe(?<query>\\?.*)"
+        "regex": "(?<url>https://a56\\.gdl\\.netease\\.com/UURemote_Setup_(?<version>[\\d.]+)_[^?]+\\.exe\\?.*)"
     },
     "autoupdate": {
-        "url": "https://api.nrd.nie.163.com/api/v1/release/dl/1?channel=gwqd#/uuyc.exe",
+        "url": "$matchUrl",
         "hash": {
             "mode": "download"
         }
-    }
+    },
+    "note": "This app does not persist user data, as there is no need to do so."
 }

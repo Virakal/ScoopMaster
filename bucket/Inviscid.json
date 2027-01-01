@@ -1,25 +1,25 @@
 {
-  "version": "0.1.5",
-  "description": "A small, fast WYSIWYG Markdown editor built with Rust and GPUI.",
-  "homepage": "https://github.com/KiraKiraAyu/Inviscid",
-  "license": "GPL-3.0",
-  "architecture": {
-    "64bit": {
-      "url": "https://github.com/KiraKiraAyu/Inviscid/releases/download/v0.1.5/inviscid-v0.1.5-windows-x86_64-portable.zip",
-      "hash": "2100e692bb9c2f6e80e72c81dae8747441f7394a5fef8140b33b3cba5f57abac"
-    }
-  },
-  "bin": "inviscid.exe",
-  "checkver": {
-    "url": "https://api.github.com/repos/KiraKiraAyu/Inviscid/releases/latest",
-    "jsonpath": "$.tag_name",
-    "regex": "v([\\d.]+)"
-  },
-  "autoupdate": {
+    "version": "0.1.5",
+    "description": "A small, fast WYSIWYG Markdown editor built with Rust and GPUI.",
+    "homepage": "https://github.com/KiraKiraAyu/Inviscid",
+    "license": "GPL-3.0",
     "architecture": {
-      "64bit": {
-        "url": "https://github.com/KiraKiraAyu/Inviscid/releases/download/v$version/inviscid-v$version-windows-x86_64-portable.zip"
-      }
+        "64bit": {
+            "url": "https://github.com/KiraKiraAyu/Inviscid/releases/download/v0.1.5/inviscid-v0.1.5-windows-x86_64-portable.zip",
+            "hash": "2100e692bb9c2f6e80e72c81dae8747441f7394a5fef8140b33b3cba5f57abac"
+        }
+    },
+    "bin": "inviscid.exe",
+    "checkver": {
+        "url": "https://api.github.com/repos/KiraKiraAyu/Inviscid/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/KiraKiraAyu/Inviscid/releases/download/v$version/inviscid-v$version-windows-x86_64-portable.zip"
+            }
+        }
     }
-  }
 }
