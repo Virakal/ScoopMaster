@@ -1,16 +1,16 @@
 {
-  "version": "0.23.0",
+  "version": "0.23.1",
   "description": "High-performance LLM proxy: one OpenAI-style API over 20+ providers, with multi-tenant keys, full request logging, and usage analytics. Built in Rust.",
   "homepage": "https://octomind.run/product/octohub/",
   "license": "Apache-2.0",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Muvon/octohub/releases/download/0.23.0/octohub-0.23.0-x86_64-pc-windows-msvc.zip",
-      "hash": "3a707d47e0cc8ef7fae47af13e92eb7df7ac4ac48691bcbead2201d8e2c7bf4d"
+      "url": "https://github.com/Muvon/octohub/releases/download/0.23.1/octohub-0.23.1-x86_64-pc-windows-msvc.zip",
+      "hash": "8b8c4ee04fd66a911e9cdb70c60de4c83f9331a141e057e2d4d8c08e6276761a"
     },
     "arm64": {
-      "url": "https://github.com/Muvon/octohub/releases/download/0.23.0/octohub-0.23.0-aarch64-pc-windows-msvc.zip",
-      "hash": "7eeeacf8e743791ec267830eefa8717eb7f251f61a715c281a80d6544d66f2bd"
+      "url": "https://github.com/Muvon/octohub/releases/download/0.23.1/octohub-0.23.1-aarch64-pc-windows-msvc.zip",
+      "hash": "6c6c3f9adbeb98ba70d6e3b0170d051fad483bc4241ff37e5bd2ba1459b62b03"
     }
   },
   "bin": "octohub.exe",

@@ -1,16 +1,16 @@
 {
-    "version": "0.9.1",
+    "version": "0.9.2",
     "description": "Native bulk software uninstaller with a graphical interface and command-line tool.",
     "homepage": "https://github.com/5wi5wi/RBU-Rust-Bulk-Uninstaller",
     "license": "MIT OR Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/5wi5wi/RBU-Rust-Bulk-Uninstaller/releases/download/v0.9.1/rbu-0.9.1-x86_64-pc-windows-msvc.zip",
-            "hash": "c20aeb554b8acf66f47a83d02496b3bc1e804d5b14ea33d21bafe8ec7228bf70"
+            "url": "https://github.com/5wi5wi/RBU-Rust-Bulk-Uninstaller/releases/download/v0.9.2/rbu-0.9.2-x86_64-pc-windows-msvc.zip",
+            "hash": "b25b2c41d20581955cc4b826f7d54bc5efdf6d2aa2e2b5d895530635e204f06f"
         },
         "arm64": {
-            "url": "https://github.com/5wi5wi/RBU-Rust-Bulk-Uninstaller/releases/download/v0.9.1/rbu-0.9.1-aarch64-pc-windows-msvc.zip",
-            "hash": "de3e7c37554e8f052c1eb0c62b2fffde23c3fc178d308490bdf378e62609dd82"
+            "url": "https://github.com/5wi5wi/RBU-Rust-Bulk-Uninstaller/releases/download/v0.9.2/rbu-0.9.2-aarch64-pc-windows-msvc.zip",
+            "hash": "ce0d2b61c8452358f3df1649e63d29092ed63caa9e6f72217b32a59dc3590439"
         }
     },
     "bin": "rbu.exe",

@@ -1,33 +1,33 @@
 {
-  "version": "3.5.0",
-  "description": "IPTV streaming proxy supporting RTP multicast, RTSP, HTTP, EPG and catch-up playback.",
-  "homepage": "https://github.com/qist/tvgate",
-  "license": "MPL-2.0",
-  "architecture": {
-    "64bit": {
-      "url": "https://github.com/qist/tvgate/releases/download/v3.5.0/TVGate-windows-amd64.zip",
-      "hash": "e40b86143f3f11e3bfdbc5ac7731d4bc7fbc69eb203e99665b42e78e20f0c520"
-    }
-  },
-  "pre_install": [
-    "$lines = @('@echo off', '\"%~dp0TVGate-windows-amd64.exe\" -config \"%~dp0data\\config.yaml\" %*')",
-    "Set-Content -Path \"$dir\\tvgate.cmd\" -Value $lines -Encoding ASCII"
-  ],
-  "bin": [
-    [
-      "tvgate.cmd",
-      "tvgate"
-    ]
-  ],
-  "persist": "data",
-  "checkver": {
-    "github": "https://github.com/qist/tvgate"
-  },
-  "autoupdate": {
+    "version": "3.5.0",
+    "description": "IPTV streaming proxy supporting RTP multicast, RTSP, HTTP, EPG and catch-up playback.",
+    "homepage": "https://github.com/qist/tvgate",
+    "license": "MPL-2.0",
     "architecture": {
-      "64bit": {
-        "url": "https://github.com/qist/tvgate/releases/download/v$version/TVGate-windows-amd64.zip"
-      }
+        "64bit": {
+            "url": "https://github.com/qist/tvgate/releases/download/v3.5.0/TVGate-windows-amd64.zip",
+            "hash": "e40b86143f3f11e3bfdbc5ac7731d4bc7fbc69eb203e99665b42e78e20f0c520"
+        }
+    },
+    "pre_install": [
+        "$lines = @('@echo off', '\"%~dp0TVGate-windows-amd64.exe\" -config \"%~dp0data\\config.yaml\" %*')",
+        "Set-Content -Path \"$dir\\tvgate.cmd\" -Value $lines -Encoding ASCII"
+    ],
+    "bin": [
+        [
+            "tvgate.cmd",
+            "tvgate"
+        ]
+    ],
+    "persist": "data",
+    "checkver": {
+        "github": "https://github.com/qist/tvgate"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/qist/tvgate/releases/download/v$version/TVGate-windows-amd64.zip"
+            }
+        }
     }
-  }
 }

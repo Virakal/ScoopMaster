@@ -1,5 +1,5 @@
 {
-    "version": "1.0.9861.27661",
+    "version": "1.0.9863.28326",
     "description": "Firewall and intrusion protection for Windows Servers and PCs - bans password guessers and port scanners automatically.",
     "homepage": "https://coinetic.io",
     "license": {
@@ -11,8 +11,8 @@
         "Installing through Scoop accepts the licence agreement: https://coinetic.io/eula",
         "Coinetic updates itself; uninstalling asks for a confirmation on purpose (tamper protection). Unattended removal: https://coinetic.io/deploy-coinetic"
     ],
-    "url": "https://coinetic.io/download/1.0.9861.27661/CoineticSetup.exe",
-    "hash": "b8a7f4d507b4e2420a824a359b4c8c13745d9d7bc0c96f745044120b1611e918",
+    "url": "https://coinetic.io/download/1.0.9863.28326/CoineticSetup.exe",
+    "hash": "3fa27cbe45ef477f970599061676e74543d12faa66055784e3ea6cae1c349559",
     "pre_install": "if (-not (is_admin)) { abort \"$app requires admin rights to $cmd (it installs a Windows service).\" }",
     "installer": {
         "script": [

@@ -1,0 +1,33 @@
+{
+    "version": "2.0.0",
+    "description": "Windows 11 screen recorder that captures selected apps, displays, and wallpaper.",
+    "homepage": "https://github.com/isetthestandard089/clean-recorder",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/isetthestandard089/clean-recorder/releases/download/v2.0.0/clean-recorder-v2.0.0-windows-x64.zip",
+            "hash": "fccdfd56dfcbb48c0d7bd40f6bbce67a071d4217f6eacd871f3bc9e06eea2afc"
+        }
+    },
+    "shortcuts": [
+        [
+            "clean-recorder.exe",
+            "Clean Recorder"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/isetthestandard089/clean-recorder"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/isetthestandard089/clean-recorder/releases/download/v$version/clean-recorder-v$version-windows-x64.zip",
+                "hash": {
+                    "mode": "json",
+                    "url": "https://api.github.com/repos/isetthestandard089/clean-recorder/releases/tags/v$version",
+                    "jp": "$.assets[?(@.name == 'clean-recorder-v$version-windows-x64.zip')].digest"
+                }
+            }
+        }
+    }
+}

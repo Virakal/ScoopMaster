@@ -1,0 +1,59 @@
+{
+    "homepage": "https://github.com/DEVIROYrus/gatefold-foobar2000",
+    "description": "Gatefold is a modern user interface for foobar2000 2.x x64.",
+    "version": "2.9.1",
+    "license": {
+        "identifier": "Freeware",
+        "url": "https://github.com/DEVIROYrus/gatefold-foobar2000/blob/main/EULA.md"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/DEVIROYrus/gatefold-foobar2000/releases/download/v2.9.1/foo_gatefold-2.9.1.fb2k-component#/dl.zip",
+            "hash": "68f92afd1c3dc33ed253c01de1e42c170a88c436a745c95b0a2b794b5c25aca6"
+        }
+    },
+    "depends": "extras/foobar2000",
+    "suggest": {
+        "WebView2 Runtime": "extras/webview2"
+    },
+    "pre_install": [
+        "if (Get-Process foobar2000 -ErrorAction SilentlyContinue) {",
+        "    throw 'Close foobar2000 before installing or updating Gatefold.'",
+        "}",
+        "Move-Item -LiteralPath \"$dir\\x64\\foo_gatefold.dll\" -Destination \"$dir\\foo_gatefold.dll\""
+    ],
+    "installer": {
+        "script": [
+            "$components = Join-Path (appdir foobar2000 $global) 'current\\profile\\user-components-x64'",
+            "$component = Join-Path $components 'foo_gatefold'",
+            "if (Test-Path -LiteralPath $component) { throw \"A Gatefold component already exists at $component. Remove it through foobar2000 before installing this package.\" }",
+            "New-Item -ItemType Directory -Path $components -Force | Out-Null",
+            "New-Item -ItemType Junction -Path $component -Target $dir | Out-Null"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$foobar = Join-Path (appdir foobar2000 $global) 'current'",
+            "if (Get-Process foobar2000 -ErrorAction SilentlyContinue) {",
+            "    throw 'Close foobar2000 before updating or uninstalling Gatefold.'",
+            "}",
+            "$component = Join-Path $foobar 'profile\\user-components-x64\\foo_gatefold'",
+            "$link = Get-Item -LiteralPath $component -Force -ErrorAction SilentlyContinue",
+            "if ($link -and $link.LinkType -eq 'Junction' -and $link.Target -eq $dir) {",
+            "    Remove-Item -LiteralPath $component -Force",
+            "}"
+        ]
+    },
+    "notes": "Requires 64-bit foobar2000 2.x. Restart foobar2000 and select Gatefold when prompted, or select it in Preferences > Display. Close foobar2000 before updating or uninstalling this package.",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/DEVIROYrus/gatefold-foobar2000/releases/download/v$version/foo_gatefold-$version.fb2k-component#/dl.zip",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS.txt"
+                }
+            }
+        }
+    }
+}

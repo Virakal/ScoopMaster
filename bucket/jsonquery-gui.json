@@ -1,15 +1,15 @@
 {
-    "version": "0.6.1",
+    "version": "0.6.2",
     "description": "A fast, native desktop GUI for browsing and querying large JSON files with jq, JSONPath, JMESPath and JSON Pointer",
     "homepage": "https://github.com/nujufas/jsonquery_gui",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/nujufas/jsonquery_gui/releases/download/v0.6.1/jsonquery_gui-0.6.1-windows-x86_64.zip",
-            "hash": "529596272baa7a146a5643e19be2d37264fe2c22f5be945d95864b096da3be6d"
+            "url": "https://github.com/nujufas/jsonquery_gui/releases/download/v0.6.2/jsonquery_gui-0.6.2-windows-x86_64.zip",
+            "hash": "407d08016d1d5891bef03626a1b8a0778a7a93f71763cbb857511acd249ac58b"
         }
     },
-    "extract_dir": "jsonquery_gui-0.6.1-windows-x86_64",
+    "extract_dir": "jsonquery_gui-0.6.2-windows-x86_64",
     "bin": [
         [
             "jsonquery_gui.exe",

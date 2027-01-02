@@ -1,13 +1,13 @@
 {
     "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
-    "version": "1.4.2",
+    "version": "1.5.0",
     "description": "Rclone UI: a modern, cross-platform desktop and mobile interface for rclone - browse, transfer, sync, back up and mount 70+ cloud storage systems, or serve the whole app to a browser.",
     "homepage": "https://github.com/GigaionLLC/Airclone",
     "license": "AGPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/GigaionLLC/Airclone/releases/download/v1.4.2/airclone-windows-x64.zip",
-            "hash": "dee22156ac35943a60cc70e07e280c6ecb827b9729665181adb5397f349e5863"
+            "url": "https://github.com/GigaionLLC/Airclone/releases/download/v1.5.0/airclone-windows-x64.zip",
+            "hash": "f06465067534313f6f910f3e86739c06c806a5761fb7d5c35f4068782306890a"
         }
     },
     "bin": "airclone.exe",

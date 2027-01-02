@@ -1,50 +1,34 @@
 {
-    "version": "2.2.2+5765",
+    "version": "2.2.2",
     "description": "使用Flutter开发的BiliBili第三方客户端",
     "homepage": "https://github.com/bggRGjQaUbCoE/PiliPlus",
-    "license": {
-        "identifier": "GPL-3.0 license",
-        "url": "https://github.com/bggRGjQaUbCoE/PiliPlus#GPL-3.0-1-ov-file"
-    },
+    "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre3/PiliPlus_windows_2.2.2%2B5765_x64_setup.exe",
-            "hash": "c5fbc0499e858350aa904501f022557664ee5a072b2bd8ce9440c8b1d670ae7f"
+            "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2/PiliPlus_windows_2.2.2+5791_x64_portable.zip",
+            "hash": "360938f39d609fc8e25cef6035be41f937547bda7ff9ec16f1b3c8db895cfa3b"
         }
     },
-    "innosetup": true,
-    "installer": {
-        "script": [
-            "# handle runtime cache",
-            "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name apps) scripts/AppsUtils.psm1)",
-            "Mount-ExternalRuntimeData -Source \"$persist_dir\\appdata\" -Target \"$env:APPDATA\\com.example\"",
-            "Remove-Module -Name AppsUtils"
-        ]
-    },
-    "uninstaller": {
-        "script": [
-            "Import-Module $(Join-Path $(Find-BucketDirectory -Root -Name apps) scripts/AppsUtils.psm1)",
-            "Dismount-ExternalRuntimeData -Target \"$env:APPDATA\\com.example\"",
-            "Remove-Module -Name AppsUtils"
-        ]
-    },
-    "bin": "piliplus.exe",
+    "extract_dir": "PiliPlus-Win",
     "shortcuts": [
         [
             "piliplus.exe",
             "PiliPlus"
         ]
     ],
+    "post_uninstall": "if ($purge) { Remove-Item \"$env:APPDATA\\com.example\\piliplus\", \"$env:LOCALAPPDATA\\com.example\\piliplus\" -Force -Recurse -ErrorAction SilentlyContinue }",
+    "notes": [
+        "PiliPlus is NOT portable.",
+        "Settings are stored in '%APPDATA%\\com.example\\piliplus', and can be purged using 'scoop uninstall --purge piliplus'."
+    ],
     "checkver": {
-        "github": "https://api.github.com/repos/bggRGjQaUbCoE/PiliPlus/releases",
-        "jp": "$[0].assets[*].browser_download_url",
-        "regex": "/releases/download/(?<tag>[^/]+)/PiliPlus_windows_([\\d.]+)%2B([\\d]+)_x64",
-        "replace": "${1}+${2}"
+        "url": "https://api.github.com/repos/bggRGjQaUbCoE/PiliPlus/releases/latest",
+        "regex": "/download/([^/]+)/PiliPlus_windows_(?<main>[\\d.]+)%2B(?<build>\\d+)_x64"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/$matchTag/PiliPlus_windows_$match1%2B$match2_x64_setup.exe"
+                "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/$version/PiliPlus_windows_$matchMain+$matchBuild_x64_portable.zip"
             }
         }
     }

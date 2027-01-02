@@ -1,0 +1,42 @@
+{
+  "version": "1.0.0",
+  "description": "WorkCtl \u2014 lightweight native Windows terminal and development workspace built on .NET 10 with optional official Native MCP extension support.",
+  "homepage": "https://github.com/Voidwalker-AT/Workctl",
+  "license": "MIT",
+  "notes": [
+    "Primary WorkCtl Scoop package (owns shims: workctl, wctl, workctl-terminal; zero shim overlap with legacy workctl-next).",
+    "Migrating from workctl-next: 1) 'scoop update'  2) 'scoop update workctl-next'  3) 'scoop install workctl'  4) verify 'workctl --version' and 'wctl --version'  5) 'scoop uninstall workctl-next'. User data in %LOCALAPPDATA%\\WorkCtl\\ and %LOCALAPPDATA%\\WorkCtlNext\\ is preserved.",
+    "Requires .NET 10 Windows Desktop Runtime for workctl-terminal.exe and ASP.NET Core 10 Runtime only if installing the optional workctl.native-mcp extension.",
+    "Rollback: scoop reset workctl@<previous-version>"
+  ],
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/Voidwalker-AT/Workctl/releases/download/v1.0.0/WorkCtl-v1.0.0-win-x64-portable.zip",
+      "hash": "a0a547a0e4b75afa38f0ab256a629b75742c4fec2670a0f6fe2f960f7827408e"
+    }
+  },
+  "bin": [
+    "workctl-terminal.exe",
+    [
+      "workctl-next.exe",
+      "workctl"
+    ],
+    "wctl.cmd"
+  ],
+  "shortcuts": [
+    [
+      "workctl-terminal.exe",
+      "WorkCtl"
+    ]
+  ],
+  "checkver": {
+    "github": "https://github.com/Voidwalker-AT/Workctl"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/Voidwalker-AT/Workctl/releases/download/v$version/WorkCtl-v$version-win-x64-portable.zip"
+      }
+    }
+  }
+}

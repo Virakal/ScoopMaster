@@ -1,37 +1,37 @@
 {
-    "version": "2026.12.29-c9d2c23",
-    "description": "Cursor Agent command-line interface (CLI) for AI coding agents",
-    "homepage": "https://cursor.com/docs/cli/overview",
-    "license": "proprietary",
-    "notes": [
-        "This package installs to Scoop's default app directory instead of the upstream script's %LOCALAPPDATA%\\cursor-agent.",
-        "The upstream script also creates an `agent` alias; that alias is intentionally omitted here. Use `cursor-agent`.",
-        "A Node.js runtime (node.exe) is bundled, so no separate Node.js install is required."
-    ],
-    "architecture": {
-        "64bit": {
-            "url": "https://downloads.cursor.com/lab/2026.12.29-c9d2c23/windows/x64/agent-cli-package.zip",
-            "hash": "6d4736d951af8862bb473a6cc1301a845c7b3f73a48a7f4dc284088cba429989"
-        },
-        "arm64": {
-            "url": "https://downloads.cursor.com/lab/2026.12.29-c9d2c23/windows/arm64/agent-cli-package.zip",
-            "hash": "4960e7961af1918867ec59b2cf883a17cf6e2c3763dee0b730d7f69788f8b506"
-        }
+  "version": "2026.12.29-c9d2c23",
+  "description": "Cursor Agent command-line interface (CLI) for AI coding agents",
+  "homepage": "https://cursor.com/docs/cli/overview",
+  "license": "proprietary",
+  "notes": [
+    "This package installs to Scoop's default app directory instead of the upstream script's %LOCALAPPDATA%\\cursor-agent.",
+    "The upstream script also creates an `agent` alias; that alias is intentionally omitted here. Use `cursor-agent`.",
+    "A Node.js runtime (node.exe) is bundled, so no separate Node.js install is required."
+  ],
+  "architecture": {
+    "64bit": {
+      "url": "https://downloads.cursor.com/lab/2026.12.29-c9d2c23/windows/x64/agent-cli-package.zip",
+      "hash": "6d4736d951af8862bb473a6cc1301a845c7b3f73a48a7f4dc284088cba429989"
     },
-    "extract_dir": "dist-package",
-    "bin": "cursor-agent.cmd",
-    "checkver": {
-        "url": "https://cursor.com/install?win32=true",
-        "regex": "\\$version = '([^']+)'"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://downloads.cursor.com/lab/$version/windows/x64/agent-cli-package.zip"
-            },
-            "arm64": {
-                "url": "https://downloads.cursor.com/lab/$version/windows/arm64/agent-cli-package.zip"
-            }
-        }
+    "arm64": {
+      "url": "https://downloads.cursor.com/lab/2026.12.29-c9d2c23/windows/arm64/agent-cli-package.zip",
+      "hash": "4960e7961af1918867ec59b2cf883a17cf6e2c3763dee0b730d7f69788f8b506"
     }
+  },
+  "extract_dir": "dist-package",
+  "bin": "cursor-agent.cmd",
+  "checkver": {
+    "url": "https://cursor.com/install?win32=true",
+    "regex": "\\$version = '([^']+)'"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://downloads.cursor.com/lab/$version/windows/x64/agent-cli-package.zip"
+      },
+      "arm64": {
+        "url": "https://downloads.cursor.com/lab/$version/windows/arm64/agent-cli-package.zip"
+      }
+    }
+  }
 }

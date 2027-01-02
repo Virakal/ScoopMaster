@@ -1,16 +1,16 @@
 {
-    "version": "0.19.0",
+    "version": "0.19.1",
     "description": "The Bitbucket Command Line Interface brings the power of the Bitbucket platform to your command line. Creating and merging Pull Requests, cloning repositories, and more are now just a few keystrokes away",
     "homepage": "https://github.com/gildas/bitbucket-cli",
     "license": "MIT License",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/gildas/bitbucket-cli/releases/download/v0.19.0/bitbucket-cli-0.19.0-windows-amd64.zip",
-            "hash": "555b6890af951eaf66f0ddf5a686a6329ce5aa26109e0e3014e440c0f0ddbe9c"
+            "url": "https://github.com/gildas/bitbucket-cli/releases/download/v0.19.1/bitbucket-cli-0.19.1-windows-amd64.zip",
+            "hash": "2eabc30f5d248b12902a516c89e27147ae81d256c17021f0df6ddf16706abfb4"
         },
         "arm64": {
-            "url": "https://github.com/gildas/bitbucket-cli/releases/download/v0.19.0/bitbucket-cli-0.19.0-windows-arm64.zip",
-            "hash": "351e1aa607dde072694c1c9f80569607217494808e8409223eb34556b8d1fe04"
+            "url": "https://github.com/gildas/bitbucket-cli/releases/download/v0.19.1/bitbucket-cli-0.19.1-windows-arm64.zip",
+            "hash": "263067fdd1e105166e4aa5f2b27756905f3825e3fd2d8e4673bc0cc6485294c7"
         }
     },
     "bin": "bb.exe",

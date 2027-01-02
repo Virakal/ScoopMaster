@@ -1,20 +1,20 @@
 {
     "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
-    "version": "6.0.0",
+    "version": "7.0.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/fmind/supagents/releases/download/v6.0.0/supagents_6.0.0_windows_amd64.zip",
+            "url": "https://github.com/fmind/supagents/releases/download/v7.0.0/supagents_7.0.0_windows_amd64.zip",
             "bin": [
                 "supagents.exe"
             ],
-            "hash": "3396e4596bd2e87dc1366db57ddda76caff367745d069b9da0116121133537f8"
+            "hash": "33a58319e7541c7a52be6597e5677b3afbabc21df862a9cdee1edfbeba014673"
         },
         "arm64": {
-            "url": "https://github.com/fmind/supagents/releases/download/v6.0.0/supagents_6.0.0_windows_arm64.zip",
+            "url": "https://github.com/fmind/supagents/releases/download/v7.0.0/supagents_7.0.0_windows_arm64.zip",
             "bin": [
                 "supagents.exe"
             ],
-            "hash": "6b7311ced3651fea290375c570150dcf44aee15796a7dcdab789fd44057180c1"
+            "hash": "0a7255bcc25fd9d663f5b57f87b6bc3e3d766686f42e6bda8e045eeae81688df"
         }
     },
     "homepage": "https://github.com/fmind/supagents",

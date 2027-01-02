@@ -1,0 +1,128 @@
+{
+    "version": "2.0.2",
+    "description": "A small 3D desktop pet that follows the mouse pointer, with four cats and two dogs.",
+    "homepage": "https://github.com/erikpuw/puwpet",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/erikpuw/puwpet/releases/download/v2.0.2/puwpet-setup-v2.0.2-x64.exe",
+            "hash": "b8d154b6984fa002931ecf29b1e60f55b517537b8971e3943513fa8354990494"
+        }
+    },
+    "pre_install": [
+        "$managedRoot = [IO.Path]::GetFullPath((Join-Path $env:SCOOP 'apps\\puwpet')).TrimEnd('\\') + '\\'",
+        "$registryPaths = @('Registry::HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\puwpet', 'Registry::HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\puwpet')",
+        "foreach ($registryPath in $registryPaths) {",
+        "    $entry = Get-ItemProperty -LiteralPath $registryPath -ErrorAction SilentlyContinue",
+        "    if ($entry) {",
+        "        if (-not $entry.InstallLocation) { throw 'An existing puwpet uninstall entry has no InstallLocation. Remove that installation through Windows Settings before installing with Scoop.' }",
+        "        $registeredPath = [IO.Path]::GetFullPath([string]$entry.InstallLocation).TrimEnd('\\') + '\\'",
+        "        if (-not $registeredPath.StartsWith($managedRoot, [StringComparison]::OrdinalIgnoreCase)) { throw ('An existing puwpet installation is registered outside this Scoop package root: {0}. Remove it before installing puwpet through Scoop.' -f $entry.InstallLocation) }",
+        "    }",
+        "}"
+    ],
+    "installer": {
+        "script": [
+            "$setupPath = Join-Path $dir $fname",
+            "if (-not (Test-Path -LiteralPath $setupPath -PathType Leaf)) { throw 'The official puwpet setup executable is missing.' }",
+            "$arguments = '--auto-install --lang en --dir \"' + $dir + '\" --startup=0 --startmenu=0 --desktop=0 --launch=0'",
+            "$setup = Start-Process -FilePath $setupPath -ArgumentList $arguments -WorkingDirectory $dir -PassThru -ErrorAction Stop",
+            "$registryPath = 'Registry::HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\puwpet'",
+            "$expectedDir = [IO.Path]::GetFullPath($dir).TrimEnd('\\')",
+            "$appExe = Join-Path $dir 'puwpet.exe'",
+            "$uninstallerExe = Join-Path $dir 'puwpet-uninstall.exe'",
+            "$languageFile = Join-Path $dir 'language.txt'",
+            "$deadline = [DateTime]::UtcNow.AddMinutes(3)",
+            "$installed = $false",
+            "while ([DateTime]::UtcNow -lt $deadline) {",
+            "    $setup.Refresh()",
+            "    $entry = Get-ItemProperty -LiteralPath $registryPath -ErrorAction SilentlyContinue",
+            "    $registered = $entry -and $entry.InstallLocation -and ([IO.Path]::GetFullPath([string]$entry.InstallLocation).TrimEnd('\\') -ieq $expectedDir) -and ([string]$entry.DisplayVersion -eq [string]$version)",
+            "    if ($registered -and (Test-Path -LiteralPath $appExe -PathType Leaf) -and (Test-Path -LiteralPath $uninstallerExe -PathType Leaf) -and (Test-Path -LiteralPath $languageFile -PathType Leaf)) {",
+            "        Start-Sleep -Seconds 1",
+            "        $setup.Refresh()",
+            "        if (-not $setup.HasExited) {",
+            "            if (-not $setup.CloseMainWindow()) { throw 'puwpet installation completed, but its setup window could not be closed.' }",
+            "            if (-not $setup.WaitForExit(15000)) { throw 'puwpet setup did not exit after its completed installation window was closed.' }",
+            "        }",
+            "        $setup.Refresh()",
+            "        if ($setup.ExitCode -ne 0) { throw ('puwpet setup returned exit code {0}.' -f $setup.ExitCode) }",
+            "        Remove-Item -LiteralPath $setupPath -Force -ErrorAction Stop",
+            "        $installed = $true",
+            "        break",
+            "    }",
+            "    if ($setup.HasExited) { throw ('puwpet setup exited before its Scoop payload and uninstall registration were ready (exit code {0}).' -f $setup.ExitCode) }",
+            "    Start-Sleep -Milliseconds 500",
+            "}",
+            "if (-not $installed) {",
+            "    $setup.Refresh()",
+            "    if (-not $setup.HasExited) { Stop-Process -Id $setup.Id -Force -ErrorAction SilentlyContinue }",
+            "    throw 'puwpet did not complete installation within three minutes.'",
+            "}"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$uninstallerExe = Join-Path $dir 'puwpet-uninstall.exe'",
+            "if (-not (Test-Path -LiteralPath $uninstallerExe -PathType Leaf)) { throw 'The puwpet vendor uninstaller is missing.' }",
+            "$arguments = '--auto-uninstall --lang en --dir \"' + $dir + '\"'",
+            "$uninstaller = Start-Process -FilePath $uninstallerExe -ArgumentList $arguments -WorkingDirectory $dir -PassThru -ErrorAction Stop",
+            "$registryPaths = @('Registry::HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\puwpet', 'Registry::HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\puwpet')",
+            "$appExe = Join-Path $dir 'puwpet.exe'",
+            "$languageFile = Join-Path $dir 'language.txt'",
+            "$deadline = [DateTime]::UtcNow.AddMinutes(3)",
+            "$removed = $false",
+            "while ([DateTime]::UtcNow -lt $deadline) {",
+            "    $uninstaller.Refresh()",
+            "    $registered = $false",
+            "    foreach ($registryPath in $registryPaths) { if (Test-Path -LiteralPath $registryPath) { $registered = $true; break } }",
+            "    if (-not $registered -and -not (Test-Path -LiteralPath $appExe) -and -not (Test-Path -LiteralPath $languageFile)) {",
+            "        Start-Sleep -Seconds 1",
+            "        $uninstaller.Refresh()",
+            "        if (-not $uninstaller.HasExited) {",
+            "            if (-not $uninstaller.CloseMainWindow()) { throw 'puwpet removal completed, but its uninstaller window could not be closed.' }",
+            "            if (-not $uninstaller.WaitForExit(15000)) { throw 'puwpet uninstaller did not exit after its completed removal window was closed.' }",
+            "        }",
+            "        $uninstaller.Refresh()",
+            "        if ($uninstaller.ExitCode -ne 0) { throw ('puwpet uninstaller returned exit code {0}.' -f $uninstaller.ExitCode) }",
+            "        $removed = $true",
+            "        break",
+            "    }",
+            "    if ($uninstaller.HasExited) { throw ('puwpet uninstaller exited before its app files and uninstall registration were removed (exit code {0}).' -f $uninstaller.ExitCode) }",
+            "    Start-Sleep -Milliseconds 500",
+            "}",
+            "if (-not $removed) {",
+            "    $uninstaller.Refresh()",
+            "    if (-not $uninstaller.HasExited) { Stop-Process -Id $uninstaller.Id -Force -ErrorAction SilentlyContinue }",
+            "    throw 'puwpet did not complete removal within three minutes.'",
+            "}"
+        ]
+    },
+    "shortcuts": [
+        [
+            "puwpet.exe",
+            "puwpet"
+        ]
+    ],
+    "notes": [
+        "Nonportable: the official custom setup writes puwpet.exe and puwpet-uninstall.exe into the selected Scoop version directory and registers a per-user Windows uninstall entry. Scoop disables vendor startup, external shortcuts, and automatic launch.",
+        "The application stores preferences under HKCU\\Software\\puwpet. The Scoop manifest leaves this settings key intact when the app is uninstalled."
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/erikpuw/puwpet/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "^v(?<version>[\\d.]+)$"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/erikpuw/puwpet/releases/download/v$version/puwpet-setup-v$version-x64.exe",
+                "hash": {
+                    "url": "https://api.github.com/repos/erikpuw/puwpet/releases/tags/v$version",
+                    "jsonpath": "$.assets[?(@.name == 'puwpet-setup-v$version-x64.exe')].digest",
+                    "regex": "^sha256:([a-fA-F0-9]{64})$"
+                }
+            }
+        }
+    }
+}

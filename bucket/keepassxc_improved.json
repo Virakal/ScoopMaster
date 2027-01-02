@@ -1,0 +1,65 @@
+{
+    "version": "2.8.0",
+    "description": "Cross-platform password manager and community fork of KeePassX",
+    "homepage": "https://keepassxc.org",
+    "license": "GPL-2.0-only OR GPL-3.0-only",
+    "notes": "Requires the Microsoft Visual C++ 2015-2022 Redistributable (install extras/vcredist2022 first). The ZIP's bundled vc_redist copy is removed after extraction so the system-wide runtime is used rather than reinstalling it. post_install verifies the Authenticode signature of every executable (.exe) and library (.dll) in the app directory (expected publisher: DroidMonkey Apps, LLC) and fails the install if any check does not pass.",
+    "suggest": {
+        "vcredist": "extras/vcredist2022"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-x64.zip",
+            "hash": "48ff4f088e9ce70e241da1270e5081528dba77c38b17dae4aa6690ffc50fc828",
+            "extract_dir": "KeePassXC-2.8.0-x64"
+        },
+        "arm64": {
+            "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-ARM64.zip",
+            "hash": "408a44bc121d089ec7c63945fce0774044aea82316a4094033a9524493ab512e",
+            "extract_dir": "KeePassXC-2.8.0-ARM64"
+        }
+    },
+    "post_install": [
+        "$configPath = Join-Path -Path $persist_dir -ChildPath 'keepassxc.ini'",
+        "$configDir = Join-Path -Path $dir -ChildPath 'config'",
+        "$configDestination = Join-Path -Path $configDir -ChildPath 'keepassxc.ini'",
+        "if ((Test-Path -LiteralPath $configPath -PathType Leaf) -and -not (Test-Path -LiteralPath $configDestination)) { if (-not (Test-Path -LiteralPath $configDir)) { New-Item -ItemType Directory -Path $configDir -Force | Out-Null }; Move-Item -LiteralPath $configPath -Destination $configDir }",
+        "Get-ChildItem -LiteralPath $dir -Filter 'vc_redist*.exe' -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue",
+        "$targets = @(Get-ChildItem -LiteralPath $dir -Recurse -File | Where-Object { @('.exe', '.dll') -contains $_.Extension.ToLowerInvariant() })",
+        "if ($targets.Count -eq 0) { throw ('No executables or libraries found under {0}; cannot verify signatures.' -f $dir) }",
+        "$failed = @()",
+        "foreach ($f in $targets) { $s = Get-AuthenticodeSignature -LiteralPath $f.FullName -ErrorAction SilentlyContinue; if ($null -eq $s -or $null -eq $s.SignerCertificate -or $s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch 'DroidMonkey Apps, LLC') { $status = if ($null -ne $s) { $s.Status } else { 'NoSignatureData' }; $failed += ('{0}: {1}' -f (Split-Path -LiteralPath $f.FullName -Leaf), $status) } }",
+        "if ($failed.Count -gt 0) { throw ('Authenticode check failed for {0} of {1} files: {2}. If this followed a KeePassXC update, inspect the files before trusting the release.' -f $failed.Count, $targets.Count, ($failed -join '; ')) }",
+        "Write-Host ('Authenticode OK ({0} executables and libraries verified, publisher DroidMonkey Apps, LLC).' -f $targets.Count)"
+    ],
+    "bin": [
+        "KeePassXC.exe",
+        "keepassxc-cli.exe",
+        "keepassxc-proxy.exe"
+    ],
+    "shortcuts": [
+        [
+            "KeePassXC.exe",
+            "KeePassXC"
+        ]
+    ],
+    "persist": "config",
+    "checkver": {
+        "github": "https://github.com/keepassxreboot/keepassxc"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/keepassxreboot/keepassxc/releases/download/$version/KeePassXC-$version-x64.zip",
+                "extract_dir": "KeePassXC-$version-x64"
+            },
+            "arm64": {
+                "url": "https://github.com/keepassxreboot/keepassxc/releases/download/$version/KeePassXC-$version-ARM64.zip",
+                "extract_dir": "KeePassXC-$version-ARM64"
+            }
+        },
+        "hash": {
+            "url": "$url.DIGEST"
+        }
+    }
+}

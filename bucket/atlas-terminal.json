@@ -1,6 +1,6 @@
 {
     "version": "0.2.53",
-    "description": "Fast, aesthetic GPU-accelerated terminal for Windows.",
+    "description": "GPU-accelerated native terminal for Windows with tabs, split panes, themes, and CLI tools.",
     "homepage": "https://github.com/akrram0/atlas-terminal",
     "license": "MIT",
     "architecture": {
@@ -9,14 +9,16 @@
             "hash": "c45f5ada97737fe627c906b526799f1f5ad20a7dcb14f08b5296c4a9f29cf031"
         }
     },
-    "bin": "atlas-terminal.exe",
+    "bin": [
+        "atlas-terminal.exe",
+        "atlas.exe"
+    ],
     "shortcuts": [
         [
             "atlas-terminal.exe",
             "Atlas Terminal"
         ]
     ],
-    "notes": "Config in %USERPROFILE%\\.config\\atlas\\settings.json.",
     "checkver": "github",
     "autoupdate": {
         "architecture": {

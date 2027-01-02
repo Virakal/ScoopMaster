@@ -1,0 +1,27 @@
+{
+    "version": "1.2.0",
+    "description": "Unofficial VLC desktop redesign with live TV, customizable subtitles, lyrics, and themes.",
+    "homepage": "https://github.com/FCGLITCHES/vlc-redesigned",
+    "license": "GPL-3.0",
+    "url": "https://github.com/FCGLITCHES/vlc-redesigned/releases/download/v1.2.0/vlc-redesigned-1.2.0-win64.zip",
+    "hash": "ad3a305a23878e70de394b6be6d4a657de2ebb12766b137be1a56b443b507f8b",
+    "shortcuts": [
+        [
+            "VlcRedesign.exe",
+            "VLC Redesigned"
+        ]
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/FCGLITCHES/vlc-redesigned/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "^v(?<version>[\\d.]+)$"
+    },
+    "autoupdate": {
+        "url": "https://github.com/FCGLITCHES/vlc-redesigned/releases/download/v$version/vlc-redesigned-$version-win64.zip",
+        "hash": {
+            "url": "https://api.github.com/repos/FCGLITCHES/vlc-redesigned/releases/tags/v$version",
+            "jsonpath": "$.assets[?(@.name == 'vlc-redesigned-$version-win64.zip')].digest",
+            "regex": "^sha256:([a-fA-F0-9]{64})$"
+        }
+    }
+}

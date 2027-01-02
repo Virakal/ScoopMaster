@@ -1,0 +1,24 @@
+{
+    "version": "0.1.17",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/nicholaswilde/adguardhome-mcp-rs/releases/download/v0.1.17/adguardhome-mcp-rs-0.1.17-x86_64-pc-windows-msvc.zip",
+            "extract_dir": "adguardhome-mcp-rs-0.1.17-x86_64-pc-windows-msvc",
+            "bin": [
+                "adguardhome-mcp-rs.exe"
+            ],
+            "hash": "fbdf4445df3f313e1db1afe123cc522510a66669598f3d09d62d5e390897cfed"
+        },
+        "32bit": {
+            "url": "https://github.com/nicholaswilde/adguardhome-mcp-rs/releases/download/v0.1.17/adguardhome-mcp-rs-0.1.17-i686-pc-windows-msvc.zip",
+            "extract_dir": "adguardhome-mcp-rs-0.1.17-i686-pc-windows-msvc",
+            "bin": [
+                "adguardhome-mcp-rs.exe"
+            ],
+            "hash": "6b0c565eb1a52bfecdd5d13bcad421d3f8836886f43052091505203c3ab1660e"
+        }
+    },
+    "homepage": "https://github.com/nicholaswilde/adguardhome-mcp-rs",
+    "license": "Apache-2.0",
+    "description": "\ud83d\udee1\ufe0f A Rust implementation of an AdGuard Home MCP (Model Context Protocol) server \ud83e\udd16"
+}

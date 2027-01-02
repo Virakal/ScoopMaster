@@ -1,0 +1,21 @@
+{
+  "version": "0.1.1",
+  "description": "Zero-kernel static eBPF ELF & BTF capability auditor, rootkit kill-chain detector, and bpflock.json drift gate",
+  "homepage": "https://github.com/h4-labs/bpfguard",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/h4-labs/bpfguard/releases/download/v0.1.1/bpfguard-v0.1.1-x86_64-pc-windows-msvc.zip",
+      "hash": "0f9b094617bdc55f8cd70330c5d592153e6c2977e53f0ccc999aa652c9d88e5a"
+    }
+  },
+  "bin": "bpfguard.exe",
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/h4-labs/bpfguard/releases/download/v$version/bpfguard-v$version-x86_64-pc-windows-msvc.zip"
+      }
+    }
+  }
+}

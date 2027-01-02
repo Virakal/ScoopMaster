@@ -1,15 +1,17 @@
 {
-    "version": "1.6.1",
-    "description": "Windows app for sideloading and renewing apps on iPhone, iPad, and Apple TV.",
+    "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
     "homepage": "https://github.com/second-light/Sidelight",
-    "license": "MIT",
+    "version": "1.6.2",
+    "description": "Sideload apps onto Apple devices",
+    "license": "GPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/second-light/Sidelight/releases/latest/download/Sidelight-windows-x86_64-portable.zip",
-            "hash": "f78e489b8c1ec62a5af101336102493e4ed019234c31c2a08a7f4adfedb2b7eb"
+            "url": "https://github.com/second-light/Sidelight/releases/download/v1.6.2/Sidelight-windows-x86_64-portable.zip",
+            "hash": "bdf1889aa60a9e9202ebc363f2d605a2ef5f40830ea96fda37579d96dbe7a828"
         }
     },
     "extract_dir": "Sidelight-windows-x86_64-portable",
+    "bin": "Sidelight.exe",
     "shortcuts": [
         [
             "Sidelight.exe",
@@ -20,11 +22,8 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/second-light/Sidelight/releases/latest/download/Sidelight-windows-x86_64-portable.zip"
+                "url": "https://github.com/second-light/Sidelight/releases/download/v$version/Sidelight-windows-x86_64-portable.zip"
             }
-        },
-        "hash": {
-            "mode": "download"
         }
     }
 }

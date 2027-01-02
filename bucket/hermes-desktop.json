@@ -1,25 +1,83 @@
 {
-    "version": "0.8.0",
-    "description": "Hermes Desktop - A desktop application",
-    "homepage": "https://github.com/fathah/hermes-desktop",
+    "version": "1.1.3",
+    "description": "Hermes Desktop built from the official Windows source release, without MSIX.",
+    "homepage": "https://github.com/NousResearch/hermes-agent",
     "license": "MIT",
-    "url": "https://github.com/fathah/hermes-desktop/releases/download/v0.8.0/hermes-desktop-0.8.0-setup.exe",
-    "hash": "841205cb49a6969741ee79895f33fdfda04b2c299401aaf1873b0ebacf400235",
+    "notes": [
+        "Start Hermes Desktop from the Start menu or run hermes-desktop. For a remote gateway, use Settings > Machines > Add machine.",
+        "Close Hermes Desktop before running scoop update hermes-desktop. Use Scoop rather than the in-app updater.",
+        "Normal uninstall keeps data and tools. Use scoop uninstall hermes-desktop -p to delete them, including settings and sessions."
+    ],
+    "url": "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.1.3.zip",
+    "hash": "1cb562094ed19f3b2990ee9597866e32cb26ecc2d024b597f4af5eabf2f5f4d8",
+    "extract_dir": "hermes-agent-1.1.3",
+    "extract_to": "src",
     "installer": {
         "script": [
-            "Expand-7zipArchive -Path \"$dir\\$fname\" -Removal",
-            "Expand-7zipArchive -Path \"$dir\\`$PLUGINSDIR\\app-64.7z\" -DestinationPath $dir"
+            "$ErrorActionPreference = 'Stop'",
+            "$build = {",
+            "    param([string]$DataRoot)",
+            "    $ErrorActionPreference = 'Stop'",
+            "    $source = Join-Path $PSScriptRoot 'src'",
+            "    Set-Location -LiteralPath $source",
+            "    $buildState = Join-Path $PSScriptRoot 'build-state'",
+            "    $env:TEMP = $env:TMP = [IO.Directory]::CreateDirectory((Join-Path $buildState 'tmp')).FullName",
+            "    $env:UV_PYTHON_INSTALL_DIR = Join-Path $buildState 'python'",
+            "    $env:UV_CACHE_DIR = Join-Path $buildState 'uv-cache'",
+            "    $env:npm_config_cache = Join-Path $buildState 'npm-cache'",
+            "    $env:ELECTRON_CACHE = Join-Path $buildState 'electron'",
+            "    $env:ELECTRON_BUILDER_CACHE = Join-Path $buildState 'electron-builder'",
+            "    $env:UV_NO_CONFIG = '1'",
+            "    $env:HERMES_RUNTIME_DIR = Join-Path $DataRoot 'tools'",
+            "    . (Join-Path $source 'scripts\\install.ps1') -InstallDir $source -HermesHome $DataRoot -IncludeDesktop -NonInteractive",
+            "    Initialize-ResolvedPaths",
+            "    Stage-Prerequisites",
+            "    Stage-PythonDeps",
+            "    Stage-Config",
+            "    Invoke-SourceCompletion $IncludeDesktop",
+            "}",
+            "$buildFile = Join-Path $dir 'build.ps1'",
+            "Set-Content -LiteralPath $buildFile -Value $build.ToString() -Encoding UTF8",
+            "& powershell.exe -NoProfile -NonInteractive -File $buildFile -DataRoot (Join-Path $persist_dir 'data')",
+            "if ($LASTEXITCODE -ne 0) { throw \"Hermes source build failed (exit $LASTEXITCODE).\" }",
+            "$release = Join-Path $dir 'src\\apps\\desktop\\release'",
+            "$package = @('win-unpacked', 'win-arm64-unpacked') | Where-Object { Test-Path -LiteralPath (Join-Path $release \"$_\\Hermes.exe\") -PathType Leaf } | Select-Object -First 1",
+            "if (!$package) { throw 'No unpacked Hermes Desktop executable was produced.' }",
+            "$backend = @('hermes.exe', 'hermes.cmd') | Where-Object { Test-Path -LiteralPath (Join-Path $dir \"src\\.hermes\\bin\\$_\") -PathType Leaf } | Select-Object -First 1",
+            "if (!$backend) { throw 'Hermes CLI launcher not found in the source build.' }",
+            "$launcher = @(",
+            "    '@echo off'",
+            "    'setlocal'",
+            "    'set \"HERMES_HOME=%~dp0data\"'",
+            "    'set \"HERMES_RUNTIME_DIR=%~dp0data\\tools\"'",
+            "    'set \"HERMES_DESKTOP_USER_DATA_DIR=%~dp0data\\desktop\"'",
+            "    ('set \"HERMES_DESKTOP_HERMES=%~dp0src\\.hermes\\bin\\' + $backend + '\"')",
+            "    ('start \"\" \"%~dp0src\\apps\\desktop\\release\\' + $package + '\\Hermes.exe\" %*')",
+            ")",
+            "Set-Content -LiteralPath (Join-Path $dir 'hermes-desktop.cmd') -Encoding ASCII -Value $launcher"
         ]
     },
-    "post_install": "Remove-Item \"$dir\\`$PLUGINSDIR\",\"$dir\\`$R0\"  -Force -Recurse",
+    "bin": "hermes-desktop.cmd",
     "shortcuts": [
         [
-            "hermes-agent.exe",
-            "Hermes Desktop"
+            "hermes-desktop.cmd",
+            "Hermes Desktop",
+            "",
+            "src\\apps\\desktop\\assets\\icon.ico"
         ]
+    ],
+    "persist": "data",
+    "post_uninstall": [
+        "if ((Get-Variable -Name purge -ValueOnly -ErrorAction SilentlyContinue) -and $manifest.url -and $manifest.hash) {",
+        "    $archive = cache_path 'hermes-desktop' $manifest.version $manifest.url",
+        "    if ((Test-Path -LiteralPath $archive -PathType Leaf) -and (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -eq $manifest.hash) {",
+        "        Remove-Item -LiteralPath $archive -Force",
+        "    }",
+        "}"
     ],
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/fathah/hermes-desktop/releases/download/v$version/hermes-desktop-$version-setup.exe"
+        "url": "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v$version.zip",
+        "extract_dir": "hermes-agent-$version"
     }
 }

@@ -1,0 +1,38 @@
+{
+    "version": "0.8.4",
+    "description": "Lightweight Rust web browser with sleeping tabs, built-in ad blocking, and a parallel downloader.",
+    "homepage": "https://github.com/Muhamde21/sifttab",
+    "license": "MIT OR Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Muhamde21/sifttab/releases/download/v0.8.4/sifttab.exe",
+            "hash": "236e283fc6bbb979b9d2b7ad16c58740b5743f7a0c9f6b0064ea361350cf3d58"
+        }
+    },
+    "bin": "sifttab.exe",
+    "shortcuts": [
+        [
+            "sifttab.exe",
+            "SiftTab"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/Muhamde21/sifttab"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Muhamde21/sifttab/releases/download/v$version/sifttab.exe",
+                "hash": {
+                    "mode": "json",
+                    "url": "https://api.github.com/repos/Muhamde21/sifttab/releases/tags/v$version",
+                    "jp": "$.assets[?(@.name == 'sifttab.exe')].digest"
+                }
+            }
+        }
+    },
+    "suggest": {
+        "Microsoft Edge WebView2": "extras/webview2"
+    },
+    "notes": "Use scoop update sifttab for updates; the built-in updater replaces the executable in place."
+}

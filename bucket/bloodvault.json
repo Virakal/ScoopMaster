@@ -1,0 +1,28 @@
+{
+    "version": "0.9.1",
+    "description": "Native Markdown vault editor with Obsidian-compatible links, backlinks, tags, and fast search.",
+    "homepage": "https://github.com/DevModee/BloodVault",
+    "license": "MIT",
+    "url": "https://github.com/DevModee/BloodVault/releases/download/v0.9.1/bloodvault.exe",
+    "hash": "f51031a14d9ee6919a9a7cb92efcc8a8ef6248e13f80a94b6371c242efdd3660",
+    "post_install": "New-Item -ItemType File -Path \"$dir\\bloodvault.exe.no-update\" -Force | Out-Null",
+    "shortcuts": [
+        [
+            "bloodvault.exe",
+            "BloodVault"
+        ]
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/DevModee/BloodVault/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "^v(?<version>[\\d.]+)$"
+    },
+    "autoupdate": {
+        "url": "https://github.com/DevModee/BloodVault/releases/download/v$version/bloodvault.exe",
+        "hash": {
+            "url": "https://api.github.com/repos/DevModee/BloodVault/releases/tags/v$version",
+            "jsonpath": "$.assets[?(@.name == 'bloodvault.exe')].digest",
+            "regex": "^sha256:([a-fA-F0-9]{64})$"
+        }
+    }
+}

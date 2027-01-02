@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "description": "Single-binary HTTP/HTTPS MITM proxy, RBAC differential verifier, concurrency lab, Web Console, and MCP server",
+  "homepage": "https://h4-labs.github.io/refract/",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/h4-labs/refract/releases/download/v1.0.0/refract-v1.0.0-windows-amd64.zip",
+      "hash": "c924f720e7a264b408c40a9fd297f700797cbc9ccffab3dacbaf9f1c6bc4fdbd"
+    }
+  },
+  "bin": "refract.exe",
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/h4-labs/refract/releases/download/v$version/refract-v$version-windows-amd64.zip"
+      }
+    }
+  }
+}

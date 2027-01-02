@@ -1,5 +1,5 @@
 {
-    "version": "0.2.18",
+    "version": "0.2.19",
     "description": "Runs AI models on your own computer: chat, vision, voice and images, with llama.cpp, Ollama or ComfyUI",
     "homepage": "https://github.com/everybodyai/quickai",
     "license": "MIT",
@@ -10,11 +10,11 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/everybodyai/quickai/releases/download/v0.2.18/quickai-0.2.18-windows-x86_64.zip",
-            "hash": "499ee43638077107f9a62975514db2329c4ed7cbdc0473d7f9c8d8b01c77e114"
+            "url": "https://github.com/everybodyai/quickai/releases/download/v0.2.19/quickai-0.2.19-windows-x86_64.zip",
+            "hash": "9e4b5803eb91079f5f92a6475c4745ba902eb554128d23206be9c4a3c2407c8f"
         }
     },
-    "extract_dir": "quickai-0.2.18-windows-x86_64",
+    "extract_dir": "quickai-0.2.19-windows-x86_64",
     "bin": "quickai.exe",
     "shortcuts": [
         [

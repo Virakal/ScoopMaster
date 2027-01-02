@@ -1,16 +1,16 @@
 {
-  "version": "0.30.4",
+  "version": "0.30.5",
   "description": "Structural code intelligence for AI agents — semantic search, knowledge graphs, and a built-in MCP server in one Rust binary. Give Claude, Cursor, and any MCP client a deep understanding of your codebase.",
   "homepage": "https://octomind.run/product/octocode",
   "license": "Apache-2.0",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Muvon/octocode/releases/download/0.30.4/octocode-0.30.4-x86_64-pc-windows-msvc.zip",
-      "hash": "9f4136ee62d641cfc84de4c170f4f153dcaf491127f65c7302e838c2c4d474f0"
+      "url": "https://github.com/Muvon/octocode/releases/download/0.30.5/octocode-0.30.5-x86_64-pc-windows-msvc.zip",
+      "hash": "6cbd35c49942cb51a5f155a500f8f850fe6a418bae9615eb873f39a687840df4"
     },
     "arm64": {
-      "url": "https://github.com/Muvon/octocode/releases/download/0.30.4/octocode-0.30.4-aarch64-pc-windows-msvc.zip",
-      "hash": "86ffaeffe655a4ae491c1d7544f9c61cc670ddc12fe1852e25f49648a4c672cd"
+      "url": "https://github.com/Muvon/octocode/releases/download/0.30.5/octocode-0.30.5-aarch64-pc-windows-msvc.zip",
+      "hash": "46dd5a12221e581c0d907707372fcac508aee1d56116aed8847bf350ddba7656"
     }
   },
   "bin": "octocode.exe",
