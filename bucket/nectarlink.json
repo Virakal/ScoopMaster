@@ -1,9 +1,14 @@
 {
-    "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
     "version": "0.1.8",
-    "description": "NectarLink - 安卓手机与 Windows/Linux 电脑互联，通知/短信/剪贴板/文件/投屏，本地优先端到端加密",
+    "description": "把 Android 手机和 Windows PC 连成一个（本地优先、端到端加密、无需账号）",
     "homepage": "https://github.com/thtbee/nectarlink",
     "license": "GPL-3.0-or-later",
+    "notes": [
+        "上游只提供 NSIS 安装器，本清单用 `#/dl.7z` 解壳取内层文件，不做系统安装、不写注册表。",
+        "运行数据在 `%LOCALAPPDATA%\\Nectarlink`，不在 Scoop 目录内，卸载后保留。",
+        "手机端 App 见同一 release 的 `Nectarlink-<版本>-android.apk`。",
+        "不要用应用内更新，升级请用 `scoop update my/nectarlink`。"
+    ],
     "architecture": {
         "64bit": {
             "url": "https://github.com/thtbee/nectarlink/releases/download/v0.1.8/Nectarlink-0.1.8-x64-setup.exe#/dl.7z",
@@ -15,14 +20,10 @@
         }
     },
     "pre_install": [
-        "$nlExe = Get-ChildItem -LiteralPath $dir -Filter 'nectarlink-desktop.exe' -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1",
-        "if (!$nlExe) { throw 'installer: nectarlink-desktop.exe not found in extracted payload.' }",
-        "if ($nlExe.Directory.FullName -ine ([System.IO.Path]::GetFullPath($dir))) {",
-        "    Get-ChildItem -LiteralPath $nlExe.Directory.FullName -Force | Move-Item -Destination $dir -Force",
-        "}",
-        "Get-ChildItem -LiteralPath $dir -Force | Where-Object { $_.Name -like '$*' -or $_.Name -like 'uninst*' } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue",
-        "if (!(Test-Path \"$dir\\nectarlink-desktop.exe\")) { throw 'installer: nectarlink-desktop.exe not found after installation.' }",
-        "if (!(Test-Path \"$dir\\platforms\\qwindows.dll\")) { throw 'installer: Qt platform plugin missing; payload layout unexpected.' }"
+        "# NSIS 解出的内层目录名随 7-Zip 版本变化（旧版为 $_2_，26.07 为 $_3_），按主 exe 定位不写死目录名",
+        "$inner = Get-ChildItem -Path $dir -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'nectarlink-desktop.exe') } | Select-Object -First 1",
+        "if ($inner) { Get-ChildItem -Path $inner.FullName -Force | Move-Item -Destination $dir -Force; Remove-Item $inner.FullName -Recurse -Force }",
+        "Remove-Item \"$dir\\`$*\", \"$dir\\uninst*\" -Force -Recurse -ErrorAction SilentlyContinue"
     ],
     "bin": [
         [
@@ -36,36 +37,10 @@
             "NectarLink"
         ]
     ],
-    "link": [
-        "$env:LOCALAPPDATA\\NectarLink",
-        "$env:LOCALAPPDATA\\NectarLink Setup"
-    ],
-    "post_install": [
-        "$nlRoot = Split-Path (Split-Path (Split-Path $dir -Parent) -Parent) -Parent",
-        ". (Join-Path $nlRoot 'buckets\\myscoop\\util\\link.ps1')",
-        "Invoke-AppLink -Action Install"
-    ],
-    "uninstaller": {
-        "script": [
-            "$nlRoot = Split-Path (Split-Path (Split-Path $dir -Parent) -Parent) -Parent",
-            ". (Join-Path $nlRoot 'buckets\\myscoop\\util\\link.ps1')",
-            "Invoke-AppLink -Action Uninstall"
-        ]
-    },
-    "notes": [
-        "配对记录、设置与历史通过本库 util\\link.ps1 链接至 $persist_dir\\NectarLink 与 $persist_dir\\NectarLink Setup",
-        "命令行别名为 NectarLink（对应 nectarlink-desktop.exe）",
-        "首次启动请关闭「自动更新」，否则程序会自行覆盖安装目录，与 Scoop 的版本记录冲突",
-        "配对密钥由 Windows DPAPI 保护，persist 目录拷到另一台电脑或另一个账户上无法解密",
-        "拆包安装不注册虚拟摄像头 Sparse Package，手机当摄像头功能可能不可用（且仅 Windows 11）",
-        "scoop uninstall nectarlink 保留数据；--purge 不会自动删除自建 link 的数据，需手动清理 $persist_dir"
-    ],
     "checkver": {
-        "script": [
-            "$r = Invoke-RestMethod 'https://api.github.com/repos/thtbee/nectarlink/releases'",
-            "$s = $r | Where-Object { $_.tag_name -match '^v?\\d+(\\.\\d+)+$' } | Select-Object -First 1",
-            "if ($s) { ($s.tag_name -replace '^v', '') } else { throw 'no stable release' }"
-        ]
+        "url": "https://api.github.com/repos/thtbee/nectarlink/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "v([\\d.]+)"
     },
     "autoupdate": {
         "architecture": {
@@ -75,6 +50,9 @@
             "arm64": {
                 "url": "https://github.com/thtbee/nectarlink/releases/download/v$version/Nectarlink-$version-arm64-setup.exe#/dl.7z"
             }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
         }
     }
 }

@@ -1,15 +1,15 @@
 {
     "version": "0.3.0",
     "description": "Run parallel research agents with any model",
-    "homepage": "https://openresearch.sh/",
+    "homepage": "https://github.com/alphaXiv/OpenResearch",
     "license": "MIT",
     "architecture": {
         "64bit": {
             "url": "https://github.com/alphaXiv/OpenResearch/releases/download/v0.3.0/openresearch-cli-x86_64-pc-windows-msvc.zip",
-            "hash": "7c35d5cc491c025ecf3249adb022f757b7ef0496cc1c6502992542321dde6dfc"
+            "hash": "7c35d5cc491c025ecf3249adb022f757b7ef0496cc1c6502992542321dde6dfc",
+            "bin": "orx.exe"
         }
     },
-    "bin": "orx.exe",
     "checkver": {
         "github": "https://github.com/alphaXiv/OpenResearch"
     },
@@ -19,5 +19,6 @@
                 "url": "https://github.com/alphaXiv/OpenResearch/releases/download/v$version/openresearch-cli-x86_64-pc-windows-msvc.zip"
             }
         }
-    }
+    },
+    "notes": "CLI only (orx); desktop app is a separate OpenResearch-Setup.exe. Official builds send opt-out usage analytics - disable with 'orx telemetry off'."
 }

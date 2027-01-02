@@ -1,16 +1,16 @@
 {
-    "version": "0.5.24",
-    "description": "SSH client with terminal, SFTP, port forwarding and an AI assistant",
-    "homepage": "https://motty.page",
+    "version": "0.5.25",
+    "description": "原生桌面 SSH 客户端，终端、SFTP、端口转发、VNC/RDP 远程桌面与 AI 助手同窗口，无 webview",
+    "homepage": "https://github.com/t8y2/motty",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/t8y2/motty/releases/download/v0.5.24/motty-0.5.24-windows-amd64.zip",
-            "hash": "f30feee2b1368c6bbb1e01bda3cf3bedd0bdf771e525fbe9defb3ab53965dc8f"
+            "url": "https://github.com/t8y2/motty/releases/download/v0.5.25/motty-0.5.25-windows-amd64.zip",
+            "hash": "32499b570407d3a01004396ab314299c82780e1247eb7535a0b4b09d5def82e0"
         },
         "arm64": {
-            "url": "https://github.com/t8y2/motty/releases/download/v0.5.24/motty-0.5.24-windows-arm64.zip",
-            "hash": "3546ee0b49e2b450753d60df58c088de1766dd25b9d2839d5eb0735f130cd742"
+            "url": "https://github.com/t8y2/motty/releases/download/v0.5.25/motty-0.5.25-windows-arm64.zip",
+            "hash": "8d7644619150fd0adb5d6181b0fb54ef8a6e24f6c019b3a0fb40e7f38649da85"
         }
     },
     "bin": "motty.exe",
@@ -32,9 +32,7 @@
             "arm64": {
                 "url": "https://github.com/t8y2/motty/releases/download/v$version/motty-$version-windows-arm64.zip"
             }
-        },
-        "hash": {
-            "url": "$baseurl/SHA256SUMS"
         }
-    }
+    },
+    "notes": "便携数据（主机、设置、保存的密码与 vault.key）都在 motty-data，已 persist。更新请用 scoop update motty，不要在应用内自更新。"
 }

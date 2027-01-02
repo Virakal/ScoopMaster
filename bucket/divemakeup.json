@@ -1,54 +1,54 @@
 {
-    "version": "0.12.0",
-    "description": "Open-source Go alternative to OpenAI Skydive: a real-time voice computer use companion and agent harness.",
-    "homepage": "https://dive.makeup",
-    "license": "Apache-2.0",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/web-casa/divemakeup/releases/download/v0.12.0/DiveMakeup-0.12.0-windows-amd64-portable.zip",
-            "hash": "365114a5fa594aacf08d1ee1acd23b3a0b871174064a338e006c85a5430900c0",
-            "extract_dir": "DiveMakeup-0.12.0-windows-amd64"
-        },
-        "arm64": {
-            "url": "https://github.com/web-casa/divemakeup/releases/download/v0.12.0/DiveMakeup-0.12.0-windows-arm64-portable.zip",
-            "hash": "5bbd7821641e3ae15dad0f1f20b525d29b7f373641630d4293474d0699fefeb0",
-            "extract_dir": "DiveMakeup-0.12.0-windows-arm64"
-        }
+  "version": "0.12.0",
+  "description": "Open-source Go alternative to OpenAI Skydive: a real-time voice computer use companion and agent harness.",
+  "homepage": "https://dive.makeup",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/web-casa/divemakeup/releases/download/v0.12.0/DiveMakeup-0.12.0-windows-amd64-portable.zip",
+      "hash": "365114a5fa594aacf08d1ee1acd23b3a0b871174064a338e006c85a5430900c0",
+      "extract_dir": "DiveMakeup-0.12.0-windows-amd64"
     },
-    "bin": "dive-launcher.exe",
-    "persist": "divemakeup-data",
-    "shortcuts": [
-        [
-            "dive-launcher.exe",
-            "Dive Makeup"
-        ]
-    ],
-    "env_set": {
-        "DIVE_DATA_DIR": "$persist_dir\\divemakeup-data"
-    },
-    "notes": [
-        "This Windows build is unsigned.",
-        "DIVE_DATA_DIR is redirected to the Scoop persist directory so app state survives updates; the CLI flag --data-dir can also be used per session.",
-        "Since v0.11.0 the app ships a single dive-launcher binary; the MCP server is available via 'dive-launcher --mcp-stdio'."
-    ],
-    "checkver": {
-        "github": "https://github.com/web-casa/divemakeup"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/web-casa/divemakeup/releases/download/v$version/DiveMakeup-$version-windows-amd64-portable.zip",
-                "extract_dir": "DiveMakeup-$version-windows-amd64"
-            },
-            "arm64": {
-                "url": "https://github.com/web-casa/divemakeup/releases/download/v$version/DiveMakeup-$version-windows-arm64-portable.zip",
-                "extract_dir": "DiveMakeup-$version-windows-arm64"
-            }
-        },
-        "hash": {
-            "url": "$baseurl/SHA256SUMS.txt",
-            "find": "^([a-fA-F0-9]{64})\\s+$basename$",
-            "regex": "$matchHead"
-        }
+    "arm64": {
+      "url": "https://github.com/web-casa/divemakeup/releases/download/v0.12.0/DiveMakeup-0.12.0-windows-arm64-portable.zip",
+      "hash": "5bbd7821641e3ae15dad0f1f20b525d29b7f373641630d4293474d0699fefeb0",
+      "extract_dir": "DiveMakeup-0.12.0-windows-arm64"
     }
+  },
+  "bin": "dive-launcher.exe",
+  "persist": "divemakeup-data",
+  "shortcuts": [
+    [
+      "dive-launcher.exe",
+      "Dive Makeup"
+    ]
+  ],
+  "env_set": {
+    "DIVE_DATA_DIR": "$persist_dir\\divemakeup-data"
+  },
+  "notes": [
+    "This Windows build is unsigned.",
+    "DIVE_DATA_DIR is redirected to the Scoop persist directory so app state survives updates; the CLI flag --data-dir can also be used per session.",
+    "Since v0.11.0 the app ships a single dive-launcher binary; the MCP server is available via 'dive-launcher --mcp-stdio'."
+  ],
+  "checkver": {
+    "github": "https://github.com/web-casa/divemakeup"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/web-casa/divemakeup/releases/download/v$version/DiveMakeup-$version-windows-amd64-portable.zip",
+        "extract_dir": "DiveMakeup-$version-windows-amd64"
+      },
+      "arm64": {
+        "url": "https://github.com/web-casa/divemakeup/releases/download/v$version/DiveMakeup-$version-windows-arm64-portable.zip",
+        "extract_dir": "DiveMakeup-$version-windows-arm64"
+      }
+    },
+    "hash": {
+      "url": "$baseurl/SHA256SUMS.txt",
+      "find": "^([a-fA-F0-9]{64})\\s+$basename$",
+      "regex": "$matchHead"
+    }
+  }
 }

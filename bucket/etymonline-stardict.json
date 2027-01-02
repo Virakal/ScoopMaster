@@ -3,8 +3,8 @@
     "description": "\"Online Etymology Dictionary\" dictionary files for GoldenDict (StarDict format).",
     "homepage": "https://github.com/scillidan/share_etymonline",
     "license": "MIT",
-    "url": "https://github.com/scillidan/share_etymonline/releases/download/w46133/etymonline-w46133-stardict-mergesyns.zip",
-    "hash": "bff27ccefd2f65001b6eafd70c2e91311d0ecb0fab9bccf666ae64227ed5e445",
+    "url": "https://github.com/scillidan/share_etymonline/releases/download/w46133/etymonline-w46133-stardict.zip",
+    "hash": "095ab6b85315771ea6734a799a3eaa57e0f58455827ba69b4e8c43cb6e2c2b8b",
     "suggest": {
         "goldendict": "extras/goldendict"
     },
@@ -26,6 +26,6 @@
         "regex": "(w[\\d.]+)"
     },
     "autoupdate": {
-        "url": "https://github.com/scillidan/share_etymonline/releases/download/$version/etymonline-$version-stardict-mergesyns.zip"
+        "url": "https://github.com/scillidan/share_etymonline/releases/download/$version/etymonline-$version-stardict.zip"
     }
 }

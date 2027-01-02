@@ -1,25 +1,24 @@
 {
     "version": "2.6.2",
-    "description": "A native, ultra-low-latency remote desktop host built on Tailscale.",
+    "description": "Native remote desktop host built on Tailscale with a browser-based viewer",
     "homepage": "https://tailremote.com",
-    "license": "AGPL-3.0-only",
+    "license": "AGPL-3.0-or-later",
+    "suggest": {
+        "Tailscale": "extras/tailscale"
+    },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/LewisOrton/tailremote/releases/download/v2.6.2/TailRemote-windows-x64.zip",
+            "url": "https://github.com/LewisOrton/tailremote/releases/download/v2.6.2/TailRemote-2.6.2-windows-x64.zip",
             "hash": "f2950f581bd764a0822e96c883dbdd63a24454a0da8a60deb6d740d27bd70083"
         }
     },
     "extract_dir": "TailRemote",
-    "bin": "TailRemote.exe",
+    "bin": "tailremote.com",
     "shortcuts": [
         [
             "TailRemote.exe",
             "TailRemote"
         ]
-    ],
-    "notes": [
-        "TailRemote is NOT portable.",
-        "Settings are stored in '%ProgramData%\\TailRemote', and the host may install a background service or virtual display driver on demand."
     ],
     "checkver": {
         "github": "https://github.com/LewisOrton/tailremote"
@@ -27,8 +26,11 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/LewisOrton/tailremote/releases/download/v$version/TailRemote-windows-x64.zip"
+                "url": "https://github.com/LewisOrton/tailremote/releases/download/v$version/TailRemote-$version-windows-x64.zip"
             }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
         }
     }
 }

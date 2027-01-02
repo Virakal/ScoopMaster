@@ -1,40 +1,26 @@
 {
     "version": "1.0.0",
     "description": "A native music streaming client, built with Rust and GPUI",
-    "homepage": "https://sonorahq.org/",
-    "license": "GPL-3.0-or-later",
-    "notes": "Updates are handled by Scoop. To silence in-app update notices, disable 'Check for updates' in Settings > About.",
+    "homepage": "https://github.com/nolight132/sonora",
+    "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/sonorahq/sonora/releases/download/v1.0.0/sonora-v1.0.0-x86_64-pc-windows-msvc.exe#/sonora.exe",
+            "url": "https://github.com/nolight132/sonora/releases/download/v1.0.0/sonora-v1.0.0-x86_64-pc-windows-msvc.exe#/sonora.exe",
             "hash": "2132635a142f8b668175881120e69f1701ec498c53dc08300682950428a16151"
-        },
-        "arm64": {
-            "url": "https://github.com/sonorahq/sonora/releases/download/v1.0.0/sonora-v1.0.0-aarch64-pc-windows-msvc.exe#/sonora.exe",
-            "hash": "ad662c035cd40940d3f45c4e2fa11c4b98034aee2dd2e1ad2bef39f83d24d00b"
         }
     },
-    "bin": "sonora.exe",
     "shortcuts": [
         [
             "sonora.exe",
             "Sonora"
         ]
     ],
-    "checkver": {
-        "github": "https://github.com/sonorahq/sonora"
-    },
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/sonorahq/sonora/releases/download/v$version/sonora-v$version-x86_64-pc-windows-msvc.exe#/sonora.exe"
-            },
-            "arm64": {
-                "url": "https://github.com/sonorahq/sonora/releases/download/v$version/sonora-v$version-aarch64-pc-windows-msvc.exe#/sonora.exe"
+                "url": "https://github.com/nolight132/sonora/releases/download/v$version/sonora-v$version-x86_64-pc-windows-msvc.exe#/sonora.exe"
             }
-        },
-        "hash": {
-            "url": "$baseurl/SHA256SUMS"
         }
     }
 }

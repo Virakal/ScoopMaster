@@ -1,41 +1,127 @@
 {
     "version": "0.15.2",
-    "description": "Arke —— Rust + GPUI 显卡直出文件管理器（永不卡顿，单 EXE 便携，AGPL-3.0）",
+    "description": "A file explorer for Windows that never freezes",
     "homepage": "https://github.com/Koimsurai/Arke",
-    "license": {
-        "identifier": "AGPL-3.0-only",
-        "url": "https://github.com/Koimsurai/Arke/blob/main/LICENSE"
-    },
-    "notes": [
-        "仅从 GitHub Releases / 官方 Scoop Bucket / SourceForge 镜像获取；严防 arke-explorer.com、github.com/arke-file-explorer 等仿冒木马站",
-        "每次发版官方附 arke.exe.sha256 与 .minisig 签名"
-    ],
+    "license": "AGPL-3.0-only",
+
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.2/arke.exe",
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.2/arke-0.15.2.exe#/arke.exe",
             "hash": "76e37c4e9deba407470cc51fe8dad23609e622340f9c1f2379cfb150fdb2aa03"
+        },
+        "arm64": {
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.2/arke-0.15.2-arm64.exe#/arke.exe",
+            "hash": "577bd34571bd21c3ddc859735e8c3a189f9e92cfbe694412ec66d9d012580a91"
         }
     },
+
     "bin": "arke.exe",
+
     "shortcuts": [
         [
             "arke.exe",
             "Arke"
         ]
     ],
-    "checkver": {
-        "url": "https://github.com/Koimsurai/Arke/releases.atom",
-        "regex": "releases/tag/v([\\d.]+)"
+
+    "notes": [
+        "Arke settings are stored in %APPDATA%\\Arke and redirected to Scoop's persist directory.",
+        "The search index, logs and downloaded updates in %LOCALAPPDATA%\\Arke are not persisted.",
+        "Before updating, completely exit Arke to avoid file-locking issues.",
+        "Disable automatic updates in Settings → About and updates. Use Scoop to manage versions.",
+        "Update with: scoop update arke",
+        "Arke 的设置存储在 %APPDATA%\\Arke 中，并重定向到 Scoop 的 persist 目录。",
+        "%LOCALAPPDATA%\\Arke 中的搜索索引、日志和已下载的更新不会被持久化保存。",
+        "更新前，请完全退出 Arke，以避免文件锁定问题。",
+        "在 设置 → 关于和更新 中禁用自动更新。使用 Scoop 管理版本。",
+        "使用以下命令更新：scoop update arke"
+    ],
+
+    "installer": {
+        "script": [
+            "$targetPath = Join-Path $env:APPDATA 'Arke'",
+            "ensure $persist_dir | Out-Null",
+
+            "if (Test-Path -LiteralPath $targetPath) {",
+            "    $item = Get-Item -LiteralPath $targetPath -Force",
+
+            "    if ($item.LinkType -eq 'Junction') {",
+            "        $actualTarget = [IO.Path]::GetFullPath([string]$item.Target).TrimEnd('\\')",
+            "        $expectedTarget = [IO.Path]::GetFullPath($persist_dir).TrimEnd('\\')",
+            "        if ($actualTarget -ine $expectedTarget) {",
+            "            throw 'Existing Arke Junction points to another location. Please check it manually.'",
+            "        }",
+            "    } else {",
+
+            "        $conflicts = @(Get-ChildItem -LiteralPath $targetPath -Force | Where-Object {",
+            "            Test-Path -LiteralPath (Join-Path $persist_dir $_.Name)",
+            "        })",
+
+            "        if ($conflicts.Count -gt 0) {",
+            "            $names = ($conflicts | ForEach-Object { $_.Name }) -join ', '",
+            "            throw \"Arke configuration migration conflict: $names. Please resolve manually.\"",
+            "        }",
+
+            "        Get-ChildItem -LiteralPath $targetPath -Force | ForEach-Object {",
+            "            Move-Item -LiteralPath $_.FullName -Destination $persist_dir",
+            "        }",
+
+            "        Remove-Item -LiteralPath $targetPath -Force -Recurse",
+            "    }",
+            "}",
+
+            "if (-not (Test-Path -LiteralPath $targetPath)) {",
+            "    New-Item -ItemType Junction -Path $targetPath -Target $persist_dir | Out-Null",
+            "}"
+        ]
     },
+
+    "pre_uninstall": [
+        "if ($cmd -eq 'uninstall') {",
+        "    $arkeArgs = @('--uninstall', '--quiet', '--keep-settings')",
+        "    $scope = if ($global) { ' --global' } else { '' }",
+        "    $retry = \"scoop uninstall arke$scope\"",
+        "    if ($purge) { $retry += ' --purge' }",
+        "    $arke = Start-Process \"$dir\\arke.exe\" -ArgumentList $arkeArgs -Wait -PassThru",
+        "    if ($arke.ExitCode -ne 0) {",
+        "        warn 'Arke could not undo everything it set up (for example the search service, if its administrator prompt was declined).'",
+        "        warn \"To finish, run 'scoop install arke$scope', then '$retry' again.\"",
+        "    }",
+        "}"
+    ],
+
+    "uninstaller": {
+        "script": [
+            "$targetPath = Join-Path $env:APPDATA 'Arke'",
+            "if (Test-Path -LiteralPath $targetPath) {",
+            "    $item = Get-Item -LiteralPath $targetPath -Force",
+            "    if ($item.LinkType -eq 'Junction') {",
+            "        $actualTarget = [IO.Path]::GetFullPath([string]$item.Target).TrimEnd('\\')",
+            "        $expectedTarget = [IO.Path]::GetFullPath($persist_dir).TrimEnd('\\')",
+            "        if ($actualTarget -ieq $expectedTarget) {",
+            "            Remove-Item -LiteralPath $targetPath -Force",
+            "        }",
+            "    }",
+            "}"
+        ]
+    },
+
+    "checkver": "github",
+
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke.exe"
+                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe#/arke.exe",
+                "hash": {
+                    "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe.sha256"
+                }
+            },
+            "arm64": {
+                "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe#/arke.exe",
+                "hash": {
+                    "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version-arm64.exe.sha256"
+                }
             }
-        },
-        "hash": {
-            "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe.sha256",
-            "regex": "([0-9a-f]{64})\\s+arke-[\\d.]+\\.exe"
         }
     }
 }

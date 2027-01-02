@@ -1,31 +1,31 @@
 {
-    "version": "2.1.1",
-    "description": "A cross-platform local ebook reader supporting EPUB, MOBI, AZW3, PDF, TXT, comics and more.",
-    "homepage": "https://reeden.app/",
-    "license": {
-        "identifier": "Proprietary",
-        "url": "https://reeden.app/terms-of-service"
-    },
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/reeden-org/reeden-app/releases/download/v2.1.1/Reeden-windows.zip",
-            "hash": "a39446eace6e53d1561408ab2059adee2dbcde266236a5d5bbc3a36a08800e23"
-        }
-    },
-    "shortcuts": [
-        [
-            "reeden.exe",
-            "Reeden"
-        ]
-    ],
-    "checkver": {
-        "github": "https://github.com/reeden-org/reeden-app"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/reeden-org/reeden-app/releases/download/v$version/Reeden-windows.zip"
-            }
-        }
+  "version": "2.1.1",
+  "description": "A cross-platform local ebook reader supporting EPUB, MOBI, AZW3, PDF, TXT, comics and more.",
+  "homepage": "https://reeden.app/",
+  "license": {
+    "identifier": "Proprietary",
+    "url": "https://reeden.app/terms-of-service"
+  },
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/reeden-org/reeden-app/releases/download/v2.1.1/Reeden-windows.zip",
+      "hash": "a39446eace6e53d1561408ab2059adee2dbcde266236a5d5bbc3a36a08800e23"
     }
+  },
+  "shortcuts": [
+    [
+      "reeden.exe",
+      "Reeden"
+    ]
+  ],
+  "checkver": {
+    "github": "https://github.com/reeden-org/reeden-app"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/reeden-org/reeden-app/releases/download/v$version/Reeden-windows.zip"
+      }
+    }
+  }
 }

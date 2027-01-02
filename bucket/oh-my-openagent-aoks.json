@@ -1,0 +1,34 @@
+{
+    "version": "5.1.213",
+    "description": "Your tool for real work. But it's an agent.",
+    "homepage": "https://omo.dev",
+    "license": "SUL-1.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://get.omo.dev/v/5.1.213/omo-windows-x64.exe#/omo.exe",
+            "hash": "5ef1cf0bf72fe3c713beaa5ab9f6f007823deefe243d9101ba2b2274a61a2fbc"
+        },
+        "arm64": {
+            "url": "https://get.omo.dev/v/5.1.213/omo-windows-arm64.exe#/omo.exe",
+            "hash": "96a1344a9ff91372eec130f1929d5bd8f980f8026dda31640ee725af96a4a057"
+        }
+    },
+    "bin": "omo.exe",
+    "checkver": {
+        "url": "https://get.omo.dev/channels/latest",
+        "regex": "([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://get.omo.dev/v/$version/omo-windows-x64.exe#/omo.exe"
+            },
+            "arm64": {
+                "url": "https://get.omo.dev/v/$version/omo-windows-arm64.exe#/omo.exe"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS"
+        }
+    }
+}

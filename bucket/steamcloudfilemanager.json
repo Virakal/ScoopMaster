@@ -10,6 +10,7 @@
             "hash": "e6fb6ad299fe7e8edd290e2bc98e2366d37a2e9ca8233721de3ad0664298b693"
         }
     },
+    "pre_install": "if (!(Test-Path \"$persist_dir\\config.toml\") -and !(Test-Path \"$dir\\config.toml\")) { New-Item \"$dir\\config.toml\" -ItemType File | Out-Null }",
     "bin": "SteamCloudFileManager.exe",
     "shortcuts": [
         [
@@ -17,7 +18,11 @@
             "Steam Cloud File Manager"
         ]
     ],
-    "persist": "logs",
+    "persist": [
+        "backups",
+        "logs",
+        "config.toml"
+    ],
     "checkver": "github",
     "autoupdate": {
         "architecture": {

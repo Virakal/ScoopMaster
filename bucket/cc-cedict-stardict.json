@@ -3,8 +3,8 @@
     "description": "CC-CEDICT dictionary files for GoldenDict (StarDict format).",
     "homepage": "https://github.com/scillidan/share_cc-cedict",
     "license": "MIT",
-    "url": "https://github.com/scillidan/share_cc-cedict/releases/download/20261130/CC-CEDICT-20261130-stardict-mergesyns.zip",
-    "hash": "88aba169f817d7ad4f66bc04fa901602ecfa01d83b73d5e08a1d1b896c3193b2",
+    "url": "https://github.com/scillidan/share_cc-cedict/releases/download/20261130/CC-CEDICT-20261130-stardict.zip",
+    "hash": "24566790e0976e9daae6aa3cb6ed9675c967ae5d2310801b8000c70baae293f2",
     "suggest": {
         "goldendict": "extras/goldendict"
     },
@@ -23,6 +23,6 @@
     ],
     "checkver": "github",
     "autoupdate": {
-        "url": "https://github.com/scillidan/share_cc-cedict/releases/download/$version/CC-CEDICT-$version-stardict-mergesyns.zip"
+        "url": "https://github.com/scillidan/share_cc-cedict/releases/download/$version/CC-CEDICT-$version-stardict.zip"
     }
 }

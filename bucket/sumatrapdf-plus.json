@@ -1,23 +1,43 @@
 {
-    "version": "3.7.198",
-    "description": "Unofficial fork of SumatraPDF, a document reader (PDF, EPUB, MOBI, and more) with improvements for Chinese ebooks, offline lookup, themes, and smart PDF dark mode.",
+    "##": "Every release since 3.7.153 (renamed from 'Sumatra.PDF.Plus.MainProgram+dictionary.zip' to 'SumatraPDF-Plus-portable.zip' in 3.7.186) ships the portable complete package, so checkver uses built-in 'github'. autoupdate.hash queries releases/tags/$version by $basename because Scoop's built-in github hash mode only scans the top 30 releases and SHA256SUMS.txt is not always published (omitted in 3.7.197).",
+    "version": "3.7.199",
+    "description": "Unofficial fork of SumatraPDF, a document reader (PDF, EPUB, MOBI, and more) with improvements for Chinese ebooks, OCR, TTS, offline lookup, themes, and smart PDF dark mode",
     "homepage": "https://github.com/dengxibo/sumatrapdf-plus",
     "license": "GPL-3.0-only",
+    "notes": [
+        "Portable complete package includes fonts, slim offline dictionary, OCR models, OpenCC data, and Win10 TTS runtime.",
+        "Settings and document history ('SumatraPDF-settings.txt') and cache ('sumatrapdfcache') are persisted across updates; close SumatraPDF-Plus (and Explorer preview pane if enabled) before updating or uninstalling.",
+        "If you enabled Windows Explorer previews or thumbnails ('PdfPreview.dll'), re-register them in SumatraPDF-Plus after updating.",
+        "This is a community fork of SumatraPDF (GPL-3.0-only), not an official release from sumatrapdfreader.org."
+    ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/dengxibo/sumatrapdf-plus/releases/download/3.7.198/SumatraPDF-Plus-portable.zip",
-            "hash": "f61c64595c1d463f6db377229cafaadbd7bffb022c3469f3cd2469eda01ba6c6"
+            "url": "https://github.com/dengxibo/sumatrapdf-plus/releases/download/3.7.199/SumatraPDF-Plus-portable.zip",
+            "hash": "ccbe6272ab3b931156396111499ad7655481af5fe848b4da8bfbe558150207e3"
         }
     },
+    "pre_install": [
+        "$file = 'SumatraPDF-settings.txt'",
+        "$persisted = Join-Path $persist_dir $file",
+        "$target = Join-Path $dir $file",
+        "if ((Test-Path -LiteralPath $persisted -PathType Container) -and -not (Get-ChildItem -LiteralPath $persisted -Force | Select-Object -First 1)) {",
+        "    Remove-Item -LiteralPath $persisted -Force",
+        "}",
+        "if (-not (Test-Path -LiteralPath $persisted -PathType Container)) {",
+        "    if ((Test-Path -LiteralPath $persisted -PathType Leaf) -and (Get-Item -LiteralPath $persisted).Length -eq 0) {",
+        "        Remove-Item -LiteralPath $persisted -Force",
+        "    }",
+        "    if (-not (Test-Path -LiteralPath $persisted -PathType Leaf) -and (-not (Test-Path -LiteralPath $target -PathType Leaf) -or (Get-Item -LiteralPath $target).Length -eq 0)) {",
+        "        [System.IO.File]::WriteAllText($target, \"CheckForUpdates = false`r`n\", [System.Text.UTF8Encoding]::new($false))",
+        "    }",
+        "}"
+    ],
+    "bin": "SumatraPDF-Plus.exe",
     "shortcuts": [
         [
             "SumatraPDF-Plus.exe",
             "Sumatra PDF Plus"
         ]
-    ],
-    "pre_install": [
-        "if (!(Test-Path \"$persist_dir\\SumatraPDF-settings.txt\")) { Set-Content -Encoding ASCII -Path \"$dir\\SumatraPDF-settings.txt\" -Value 'CheckForUpdates = false' }",
-        "if (Test-Path \"$dir\\SumatraPDF.override.exe\") { Move-Item \"$dir\\SumatraPDF.override.exe\" \"$dir\\SumatraPDF-Plus.exe\" -Force }"
     ],
     "persist": [
         "SumatraPDF-settings.txt",
@@ -29,6 +49,10 @@
             "64bit": {
                 "url": "https://github.com/dengxibo/sumatrapdf-plus/releases/download/$version/SumatraPDF-Plus-portable.zip"
             }
+        },
+        "hash": {
+            "url": "https://api.github.com/repos/dengxibo/sumatrapdf-plus/releases/tags/$version",
+            "jsonpath": "$.assets[?(@.name=='$basename')].digest"
         }
     }
 }

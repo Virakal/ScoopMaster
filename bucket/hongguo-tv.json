@@ -1,5 +1,5 @@
 {
-    "version": "0.2.218",
+    "version": "0.2.221",
     "description": "红果短剧 Android TV 及webOS、Mac、Windows 、Linux正式安装包、版本信息与更新说明 Android TV,webOS,Mac,Windows,Linux app for Hongguo short dramas.",
     "homepage": "https://github.com/aston314/hongguo-tv-releases",
     "license": {
@@ -7,8 +7,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/aston314/hongguo-tv-releases/releases/download/desktop-v0.2.218/hongguo-desktop-0.2.218-windows-x64.zip",
-            "hash": "ff89050d5cef85901474bf5f659872646cceda3a4310cbe0ce4163b47ee1f1de"
+            "url": "https://github.com/aston314/hongguo-tv-releases/releases/download/desktop-v0.2.221/hongguo-desktop-0.2.221-windows-x64.zip",
+            "hash": "e0ef5444c069765a9660f9740e049237f848dae69d9b0cde63bc953e0d5fff5f"
         }
     },
     "pre_install": "Get-ChildItem \"$dir\\红果*.exe\" | Rename-Item -NewName 'hongguo-tv.exe'",

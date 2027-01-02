@@ -1,19 +1,23 @@
 {
     "version": "0.80.0",
-    "description": "Open-source parametric 3D CAD built in pure Rust. Desktop, browser, headless CLI and MCP server.",
+    "description": "An open-source parametric 3D CAD application built in pure Rust.",
     "homepage": "https://solidcraft.io",
     "license": "MIT|Apache-2.0",
-    "notes": [
-        "内置 MCP server：solidcraft-cli mcp（接 AI 建模用这个）",
-        "桌面版：solidcraft.exe",
-        "Windows 版未签名，首次运行 SmartScreen 会提示，点「更多信息」→「仍要运行」",
-        "文档：https://docs.solidcraft.io/"
-    ],
     "architecture": {
         "64bit": {
             "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.80.0/solidcraft-0.80.0-windows-x64-portable.zip",
             "hash": "d6be89f6fd40c894f5217521dd6a065885fb4f2e98910da6bed6ff198ca84658",
             "extract_dir": "solidcraft-0.80.0-windows-x64-portable"
+        },
+        "32bit": {
+            "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.80.0/solidcraft-0.80.0-windows-x86-portable.zip",
+            "hash": "db9cc33a65d229be044e71b4a6548aef2c13603687f4fba5aae079c22ce2048b",
+            "extract_dir": "solidcraft-0.80.0-windows-x86-portable"
+        },
+        "arm64": {
+            "url": "https://github.com/tangency-labs/solidcraft/releases/download/v0.80.0/solidcraft-0.80.0-windows-arm64-portable.zip",
+            "hash": "6808b3192d9178c382cce109fb5c21212577587f4c742c0252c2d3c46267ab2c",
+            "extract_dir": "solidcraft-0.80.0-windows-arm64-portable"
         }
     },
     "bin": [
@@ -34,7 +38,18 @@
             "64bit": {
                 "url": "https://github.com/tangency-labs/solidcraft/releases/download/v$version/solidcraft-$version-windows-x64-portable.zip",
                 "extract_dir": "solidcraft-$version-windows-x64-portable"
+            },
+            "32bit": {
+                "url": "https://github.com/tangency-labs/solidcraft/releases/download/v$version/solidcraft-$version-windows-x86-portable.zip",
+                "extract_dir": "solidcraft-$version-windows-x86-portable"
+            },
+            "arm64": {
+                "url": "https://github.com/tangency-labs/solidcraft/releases/download/v$version/solidcraft-$version-windows-arm64-portable.zip",
+                "extract_dir": "solidcraft-$version-windows-arm64-portable"
             }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
         }
     }
 }

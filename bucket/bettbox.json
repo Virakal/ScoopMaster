@@ -1,20 +1,37 @@
 {
-    "homepage": "https://github.com/appshubcc/Bettbox",
-    "description": "Another Better Mihomo Client",
     "version": "1.20.7",
+    "description": "Cross-platform Mihomo proxy client with network diagnostics and traffic rules.",
+    "homepage": "https://github.com/appshubcc/Bettbox",
     "license": "GPL-3.0-only",
-    "url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-windows-amd64-standard-setup.exe",
-    "hash": "592513ac5517fd6312ac46947210267253a5da969d9ad495e95150161922f92f",
-    "innosetup": true,
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-windows-amd64-portable.zip",
+            "hash": "d51bb1db8937ee9500c6c3a6f914ff96f5169a58fef1e3e8c1f7bef181ac9cde",
+            "extract_dir": "Bettbox"
+        }
+    },
+    "persist": "portable",
     "shortcuts": [
         [
             "Bettbox.exe",
             "Bettbox"
         ]
     ],
-    "persist": "portable",
-    "checkver": "github",
+    "checkver": {
+        "github": "https://github.com/appshubcc/Bettbox",
+        "regex": "^v(?<version>[\\d.]+)$"
+    },
     "autoupdate": {
-        "url": "https://github.com/appshubcc/Bettbox/releases/download/v$version/Bettbox-$version-windows-amd64-standard-setup.exe"
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/appshubcc/Bettbox/releases/download/v$version/Bettbox-$version-windows-amd64-portable.zip",
+                "extract_dir": "Bettbox"
+            }
+        },
+        "hash": {
+            "mode": "json",
+            "url": "https://api.github.com/repos/appshubcc/Bettbox/releases/tags/v$version",
+            "jp": "$.assets[?(@.name == '$basename')].digest"
+        }
     }
 }

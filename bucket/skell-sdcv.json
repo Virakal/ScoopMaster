@@ -3,7 +3,7 @@
     "description": "SKELL concordance examples dictionary files for sdcv.",
     "homepage": "https://github.com/scillidan/share_skell",
     "license": "MIT",
-    "url": "https://github.com/scillidan/share_skell/releases/download/w20665/skell-w20665.txt",
+    "url": "https://github.com/scillidan/share_skell/releases/download/data-w20665/skell-w20665.txt",
     "hash": "c8d4c5cf1ddd6c7e2d3bea36b90b348e84a7d90deedc913cceca33cb4abf05b1",
     "suggest": {
         "python": "versions/python312",
@@ -22,9 +22,12 @@
         "$ansiTab = Join-Path $dir 'skell-ansi.tab'",
         "& python $script $tab.FullName $ansiTab",
         "if ($LASTEXITCODE) { throw 'html_to_ansi.py failed' }",
+        "$patchScript = Join-Path $dir 'gen_patch.py'",
+        "Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/scillidan/share_skell/refs/heads/main/scripts/gen_patch.py' -OutFile $patchScript -UseBasicParsing",
         "cmd /c \"pyglossary -u cmd --no-progress-bar `\"$ansiTab`\" `\"$dir\\skell-$ver-sdcv`\" --read-format=Tabfile --write-format=Stardict --name=SkELL > NUL 2>&1\"",
         "if ($LASTEXITCODE) { throw 'pyglossary failed' }",
-        "Remove-Item -LiteralPath $tab.FullName, $ansiTab, $script -Force",
+        "Get-ChildItem -Path $dir -File -Filter '*.ifo' | ForEach-Object { & python $patchScript $_.FullName $ver; if ($LASTEXITCODE) { throw 'gen_patch.py failed' } }",
+        "Remove-Item -LiteralPath $tab.FullName, $ansiTab, $script, $patchScript -Force",
         "$dataDir = $env:STARDICT_DATA_DIR",
         "if (-not $dataDir) { $dataDir = [Environment]::GetEnvironmentVariable('STARDICT_DATA_DIR', 'User') }",
         "if (-not $dataDir) { $dataDir = [Environment]::GetEnvironmentVariable('STARDICT_DATA_DIR', 'Machine') }",
@@ -50,9 +53,9 @@
     ],
     "checkver": {
         "url": "https://api.github.com/repos/scillidan/share_skell/releases",
-        "regex": "\"tag_name\":\\s*\"(w\\d+)\""
+        "regex": "\"tag_name\":\\s*\"data-(w\\d+)\""
     },
     "autoupdate": {
-        "url": "https://github.com/scillidan/share_skell/releases/download/$version/skell-$version.txt"
+        "url": "https://github.com/scillidan/share_skell/releases/download/data-$version/skell-$version.txt"
     }
 }
