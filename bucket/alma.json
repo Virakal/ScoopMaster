@@ -1,12 +1,18 @@
 {
-    "version": "0.4.3263",
+    "version": "0.4.3273",
     "description": "Elegant AI Provider Orchestration",
     "homepage": "https://alma.now/",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yetone/alma-releases/releases/download/v0.4.3263/alma-0.4.3263-win-x64.zip",
-            "hash": "sha512:8be00b52fa78b000616394696a51df0b892a46d03589c57e0d79e4cf935d21107547dc2a04b2d1f24d19c48369f0013fc8a3553ad65e6dfb8713e26d2e30ac00"
+            "url": "https://github.com/yetone/alma-releases/releases/download/v0.4.3273/alma-0.4.3273-win-x64.exe#/dl.7z",
+            "hash": "1e2b3707ca10e190696c52cabfa3d3fd0805ef872a719c94c70cb26924a9da47",
+            "installer": {
+                "script": [
+                    "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
+                    "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\" -Force -Recurse"
+                ]
+            }
         }
     },
     "shortcuts": [
@@ -21,11 +27,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/yetone/alma-releases/releases/download/v$version/alma-$version-win-x64.zip",
-                "hash": {
-                    "url": "$baseurl/latest.yml",
-                    "regex": "url: alma-$version-win-x64\\.zip\\s+sha512: $base64"
-                }
+                "url": "https://github.com/yetone/alma-releases/releases/download/v$version/alma-$version-win-x64.exe#/dl.7z"
             }
         }
     }

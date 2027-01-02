@@ -1,37 +1,36 @@
 {
     "version": "146.0.7680.177.5",
-    "description": "Stealth Chromium that passes every bot detection test. Drop-in Playwright replacement with source-level fingerprint patches. 30/30 tests passed.",
+    "description": "(BINARY ONLY) Stealth Chromium that passes every bot detection test.",
     "homepage": "https://github.com/CloakHQ/CloakBrowser",
-    "license": "MIT",
-    "notes": "Stealth Chromium binary only (536 MB zip; hash verified against the GitHub asset digest, not downloaded). Official install is the wrapper: pip install cloakbrowser / npm install cloakbrowser, which normally auto-downloads this binary; CLOAKBROWSER_BINARY_PATH is set to the Scoop copy so the wrapper uses it. Every launch needs a license key (free key by email at cloakbrowser.dev/free, or set CLOAKBROWSER_LICENSE_KEY).",
-    "url": "https://github.com/CloakHQ/CloakBrowser/releases/download/chromium-v146.0.7680.177.5/cloakbrowser-windows-x64.zip",
-    "hash": "b213795cb32c3169f766c74ce1d0275fc89d3df256de39c04da7fb4c23b7fdbe",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://raw.githubusercontent.com/CloakHQ/CloakBrowser/refs/heads/main/BINARY-LICENSE.md"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/CloakHQ/CloakBrowser/releases/download/chromium-v146.0.7680.177.5/cloakbrowser-windows-x64.zip",
+            "hash": "b213795cb32c3169f766c74ce1d0275fc89d3df256de39c04da7fb4c23b7fdbe"
+        }
+    },
     "bin": [
         [
             "chrome.exe",
             "cloakbrowser"
-        ],
-        [
-            "chromedriver.exe",
-            "cloakbrowser-chromedriver"
         ]
     ],
-    "env_set": {
-        "CLOAKBROWSER_BINARY_PATH": "$dir\\chrome.exe"
-    },
-    "shortcuts": [
-        [
-            "chrome.exe",
-            "CloakBrowser"
-        ]
+    "notes": [
+        "Basic Usage: cloakbrowser --fingerprint=1000 --user-data-dir=\"$env:TEMP\\1000\" ",
+        "Set local binary for wrapper: $env:CLOAKBROWSER_BINARY_PATH = \"$dir\\chrome.exe\" "
     ],
     "checkver": {
-        "github": "https://api.github.com/repos/CloakHQ/CloakBrowser/releases?per_page=100",
-        "jsonpath": "$[?(@.prerelease == false)].assets[*].browser_download_url",
-        "regex": "chromium-v(?<version>[\\d.]+)/cloakbrowser-windows-x64\\.zip",
-        "replace": "${version}"
+        "url": "https://github.com/CloakHQ/CloakBrowser/releases.atom",
+        "regex": "Repository/\\d+/chromium-v(.+?)<"
     },
     "autoupdate": {
-        "url": "https://github.com/CloakHQ/CloakBrowser/releases/download/chromium-v$version/cloakbrowser-windows-x64.zip"
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/CloakHQ/CloakBrowser/releases/download/chromium-v$version/cloakbrowser-windows-x64.zip"
+            }
+        }
     }
 }

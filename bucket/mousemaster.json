@@ -2,10 +2,10 @@
     "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/refs/heads/master/schema.json",
     "description": "Mouseless mouse control and advanced keyboard customization for Windows and macOS.",
     "homepage": "https://github.com/petoncle/mousemaster",
-    "version": "96",
+    "version": "97",
     "license": "Apache-2.0|EPL-1.0|GPL-3.0|LGPL-2.1|LGPL-3.0|MI",
-    "url": "https://github.com/petoncle/mousemaster/releases/download/96/mousemaster.exe",
-    "hash": "4a1425f0185bab0329d0d7a1ef26d940e8548a69857a4175c19879d5ba796bc3",
+    "url": "https://github.com/petoncle/mousemaster/releases/download/97/mousemaster.exe",
+    "hash": "5958b9cda1a3e9a00aaddb408c6bd3c239a67267b02f2b73018bdbc790b72d74",
     "pre_install": "New-Item -Path (Join-Path $dir 'mousemaster.properties') -ItemType File -ErrorAction Ignore | Out-Null",
     "post_install": [
         "$out = Invoke-RestMethod 'https://api.github.com/repos/petoncle/mousemaster/releases'",
